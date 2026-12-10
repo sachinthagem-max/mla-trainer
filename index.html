@@ -122,6 +122,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color
 .opt input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--indigo)}
 .choose{display:inline-block;background:var(--hl);color:#0d0f1a;font-weight:700;border-radius:6px;padding:1px 8px;font-size:13px;margin:0 0 10px}
 .clock{font-variant-numeric:tabular-nums;font-weight:700}.clock.over{color:#ffd0d0}
+.failed{max-width:780px;margin:18px auto 0;text-align:left}.failed h3{font-size:20px;margin:0 0 10px}
 @media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cbody{padding:16px}.dots{grid-template-columns:repeat(3,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}.vs .x{justify-self:center}.sumgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3.2em}}
 @media(prefers-reduced-motion:no-preference){.fade{animation:fd .25s ease-out}@keyframes fd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
@@ -395,7 +396,7 @@ function startSession(list, label) {
   $('#cfg').hidden = true;
   if (!list.length) { $('#sess').innerHTML = `<div class="empty">Nothing matches. ${$('#fWhich').value === 'missed' ? 'No misses yet in that filter.' : 'Try another filter.'}</div>`; return; }
   mode = $('#fMode').value;
-  SS = {q: list.map(c => c.id), i: 0, res: [], label, requeued: new Set()};
+  SS = {q: list.map(c => c.id), i: 0, res: [], label, requeued: new Set(), miss: []};
   newCard(); showTab('practice'); renderCard(); $('#p-practice').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 let cs = null;
@@ -446,6 +447,7 @@ function grade(right) {
   if (!right) {
     const o = cs.picked !== null ? cs.opts[cs.picked] : null;
     S.log.push({t: Date.now(), d: tk, id: c.id, k: o ? o.k : 'typed', ch: o ? o.t : cs.typed, sure: cs.conf === 'sure'});
+    SS.miss.push({id: c.id, k: o ? o.k : 'typed', ch: o ? o.t : cs.typed, sure: cs.conf === 'sure', again: SS.requeued.has(c.id)});
     touchedDays.add(tk);
     if (!SS.requeued.has(c.id)) { SS.requeued.add(c.id); SS.q.push(c.id); }
   }
@@ -463,12 +465,18 @@ function renderSummary() {
   const n = SS.res.length, r = SS.res.filter(Boolean).length, tk = dstr(TODAY()), dn = (S.days[tk] || {}).n || 0;
   const missedIds = [...SS.requeued];
   $('#sess').innerHTML = `<div class="sum fade"><h3 style="font-size:26px">Session done</h3><div class="sumgrid"><div><b>${n}</b>answers</div><div><b>${n ? Math.round(r / n * 100) : 0}%</b>right</div><div><b>${streak()}</b>day streak</div></div>
-   <p>${dn >= S.set.goal ? 'Daily goal met. ' : `${S.set.goal - dn} more cards to meet today's goal. `}${missedIds.length ? `You missed ${missedIds.length} card${missedIds.length > 1 ? 's' : ''}: they come back tomorrow.` : 'No misses.'}</p>
-   ${missedIds.length ? `<ul style="text-align:left">${missedIds.map(id => `<li>${esc(CI[id].cue)} → <b>${esc(CI[id].pick)}</b></li>`).join('')}</ul>` : ''}
-   <div class="row" style="justify-content:center"><button class="btn main" type="button" id="bMore">Another 10 cards</button><button class="btn" type="button" data-go="misses">See what went wrong</button></div></div>`;
-  SS = null; $('#cfg').hidden = false; refresh();
+   <p>${dn >= S.set.goal ? 'Daily goal met. ' : `${S.set.goal - dn} more cards to meet today's goal. `}${missedIds.length ? `You missed ${missedIds.length} card${missedIds.length > 1 ? 's' : ''}${SS.miss.length > missedIds.length ? ` (${SS.miss.length} wrong answers, counting the end-of-session retries)` : ''}. They are listed below and come back tomorrow.` : 'No misses.'}</p>
+   <div class="row" style="justify-content:center">${missedIds.length ? '<button class="btn main" type="button" id="bRetryMiss">Retry these ' + missedIds.length + ' now</button>' : ''}<button class="btn${missedIds.length ? '' : ' main'}" type="button" id="bMore">Another 10 cards</button><button class="btn" type="button" data-go="misses">See what went wrong</button></div></div>`;
+  $('#sess').insertAdjacentHTML('beforeend', failedList(SS.miss.map(m => { const c = CI[m.id]; return {top: `<span class="pill" style="background:${PAL[c.d].c}">${esc(PAL[c.d].n)}</span><span>${esc(ROOMS[c.room].name)}</span>${m.sure ? '<span class="pill" style="background:var(--red)">was sure</span>' : ''}${m.again ? '<span class="pill" style="background:var(--muted)">missed again on the retry</span>' : ''}`, q: c.cue, ch: (m.k === 'typed' ? 'You typed: ' : 'You chose: ') + m.ch + (m.k === 'trap' ? ' (the trap)' : ''), right: c.pick, why: (c.flag ? c.flag + '. ' : '') + c.why, hook: c.anc ? c.anc + (c.hook ? ': ' + c.hook : '') : '' }; })));
+  LASTMISS = missedIds.slice(); SS = null; $('#cfg').hidden = false; refresh();
+}
+let LASTMISS = [];
+function failedList(items) {
+  if (!items.length) return '';
+  return `<section class="failed fade" aria-labelledby="failH"><h3 id="failH">Questions you failed this session (${items.length})</h3>${items.map((x, i) => `<div class="miss"><div class="top"><b>${i + 1}.</b>${x.top}</div><p><b>${esc(x.q)}</b></p><p style="color:var(--red)">${esc(x.ch)}</p><p style="color:var(--ok)">Right answer: ${esc(x.right)}</p><div class="why">${esc(x.why)}</div>${x.hook ? `<p class="small">${esc(x.hook)}</p>` : ''}</div>`).join('')}</section>`;
 }
 $('#sess').addEventListener('click', e => {
+  if (e.target.closest('#bRetryMiss')) { $('#fMode').value = 'choose'; return startSession(interleave(shuffle(LASTMISS.map(id => CI[id]))), 'retry'); }
   if (e.target.closest('#bMore')) { const t = TODAY(); const pool = shuffle(CARDS.filter(c => isDue(c.id, t))).concat(shuffle(CARDS.filter(c => !st(c.id)))); return startSession(interleave(pool.slice(0, 10)), 'more'); }
   const go = e.target.closest('[data-go]'); if (go) return showTab(go.dataset.go);
   if (!SS) return;
@@ -579,7 +587,7 @@ function startScen(list) {
   if (!list.length) { $('#scen').innerHTML = '<div class="empty">Nothing matches. No misses yet in that filter, or try another domain.</div>'; return; }
   $('#scfg').hidden = true;
   const timed = $('#sTimed').value === '1';
-  SQ = {q: list, i: 0, res: [], sel: new Set(), done: false, timed, left: list.length * 120, t0: Date.now()};
+  SQ = {q: list, i: 0, res: [], wrong: [], sel: new Set(), done: false, timed, left: list.length * 120, t0: Date.now()};
   if (timed) sTick = setInterval(() => { if (!SQ) return clearInterval(sTick); SQ.left = list.length * 120 - Math.round((Date.now() - SQ.t0) / 1000); const c = $('#sClock'); if (c) { c.textContent = fmtT(SQ.left); c.classList.toggle('over', SQ.left < 0); } }, 1000);
   showTab('scen'); renderScen(); $('#p-scen').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -610,6 +618,7 @@ function checkScen() {
     const right = q.ans.map(i => String.fromCharCode(65 + i) + '. ' + q.opts[i]).join(' + ');
     S.log.push({t: Date.now(), d: tk, id: 'scen:' + q.id, k: 'scen', ch: pick, sure: false, scen: {id: q.id, d: q.d, stem: q.stem.length > 240 ? q.stem.slice(0, 237) + '…' : q.stem, right}});
     touchedDays.add(tk);
+    SQ.wrong.push({q, ch: pick, right});
   }
   const sk = streak(); if (sk > (S.best || 0)) S.best = sk;
   save(); refreshHero(); renderScen(); $('#sNext')?.focus();
@@ -623,7 +632,7 @@ function nextScen() {
   const byD = {}; SQ.q.forEach((q, i) => { const x = byD[q.d] = byD[q.d] || [0, 0]; x[1]++; if (SQ.res[i]) x[0]++; });
   $('#scen').innerHTML = `<div class="sum fade"><h3 style="font-size:26px">Set done</h3><div class="sumgrid"><div><b>${r}/${n}</b>right</div><div><b>${n ? Math.round(r / n * 100) : 0}%</b>score</div><div><b>${fmtT(used)}</b>${SQ.timed ? `of ${fmtT(n * 120)}` : 'time used'}</div></div>
    <p>${Object.entries(byD).map(([d, x]) => `Domain ${d}: ${x[0]}/${x[1]}`).join(' · ')}. ${n ? `Exam pace is 2:00 a question; you averaged ${fmtT(Math.round(used / n))}.` : ''}</p>
-   <div class="row" style="justify-content:center">${missed.length ? '<button class="btn main" type="button" id="sRetry">Retry the ' + missed.length + ' missed</button>' : ''}<button class="btn" type="button" id="sAgain">New set</button><button class="btn" type="button" data-sgo="misses">See what went wrong</button></div></div>`;
+   <div class="row" style="justify-content:center">${missed.length ? '<button class="btn main" type="button" id="sRetry">Retry the ' + missed.length + ' missed</button>' : ''}<button class="btn" type="button" id="sAgain">New set</button><button class="btn" type="button" data-sgo="misses">See what went wrong</button></div></div>` + failedList(SQ.wrong.map(w => ({top: `<span class="pill" style="background:var(--indigo)">Scenario · Domain ${w.q.d}</span><span>${esc(DNAME[w.q.d])}</span>`, q: w.q.stem, ch: 'You chose: ' + w.ch, right: w.right, why: w.q.why, hook: ''})));
   SQ.missed = missed; SQ.over = true; $('#scfg').hidden = false;
 }
 $('#scen').addEventListener('click', e => {
