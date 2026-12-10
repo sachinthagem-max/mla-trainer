@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 Memory Palace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a study coach on the examiner's desk; brisk, exact, every fact from the practice files
+   IDEA: the Data Refinery, a building raw data walks through room by room until it is training-ready
+   PICTURE: the refinery floor plan, rooms tinted by mastery; a marked card with red pen on the trap
+   COLOUR and TYPE: white paper, ink, indigo band, red pen traps, yellow highlighter deciding words; Space Grotesk / Inter
+   LAYOUT: indigo band with today's session + floor plan, tab row, one large working panel per tab */
+:root{color-scheme:light dark;--paper:light-dark(#fff,#11121b);--ink:light-dark(#0d0f1a,#ecebf7);--muted:light-dark(#4b4e66,#a8a6c6);--pale:light-dark(#f4f2ff,#1a1930);--line:light-dark(#dcd8f4,#2f2d4d);--card:light-dark(#fff,#181827);--red:light-dark(#e0261b,#ff6a5e);--hl:#ffe14d;--indigo:#3a1fd1;--ind:light-dark(#3a1fd1,#a796ff);--focus:light-dark(#3a1fd1,#a796ff);--new:light-dark(#ecebf3,#23223a);--amber:light-dark(#ffd88a,#6b4f12);--amberink:light-dark(#0d0f1a,#fff3d6);--ok:light-dark(#1f7a3a,#6fd68c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--focus)}.btn.main{background:var(--indigo);border-color:var(--indigo);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rc);color:var(--rf);flex:none}
+.rb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--indigo);color:#fff}
+.hero h1{font-size:clamp(30px,4.4vw,46px)}
+.hero .lede{color:#dcd6ff;max-width:66ch;margin-top:8px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:22px;align-items:stretch}
+.today{background:#fff;color:#0d0f1a;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.today .big{font:700 44px/1 "Space Grotesk",Inter,system-ui,sans-serif}
+.today .big small{font:600 16px Inter,system-ui,sans-serif;margin-left:6px}
+.today .sub{color:#4b4e66;font-size:15px}
+.today .btn.main{margin-top:auto;font-size:17px;min-height:52px}
+.today .streak{font-size:14px;color:#4b4e66}
+.plan{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px;border:4px solid #0d0f1a}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.room{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--new);color:var(--ink);padding:10px 10px 22px;min-height:96px;display:flex;flex-direction:column;gap:6px}
+.room.lrn{background:var(--amber);color:var(--amberink)}
+.room.mas{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.room .rn{font:700 15px "Space Grotesk",Inter,system-ui,sans-serif;display:flex;gap:8px;align-items:center}
+.room .nm{font-size:14px;font-weight:600;line-height:1.2}
+.room .ms{font-size:13px;opacity:.85}
+.room .dr{position:absolute;bottom:1px;font:700 16px/1.2 Inter,system-ui,sans-serif;opacity:.6}
+.dr.r{right:8px}.dr.l{left:8px}.dr.d{left:50%}
+.room:hover{border-color:var(--focus)}
+.pleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.pleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.today{order:2}}
+@media(max-width:600px){.room{padding:8px 6px 18px;min-height:88px}.room .rb{width:28px;height:28px}.room .rb svg{width:16px;height:16px}.room .ms{display:none}.room .nm{font-size:13px}.plan{padding:8px}.pgrid{gap:4px}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <h1>Domain 1 memory palace: the Data Refinery</h1>
+  <p class="lede">AWS Certified Machine Learning Engineer – Associate, Domain 1: Data Preparation for ML and AI. Walk 12 rooms in the order raw data travels, recall each answer before you see it, and let spaced review bring cards back when you're about to forget them. Built only from your practice-test files and pattern guides.</p>
+  <div class="hgrid">
+   <div class="plan" aria-label="Floor plan of the Data Refinery">
+    <div class="pgrid" id="pgrid"></div>
+    <p class="pleg"><span><i style="background:var(--new)"></i>New</span><span><i style="background:var(--amber)"></i>Learning</span><span><i style="background:var(--indigo)"></i>Mastered (60%+ of a room's cards in box 4–5)</span><span>Raw data enters at room 1 and leaves training-ready from room 12.</span></p>
+   </div>
+   <div class="today" aria-live="polite">
+    <p class="big"><span id="hDue">0</span><small>cards today</small></p>
+    <p class="sub" id="hSub"></p>
+    <p class="streak" id="hStreak"></p>
+    <button class="btn main" id="hStart" type="button">Start session</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+.tab{flex:none;min-height:44px;border:0;background:none;border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px}
+.tab:hover{background:var(--pale)}.tab[aria-selected=true]{background:var(--indigo);color:#fff}
+@media(min-width:1240px){.tabs .wrap{justify-content:center}}
+.panel[hidden]{display:none}
+.lede2{color:var(--muted);max-width:70ch;margin:6px 0 18px}
+h2{font-size:clamp(26px,3.2vw,36px)}
+</style>
+<nav class="tabs" aria-label="Trainer sections"><div class="wrap" role="tablist" id="tabs">
+ <button class="tab" role="tab" type="button" data-t="session" aria-selected="true">Session</button>
+ <button class="tab" role="tab" type="button" data-t="walk" aria-selected="false">Palace walk</button>
+ <button class="tab" role="tab" type="button" data-t="contrast" aria-selected="false">Contrast drill</button>
+ <button class="tab" role="tab" type="button" data-t="mech" aria-selected="false">Mechanisms</button>
+ <button class="tab" role="tab" type="button" data-t="nums" aria-selected="false">Numbers</button>
+ <button class="tab" role="tab" type="button" data-t="review" aria-selected="false" id="tReview">Review</button>
+ <button class="tab" role="tab" type="button" data-t="prog" aria-selected="false">Progress</button>
+</div></nav>
+
+<main>
+<style>
+.sc{max-width:860px;margin:0 auto;border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(16px,3vw,30px);box-shadow:0 18px 40px -26px rgba(30,10,120,.4)}
+.shead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.shead b{color:var(--ink);font:700 16px "Space Grotesk",Inter,system-ui,sans-serif}
+.shead .cnt{margin-left:auto;font-weight:600}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:600;font-size:13px}
+.cue{font:700 clamp(22px,3vw,30px)/1.2 "Space Grotesk",Inter,system-ui,sans-serif;margin:16px 0 18px}
+.mode{display:inline-flex;gap:4px;background:var(--pale);border-radius:999px;padding:3px;margin-bottom:14px}
+.mode button{min-height:40px;border:0;border-radius:999px;background:none;padding:6px 14px;font-weight:600;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--indigo);color:#fff}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ob{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:52px;font-size:16px}
+.ob .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px "Space Grotesk",Inter,system-ui,sans-serif;border:1.5px solid var(--line)}
+.ob[aria-pressed=true]{outline:3px dashed var(--focus);outline-offset:2px}
+.ob.right{background:#fff3b0;color:#0d0f1a;border-color:var(--hl);box-shadow:0 0 0 3px var(--hl)}
+.ob.wrong{border-color:var(--red)}.ob.wrong .t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.ob:disabled{cursor:default}
+textarea{width:100%;min-height:88px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);font-size:16px;resize:vertical}
+.conf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.conf span{font-weight:600;margin-right:4px}
+.conf button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.back{margin-top:20px;border-top:1.5px dashed var(--line);padding-top:16px;display:grid;gap:12px}
+/* (b) FEEDBACK: the back of the card fades up only after the learner has committed and pressed Reveal */
+.back.in{animation:up .35s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verdict{font:700 19px "Space Grotesk",Inter,system-ui,sans-serif;display:flex;gap:8px;align-items:center}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+/* (b) FEEDBACK: quiet confirm for Sure + right, a small tick that fades in once */
+.qc{display:inline-block;animation:qc .3s ease-out}
+@keyframes qc{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.pk{font-size:18px;font-weight:700}.lbl{display:block;font:600 13px Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:2px}
+.trap{position:relative;display:inline-block;max-width:100%;border:1.5px solid var(--red);border-radius:10px;padding:8px 12px;color:var(--red);background:light-dark(#fff5f4,#2a1514)}
+.trap s{text-decoration-thickness:2px}
+.trap .h{display:block;transition:transform .5s ease-out,opacity .5s ease-out}
+.trap .h.l{clip-path:polygon(0 0,52% 0,46% 30%,54% 55%,47% 80%,52% 100%,0 100%)}
+.trap .h.r{position:absolute;inset:0;padding:8px 12px;clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,47% 80%,54% 55%,46% 30%)}
+/* (b) FEEDBACK: Sure + wrong, the trap card cracks in two along a seam */
+.trap.crack .h.l{transform:translate(-7px,4px) rotate(-3deg)}
+.trap.crack .h.r{transform:translate(7px,-3px) rotate(3deg);opacity:.85}
+.anc{display:flex;gap:12px;align-items:center;border-radius:12px;background:var(--pale);padding:10px 12px}
+.anc svg{flex:none;width:52px;height:52px;fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.anc b{display:block;font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+/* (b) FEEDBACK: Sure + wrong, the correct anchor slides in to replace the trap */
+.anc.slide{animation:sl .5s ease-out}
+@keyframes sl{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.refs{font-size:14px;color:var(--muted)}
+.kn{border:1.5px solid #e0a400;background:light-dark(#fff8e1,#2a2410);border-radius:12px;padding:10px 12px;font-size:15px}
+.kn b{color:light-dark(#8a5a00,#ffd36b)}.kn a{color:var(--focus)}
+.why{border-left:4px solid var(--red);padding:6px 12px;background:light-dark(#fff5f4,#2a1514);border-radius:0 10px 10px 0}
+.why[hidden]{display:none}
+.why .fl{color:var(--red);font-weight:700}
+.other{font-size:15px;color:var(--muted)}
+.deep{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.deep li{border-left:4px solid var(--ind);background:var(--pale);border-radius:0 10px 10px 0;padding:8px 12px;font-size:15px}
+.deep li b{display:block;font:700 13px Inter,system-ui,sans-serif;color:var(--ind);margin-bottom:2px}
+.deepbox[hidden]{display:none}
+.rwhy{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-top:18px}
+.rwhy h3{font-size:18px;margin-bottom:4px}.rwhy p{color:var(--muted)}
+.rdeep{margin-top:14px;display:grid;gap:10px}
+.rdeep details{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:6px 12px}
+.rdeep summary{cursor:pointer;min-height:40px;display:flex;flex-direction:column;justify-content:center;font-weight:600}
+.rdeep summary span{font-weight:500;color:var(--muted);font-size:14px}
+.rdeep .deep{margin:6px 0 8px}
+.grade{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.empty{max-width:860px;margin:0 auto;text-align:center;border:1.5px dashed var(--line);border-radius:20px;padding:36px 20px;display:grid;gap:12px;justify-items:center}
+.empty h3{font-size:24px}
+.keys{font-size:13px;color:var(--muted);margin-top:14px}
+</style>
+<section class="band panel" id="p-session" role="tabpanel" aria-label="Session">
+ <div class="wrap"><div id="sess"></div></div>
+</section>
+
+<style>
+.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.walk{grid-template-columns:minmax(0,1fr)}}
+.whead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.whead .rb{width:48px;height:48px}.whead .rb svg{width:26px;height:26px}
+.alist{display:grid;gap:10px}
+.recall{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--card);display:grid;gap:10px}
+.cues{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cues li{border-radius:10px;background:var(--pale);padding:10px 12px}
+.cues li b{display:block}
+.cues li span{color:var(--muted);font-size:15px}
+.wnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+</style>
+<section class="band panel" id="p-walk" role="tabpanel" aria-label="Palace walk" hidden>
+ <div class="wrap">
+  <h2>Walk the palace</h2>
+  <p class="lede2">Go room by room in order. Look at the room's anchor objects, then write down its top 3 cues from memory before you reveal them. Free recall is harder than recognition, and that's why it sticks.</p>
+  <div id="walk"></div>
+ </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.plist{display:none}.psel{display:block!important}}
+.plist{max-height:640px;overflow:auto;border:1.5px solid var(--line);border-radius:14px;padding:6px;background:var(--card)}
+.plist button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 10px;min-height:44px;font-size:14px}
+.plist button:hover{background:var(--pale)}.plist button[aria-current=true]{background:var(--indigo);color:#fff}
+.psel{display:none;width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:8px 12px;font-size:16px;margin-bottom:12px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.side{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.side h3{font-size:19px;margin-bottom:6px}
+.side p{color:var(--muted)}
+.morph{margin-top:14px;border-radius:14px;background:var(--pale);padding:16px;font-size:18px;line-height:1.7}
+.morph .lab{display:block;font:600 13px Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:6px}
+.mw{display:inline-grid;vertical-align:baseline}
+.mw>span{grid-area:1/1;background:var(--hl);color:#0d0f1a;border-radius:4px;padding:0 4px;font-weight:600;transition:opacity .4s ease-out,transform .4s ease-out}
+/* (c) CONTRAST: only the deciding words move; the shared words stay perfectly still */
+.mw .vb{opacity:0;transform:translateY(10px)}
+.showb .mw .va{opacity:0;transform:translateY(-10px)}.showb .mw .vb{opacity:1;transform:none}
+.mt{display:inline-block;font:700 14px Inter,system-ui,sans-serif;margin-right:6px}
+.mt .a{color:var(--ink)}.showb .mt .a,.mt .b{display:none}.showb .mt .b{display:inline}
+.quiz{margin-top:16px;background:var(--indigo);color:#fff;border-radius:16px;padding:16px;display:grid;gap:10px}
+.quiz .q{font:700 20px/1.25 "Space Grotesk",Inter,system-ui,sans-serif}
+.quiz .ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.quiz .ch{grid-template-columns:1fr}}
+.quiz .ch button{min-height:52px;border-radius:12px;border:2px solid #fff;background:#fff;color:#0d0f1a;font-weight:700;padding:8px}
+.quiz .ch button.right{background:var(--hl);border-color:var(--hl)}
+.quiz .ch button.wrong{background:#ffd0cc;border-color:#e0261b;text-decoration:line-through}
+.quiz .fb{min-height:24px;color:#e8e4ff}
+.quiz .btn{background:transparent;color:#fff;border-color:#8c7af0}
+</style>
+<section class="band panel" id="p-contrast" role="tabpanel" aria-label="Contrast drill" hidden>
+ <div class="wrap">
+  <h2>Contrast drill</h2>
+  <p class="lede2">31 look-alike pairs: 25 from your pattern guide and 6 from your newest file. Press Morph and watch only the deciding words change, then answer 3 quick cue → which-one prompts.</p>
+  <div class="cgrid"><div class="plist" id="plist"></div><div><label><span class="sr">Choose a pair</span><select class="psel" id="psel"></select></label><div id="pair"></div></div></div>
+ </div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mlist{display:grid;gap:6px}
+.mlist button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:48px;font-weight:600;font-size:15px}
+.mlist button[aria-current=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+@media(max-width:860px){.mlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:12px}
+.stage svg{display:block;width:100%;height:auto;max-height:440px}
+.stage svg text{font-family:Inter,sans-serif}
+.stage .t{font-size:15px;font-weight:600;fill:var(--ink)}.stage .s{font-size:14px;fill:var(--muted)}
+.stage .ind{fill:var(--ind)}.stage .red{fill:var(--red)}
+.stage .bx{fill:var(--pale);stroke:var(--line);stroke-width:1.5}
+.stage .bx2{fill:none;stroke:var(--ind);stroke-width:2}
+.stage .ln{stroke:var(--muted);stroke-width:2;fill:none}
+.stage .pkt{fill:var(--ind)}.stage .rd{fill:var(--red)}.stage .gr{fill:var(--muted)}
+.stage .redl{stroke:var(--red);stroke-width:3;fill:none}
+.stage .go{fill:var(--hl)}.stage .gotx{font-size:14px;font-weight:700;fill:#0d0f1a}
+.mctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.mprog{flex:1 1 120px;height:6px;border-radius:3px;background:var(--pale);overflow:hidden}
+.mprog i{display:block;height:100%;background:var(--ind);transform-origin:left;transform:scaleX(0)}
+.caps{margin:12px 0 0;padding-left:22px;display:grid;gap:6px}
+.caps li{color:var(--muted)}.caps li.on{color:var(--ink);font-weight:600}
+.check{margin-top:14px;border-radius:14px;background:var(--pale);padding:14px;display:grid;gap:10px}
+.check[hidden]{display:none}
+.check .ch{display:grid;gap:8px}
+.check .ch button{text-align:left;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 12px;font-size:15px}
+.check .ch button.right{background:#fff3b0;color:#0d0f1a;border-color:var(--hl)}.check .ch button.wrong{border-color:var(--red);text-decoration:line-through}
+</style>
+<section class="band panel" id="p-mech" role="tabpanel" aria-label="Mechanisms" hidden>
+ <div class="wrap">
+  <h2>Mechanisms</h2>
+  <p class="lede2">Nine short animations of how the services actually work. Each runs under 6 seconds, can be paused and replayed, and ends with one check question. Every step is also written out below the drawing.</p>
+  <div class="mgrid"><div class="mlist" id="mlist"></div><div id="mstage"></div></div>
+ </div>
+</section>
+
+<style>
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.num{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px;display:grid;gap:8px;align-content:start}
+.num h3{font-size:17px}
+.num .ans{font-weight:700;font-size:17px}
+.num .ans[hidden]{display:none}
+/* (b) FEEDBACK: the number appears only after the learner has tried to recall it */
+.num .ans.in{animation:up .3s ease-out}
+.num small{color:var(--muted);font-size:13px}
+.num .btn{justify-self:start}
+</style>
+<section class="band panel" id="p-nums" role="tabpanel" aria-label="Numbers" hidden>
+ <div class="wrap">
+  <h2>Numbers to recall</h2>
+  <p class="lede2">Say the answer out loud first, then tap Show.</p>
+  <div class="ngrid" id="ngrid"></div>
+ </div>
+</section>
+
+<style>
+.pgrid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.pgrid2{grid-template-columns:minmax(0,1fr)}}
+.box{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
+.box h3{font-size:19px;margin-bottom:12px}
+.brow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.brow .nm{display:flex;gap:8px;align-items:center;font-weight:600}
+.brow .nm .rb{width:24px;height:24px}.brow .nm .rb svg{width:14px;height:14px}
+.bar{position:relative;height:14px;border-radius:7px;background:var(--pale);overflow:hidden}
+.bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s ease-out}
+/* (e) PROGRESS: bars grow with transform:scaleX when mastery changes */
+.bar .sn{background:var(--amber)}.bar .mm{background:var(--indigo)}
+.brow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal div{aspect-ratio:1;border-radius:8px;background:var(--pale);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+.cal div.on{background:var(--indigo);color:#fff}
+.cal div.today{outline:2px solid var(--ink);outline-offset:1px}
+/* (e) PROGRESS: today's square pops once when the first answer of the day is saved */
+.cal div.pop{animation:qc .35s ease-out}
+.pnote{font-size:14px;color:var(--muted);margin-top:10px}
+</style>
+<section class="band panel" id="p-review" role="tabpanel" aria-label="Review" hidden>
+ <style>
+ .rvw{max-width:900px;margin:0 auto}
+ .rvhead{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:4px 0 18px}
+ .rvhead p{margin:0;flex:1 1 280px}
+ .rvgrp{margin:0 0 26px}
+ .rvgrp h3{font:700 19px "Space Grotesk",Inter,system-ui,sans-serif;margin:0 0 4px}
+ .rvgrp .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+ .rvrow{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:0 0 10px;display:grid;gap:6px}
+ .rvrow .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--muted)}
+ .rvrow .cue{font-weight:600;font-size:16px}
+ .rvrow summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600;color:var(--focus)}
+ .rvrow .ans{margin:4px 0 0}.rvrow .ans s{color:var(--muted)}
+ .rvtag{border:1.5px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:600;font-size:13px}
+ .rvtag.bad{border-color:var(--red);color:var(--red)}
+ .rvempty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;color:var(--muted)}
+ </style>
+ <div class="wrap">
+  <h2>Review</h2>
+  <p class="lede2">Every card you have got wrong at least once, grouped by where it stands now. Saved in this browser only.</p>
+  <div class="rvw">
+   <div class="rvhead"><p id="rvSum" aria-live="polite"></p><button class="btn main" id="rvDrill" type="button">Drill these now</button></div>
+   <div id="rvList"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band panel" id="p-prog" role="tabpanel" aria-label="Progress" hidden>
+ <div class="wrap">
+  <h2>Progress</h2>
+  <p class="lede2">Saved in this browser only. Boxes: 1 = review today, 2 = in 1 day, 3 = in 3 days, 4 = in 7 days, 5 = in 16 days.</p>
+  <div class="pgrid2">
+   <div class="box"><h3>Mastery by room</h3><div id="rbars"></div><p class="pnote">Amber = seen, indigo = mastered (box 4–5).</p></div>
+   <div style="display:grid;gap:22px">
+    <div class="box"><h3>Box distribution</h3><div id="bbars"></div></div>
+    <div class="box"><h3>Last 14 days</h3><div class="cal" id="cal"></div><p class="pnote" id="calnote"></p></div>
+    <div class="box"><h3>Back up</h3><p class="pnote" style="margin:0 0 10px">Save your progress as a small file, or load one made on another device. Importing merges: for each card the most recent answer wins.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="bkExp" type="button">Export file</button><button class="btn" id="bkCopy" type="button">Copy to clipboard</button><button class="btn" id="bkImp" type="button">Import file</button></div><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden><label class="pnote" for="bkPaste" style="display:block;margin:12px 0 4px">Or paste a backup here</label><textarea id="bkPaste" rows="3" style="width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px;font:13px ui-monospace,monospace"></textarea><div style="margin-top:8px"><button class="btn" id="bkGo" type="button">Import pasted text</button></div><p class="pnote" id="bkMsg" role="status" aria-live="polite" style="margin:10px 0 0"></p></div>
+    <div class="box"><h3>Reset</h3><p class="pnote" style="margin:0 0 10px">Clears every box, streak and setting for this trainer.</p><button class="btn" id="reset" type="button">Reset progress</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="band" style="border-top:1px solid var(--line);color:var(--muted);font-size:14px"><div class="wrap">Sources: your MLA quick mapping guide (49 Domain 1 rows + row 2:1.52), your Domain 1 pattern guide (red flags, pairs, answer-key notes) and your Practice Test 1 attempt 2 file (16 new rows, refs “T1-A2”). Refs: D1 T3 Q51 = Domain 1, Practice Test 3, Question 51. ⚠ notes come from the answer-key checks against AWS documentation.</div></footer>
+
+<script>
+{
+const KEY = 'mla-palace-d1-v1';
+const R = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- rooms ---------- */
+const IC = {
+ 1:'<path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+ 2:'<path d="M3 3v18M21 3v18M3 9h18M3 15h18"/><rect x="6" y="5" width="4" height="4"/><rect x="13" y="11" width="4" height="4"/>',
+ 3:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ 4:'<path d="M15 4a5 5 0 0 0 5 6l-9 9a2.2 2.2 0 0 1-3-3l9-9a5 5 0 0 0-2-3z"/>',
+ 5:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+ 6:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+ 7:'<path d="M12 3v18M7 21h10M4 7h16M4 7l-2 6h4zM20 7l-2 6h4z"/>',
+ 8:'<path d="M7 3h10v3H7zM7 6h10l2 3v11H5V9z"/><path d="M8 13h8"/>',
+ 9:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ 10:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-2 2-2 2-4M14 6c0-2 2-2 2-4"/>',
+ 11:'<path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/>',
+ 12:'<rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/>'
+};
+const ROOMS = [
+ {n:1,name:'Loading dock',topic:'Ingest & stream',col:'#0072B2',fg:'#fff'},
+ {n:2,name:'Stockroom',topic:'Store, format & access',col:'#E69F00',fg:'#0d0f1a'},
+ {n:3,name:'Map room',topic:'Catalog, connect & combine',col:'#009E73',fg:'#fff'},
+ {n:4,name:'Tool rack',topic:'Choose the prep tool',col:'#CC79A7',fg:'#0d0f1a'},
+ {n:5,name:'Scrub sink',topic:'Clean & fix values',col:'#56B4E9',fg:'#0d0f1a'},
+ {n:6,name:'Lathe shop',topic:'Feature engineering & encoding',col:'#D55E00',fg:'#fff'},
+ {n:7,name:'Balance room',topic:'Imbalance, splits & bias',col:'#882255',fg:'#fff'},
+ {n:8,name:'Pantry',topic:'Feature Store & data quality',col:'#999933',fg:'#0d0f1a'},
+ {n:9,name:'Vault',topic:'Sensitive data & PII',col:'#4D4D4D',fg:'#fff'},
+ {n:10,name:'Recipe kitchen',topic:'Fine-tuning, distillation & labeling data',col:'#44AA99',fg:'#0d0f1a'},
+ {n:11,name:'Library',topic:'RAG parsing & chunking',col:'#DDCC77',fg:'#0d0f1a'},
+ {n:12,name:'Archive stacks',topic:'Embeddings & vector stores',col:'#8B5A2B',fg:'#fff'}
+];
+const RM = Object.fromEntries(ROOMS.map(r => [r.n, r]));
+/* (a) CUE: every card, tile and bar carries its room's fixed colour and icon; static, never animated */
+const badge = n => `<span class="rb" style="--rc:${RM[n].col};--rf:${RM[n].fg}" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[n]}</svg></span>`;
+
+/* ---------- anchor objects ---------- */
+const AN = {
+ belt:{r:1,n:'Conveyor belt = Kinesis Data Streams',h:'Keeps every parcel even when a truck breaks down: durable, so an EC2 reboot loses nothing in flight.',s:'<rect x="4" y="30" width="40" height="6" rx="3"/><circle cx="10" cy="40" r="3"/><circle cx="24" cy="40" r="3"/><circle cx="38" cy="40" r="3"/><rect x="8" y="19" width="9" height="9"/><rect x="21" y="19" width="9" height="9"/><rect x="34" y="19" width="9" height="9"/>'},
+ chute:{r:1,n:'Delivery chute = Data Firehose',h:'A holding bin (300 s by default; set it to 0 for sub-second delivery), a Lambda trim station, and a Parquet press that only feeds S3.',s:'<path d="M6 8h36l-12 16v10H18V24z"/><path d="M18 40h12M24 34v6"/>'},
+ stopwatch:{r:1,n:'Stopwatch clerk = Managed Service for Apache Flink',h:'Tallies the belt every minute (windowed aggregation, Random Cut Forest); the Studio notebook is his live chart pad for SQL.',s:'<circle cx="24" cy="27" r="15"/><path d="M24 27v-9M20 6h8M24 6v6M36 14l3-3"/>'},
+ tapes:{r:1,n:'CCTV tape rack = Kinesis Video Streams',h:'Labelled “30 days”: live camera video in, stored footage you can replay later.',s:'<rect x="6" y="8" width="36" height="32" rx="3"/><circle cx="17" cy="20" r="5"/><circle cx="31" cy="20" r="5"/><path d="M10 33h28"/>'},
+ drawers:{r:2,n:'Date drawers = partitioned prefixes',h:'year/month/day drawers: Athena opens only the 7 it needs, and a chute drops day-90 drawers to the Glacier basement (archive, not shredder).',s:'<rect x="8" y="6" width="32" height="36" rx="2"/><path d="M8 18h32M8 30h32M21 12h6M21 24h6M21 36h6"/>'},
+ loaf:{r:2,n:'Loaf sliced by column = Apache Parquet',h:'Read only the slices (columns) you need; compressed, and it holds nested data.',s:'<path d="M8 20a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v20H8z"/><path d="M16 14v26M24 12v28M32 14v26"/>'},
+ hose:{r:2,n:'Hose from the tank = Pipe mode',h:'Training starts at once from the S3 tank; File mode fills a bucket first. A mounted file system is read in place.',s:'<rect x="4" y="10" width="14" height="22" rx="3"/><path d="M18 22c8 0 6 14 14 14h10M42 32v8"/>'},
+ surveyor:{r:3,n:'Surveyor with a clipboard = Glue crawler',h:'Walks the S3 data, infers the schema and draws the Data Catalog map that Glue ETL and Athena reuse.',s:'<rect x="10" y="8" width="28" height="34" rx="3"/><rect x="18" y="4" width="12" height="7" rx="2"/><path d="M16 20h16M16 27h16M16 34h10"/>'},
+ lake:{r:3,n:'Lake with one gatehouse = Lake Formation',h:'Every river (S3, on-prem PostgreSQL) meets in one governed lake.',s:'<path d="M4 34c6-4 10 4 16 0s10 4 16 0 8 2 8 2M4 41c6-4 10 4 16 0s10 4 16 0 8 2 8 2"/><path d="M18 27V15l6-6 6 6v12z"/>'},
+ magnifier:{r:3,n:'Twin-finder magnifier = Glue FindMatches',h:'Spots duplicates that are not exact: typos, partial addresses.',s:'<circle cx="20" cy="20" r="11"/><path d="M28 28l12 12M15 18h4M21 18h4"/>'},
+ bench:{r:4,n:'Visual workbench = SageMaker Data Wrangler',h:'One point-and-click bench to clean, merge, impute, balance and drop columns (the Canvas version is no-code for analysts). It has no DynamoDB socket.',s:'<path d="M4 22h40M8 22v18M40 22v18M12 31h24"/><path d="M12 22l4-10h6l-2 10M28 22v-8h8v8"/>'},
+ crane:{r:4,n:'Crane = Amazon EMR in Studio',h:'Lifts distributed big data (Spark, Hive, Presto) but needs an operator who writes code.',s:'<path d="M10 42V8h24M10 8l6 6M34 8v14M4 42h16"/><rect x="30" y="22" width="8" height="8"/>'},
+ patch:{r:5,n:'Patch kit = Impute',h:'Fills the gaps: the mean (or median) for numbers, the mode for categories.',s:'<rect x="8" y="14" width="32" height="20" rx="6"/><rect x="18" y="14" width="12" height="20"/><path d="M21 20h6M21 24h6M21 28h6"/>'},
+ sieve:{r:5,n:'Sieve = Filter',h:'Drops rows outside the range you set; that is how Data Wrangler removes outliers.',s:'<path d="M6 16h36l-8 18H14z"/><path d="M14 22h20M17 28h14M42 16l4-4"/>'},
+ switches:{r:6,n:'Row of light switches = one-hot encoding',h:'Exactly one switch on per category, with no false order; standardization rescales numbers to mean 0, standard deviation 1.',s:'<rect x="4" y="16" width="40" height="16" rx="3"/><rect x="9" y="20" width="6" height="8"/><rect x="21" y="20" width="6" height="8" fill="currentColor"/><rect x="33" y="20" width="6" height="8"/>'},
+ recipe:{r:6,n:'Recipe card = DataBrew recipe',h:'The same card is reused at inference, with the same parameters, so features never drift from training.',s:'<rect x="6" y="10" width="36" height="28" rx="3"/><path d="M12 18h24M12 24h24M12 30h14"/><circle cx="36" cy="32" r="3"/>'},
+ copier:{r:7,n:'Photocopier = oversampling with augmentation',h:'Copies the minority class and adds flips, rotations and brightness changes. SMOTE is a blender for tabular numbers only.',s:'<rect x="6" y="18" width="36" height="18" rx="3"/><path d="M12 18V8h24v10M12 36v6h24v-6M30 26h6"/>'},
+ jars:{r:7,n:'Three bean jars = stratified split',h:'Train, validation and test each hold the same ratio of rare beans.',s:'<path d="M5 14h10v26H5zM19 14h10v26H19zM33 14h10v26H33z"/><circle cx="10" cy="34" r="2" fill="currentColor"/><circle cx="24" cy="34" r="2" fill="currentColor"/><circle cx="38" cy="34" r="2" fill="currentColor"/>'},
+ scales:{r:7,n:'Two scales = CI vs DPL',h:'A headcount scale (class imbalance: how many in each group) beside a label-rate scale (DPL: how often each group gets the positive label).',s:'<path d="M24 6v34M12 40h24M8 12h32M8 12l-5 12h10zM40 12l-5 12h10z"/>'},
+ pantry:{r:8,n:'Two-door pantry = SageMaker Feature Store',h:'Front counter = online store (latest value, milliseconds); back cellar = offline store in S3 (full history). PutRecord is the delivery slot.',s:'<rect x="6" y="6" width="36" height="36" rx="2"/><path d="M24 6v36M19 24h-2M29 24h2"/>'},
+ turnstile:{r:8,n:'Turnstile with a rulebook = Glue Data Quality',h:'A DQDL ruleset inside the ETL job stops bad records before they reach the training bucket, and alerts the team.',s:'<path d="M8 42V14M40 42V14"/><circle cx="24" cy="24" r="4"/><path d="M24 24l-12-6M24 24l12-6M24 24v14"/>'},
+ mic:{r:9,n:'Microphone with a censor bleep = Transcribe PII redaction',h:'Spoken names, SSNs and card numbers are redacted while the audio is transcribed, so only clean text is stored.',s:'<rect x="18" y="6" width="12" height="20" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v8"/><path d="M8 15h32" stroke-width="5"/>'},
+ frost:{r:9,n:'Frosted glass = masking in place',h:'Redshift dynamic data masking (and Comprehend masking in Data Wrangler) hides sensitive values while the table keeps its shape: no copies.',s:'<rect x="6" y="8" width="36" height="32" rx="2"/><path d="M24 8v32M28 16h8M28 22h10M28 28h6"/>'},
+ checkpoint:{r:10,n:'Checkpoint barrier = ApplyGuardrail',h:'Screens each text for toxic content and PII without calling a model; drop the records where it intervenes.',s:'<path d="M6 42V18M6 22h36M14 22v-4M22 22v-4M30 22v-4"/><rect x="36" y="30" width="8" height="12"/>'},
+ cards:{r:10,n:'Index cards = JSONL training records',h:'One card per line: prompt on the front, completion on the back. Reuse logged cards instead of paying to rewrite them.',s:'<rect x="12" y="10" width="30" height="20" rx="2"/><rect x="6" y="17" width="30" height="20" rx="2"/><path d="M12 25h18M12 31h10"/>'},
+ projector:{r:11,n:'Projectionist = Bedrock Data Automation parser',h:'Transcribes speech, summarizes scenes and reads on-screen text, tables and diagrams; the default parser keeps only text.',s:'<rect x="6" y="18" width="26" height="16" rx="3"/><circle cx="14" cy="12" r="5"/><circle cx="26" cy="12" r="5"/><path d="M32 22l10-6v20l-10-6"/>'},
+ dolls:{r:11,n:'Nesting dolls = hierarchical chunking',h:'Match on the small doll (child chunk), hand over the big one (parent chunk). Long documents get split into logical segments first.',s:'<path d="M24 6a7 7 0 0 1 7 7c0 3-2 4-2 6 4 2 7 7 7 13a12 10 0 0 1-24 0c0-6 3-11 7-13 0-2-2-3-2-6a7 7 0 0 1 7-7z"/><circle cx="24" cy="32" r="5"/>'},
+ librarian:{r:11,n:'Librarian = Amazon Kendra and a clean corpus',h:'Understands natural-language questions; and a good librarian weeds duplicate copies and old drafts before shelving.',s:'<path d="M24 12c-6-4-14-4-18-2v28c4-2 12-2 18 2 6-4 14-4 18-2V10c-4-2-12-2-18 2zM24 12v28"/>'},
+ stamp:{r:12,n:'Dial stamp = an embeddings model',h:'Titan Text Embeddings V2 has a dial (1,024 / 512 / 256) and an 8,192-token input slot; Cohere Embed Multilingual stamps 100+ languages. A reranker only reorders.',s:'<path d="M18 6h12v12l6 6v6H12v-6l6-6zM8 38h32M14 44h20"/>'},
+ cabinet:{r:12,n:'Filing cabinet = vector store',h:'S3 Vectors is a cheap basement cabinet for rare lookups; Aurora pgvector is a new drawer in the database you already run; an OpenSearch cluster needs enough staff (nodes, IOPS).',s:'<rect x="8" y="6" width="32" height="36" rx="2"/><path d="M8 18h32M8 30h32"/><circle cx="24" cy="12" r="1.5" fill="currentColor"/><circle cx="24" cy="24" r="1.5" fill="currentColor"/><circle cx="24" cy="36" r="1.5" fill="currentColor"/>'}
+};
+const ancSVG = (id, cls = '') => { const a = AN[id]; return `<svg viewBox="0 0 48 48" class="${cls}" style="--ac:${RM[a.r].col}" aria-hidden="true">${a.s}</svg>`; };
+
+/* ---------- red flags (Domain 1 pattern guide) ---------- */
+const FLAGS = {
+ 1:'Batch tool for a real-time need', 2:'Self-managed cluster or fleet beside a managed option', 3:'Wrong stream or store for the data', 4:'Raw sensitive data stored before cleaning', 5:'Layout or format that forces full scans', 6:'Copying data that can be read in place', 7:"Data Wrangler asked to do what it can't", 8:'Tool built for another job', 9:'Store, catalog or query engine asked to transform', 10:'Custom code beside a managed feature', 11:'Manual step where automation fits', 12:'Training–serving skew', 13:'Encoding or statistic that fits the wrong type', 14:'Wrong Data Wrangler transform for the task', 15:'Imbalance handled backwards', 16:'Split that leaks or skews', 17:'Post-training metric before a model exists', 18:'Feature and fit concepts swapped', 19:'Vector store or embedding misconception', 20:'GenAI data-prep shortcut that fails'
+};
+
+/* ---------- answer-key notes and service changes ---------- */
+const KN = {
+ '1:3.51':{l:'Defensible, know the caveat',t:'Managed Service for Apache Flink is the clean answer for windowed aggregation. The Firehose + Lambda option is a stretch: Firehose transformation is record-level, and every returned record must carry the same recordId as an input record (Ok, Dropped or ProcessingFailed), so true one-minute aggregates are awkward.',s:[['Firehose data transformation requirements','https://docs.aws.amazon.com/firehose/latest/dev/data-transformation-status-model.html']]},
+ '1:3.31':{l:'Key may be wrong',t:"SageMaker training jobs natively mount Amazon EFS and Amazon FSx for Lustre (plus S3 input modes); FSx for NetApp ONTAP isn't a listed training data source. The key comes from a NetApp guide. On the real exam, expect EFS or FSx for Lustre when 'mount the file system to the training job' is the answer.",s:[['Setting up training jobs to access datasets','https://docs.aws.amazon.com/sagemaker/latest/dg/model-access-training-data.html']]},
+ '1:1.16':{l:'Defensible, know the caveat',t:'Pipe mode is accepted, but for millions of individual image files AWS now often points to FastFile mode, which streams S3 objects on demand behind a normal file path (S3 prefixes only). The option here pairs FastFile with FSx for Lustre, which is invalid, so Pipe wins among these choices.',s:[['Choose the best data source for training','https://aws.amazon.com/blogs/machine-learning/choose-the-best-data-source-for-your-amazon-sagemaker-training-job']]},
+ '1:3.28':{l:'Defensible, know the caveat',t:'The principle is right: reuse the training-time parameters at inference to avoid training–serving skew. But DataBrew recipe jobs run in batch, so applying a recipe to truly real-time requests needs the same logic in the serving path (for example, an inference pipeline). Remember the principle more than the tool.',s:[]}
+};
+const SC = {
+ kda:'Kinesis Data Analytics for SQL was discontinued on January 27, 2026; Managed Service for Apache Flink replaces it.',
+ gt:'SageMaker Ground Truth (an option in this question) is closed to new customers from July 30, 2026.',
+ cl:'SageMaker Clarify (named in this question) is closed to new customers.',
+ mm:'SageMaker Model Monitor (an option in this question) is closed to new customers.',
+ mt:'Amazon Mechanical Turk (an option in this question) is closed to new customers.'
+};
+
+/* ---------- 66 cards: [key, room, cue, pick, trap, refs, why, flag, anchor, service changes, exclude-from-distractors] ---------- */
+const RAW = [
+ ['1:3.51',1,'one-minute aggregations from a Kinesis stream','Managed Service for Apache Flink (Firehose + Lambda per key)','Periodic SageMaker Processing jobs',['D1 T3 Q51'],'batch, higher latency',1,'stopwatch',[],['1:2.20','1:2.62','A2:82']],
+ ['1:2.3',1,'strip fields + Parquet before storage, near real-time','Firehose Lambda transform + Parquet conversion','EC2 fleet transforms and converts',['D1 T2 Q3'],'servers to run',2,'chute',[],[]],
+ ['1:2.20',1,'durable ingest, near-real-time queries','Kinesis Data Streams + Managed Service for Apache Flink','Instance store, then Firehose to S3',['D1 T2 Q20'],'instance store is ephemeral',3,'belt',['kda'],['1:2.62','1:3.51','A2:82']],
+ ['1:2.23',1,'Firehose buffer too slow for sub-second alerts','zero buffering interval','caching on the OpenSearch dashboard',['D1 T2 Q23'],'ingestion delay remains',0,'chute',[],[]],
+ ['1:2.35',1,'live camera video + 30-day replay','Kinesis Video Streams with retention','Frames as Data Streams records',['D1 T2 Q35'],'records, not media',3,'tapes',[],[]],
+ ['1:2.62',1,'real-time anomalies on metric streams','Kinesis Data Streams + Flink + RCF','Comprehend analyzes the metrics',['D1 T2 Q62'],'Comprehend is for text',3,'stopwatch',['kda'],['1:2.20','1:3.51','A2:82']],
+ ['A2:82',1,'clickstream in near real time; SQL processing + notebooks for interactive analysis','Amazon MSK → Managed Service for Apache Flink → Flink Studio notebooks','Kinesis Data Streams → Firehose → Athena → Quick Suite',['D1 T1-A2 Q82'],'Athena queries data at rest after buffering into S3; no stream processing and no notebooks.',0,'stopwatch',[],['1:2.20','1:2.62','1:3.51']],
+
+ ['1:3.54',2,'7-day queries + 90-day archive','date partitions + lifecycle to Glacier','Lifecycle deletes logs after 90 days',['D1 T3 Q54'],'deletes instead of archiving',0,'drawers',[],['1:1.20']],
+ ['1:1.20',2,'ad hoc date filters on S3 CSVs','Athena CTAS with date partitions','Stream the CSVs into Redshift',['D1 T1 Q20','D1 T1-A2 Q75'],'warehouse to manage',0,'drawers',[],['1:3.54']],
+ ['1:2.73',2,'large nested data, fast loading','Apache Parquet','JSON',['D1 T2 Q73'],'verbose, slow to process',5,'loaf',[],[]],
+ ['1:3.31',2,'dataset already on FSx in the same VPC','mount the file system to the job (exam: EFS / FSx for Lustre)','Copy 8 TB to S3 first',['D1 T3 Q31'],'8 TB copy, time and cost',6,'hose',[],['1:1.16']],
+ ['1:1.16',2,'multi-TB S3 dataset, avoid I/O wait','Pipe input mode','FastFile mode with FSx for Lustre',['D1 T1 Q16'],'FastFile reads S3 only',0,'hose',[],['1:3.31']],
+ ['1:3.36',2,'DynamoDB data into a notebook','Boto3 from the notebook','Data Wrangler imports straight from DynamoDB',['D1 T3 Q36'],'no DynamoDB connector',7,'bench',[],[]],
+
+ ['1:2.85',3,'ETL + schema discovery + metadata store','AWS Glue crawler + Data Catalog + Glue ETL','EMR Spark infers the schema',['D1 T2 Q85'],'cluster + custom catalog',2,'surveyor',[],['1:1.60']],
+ ['1:1.60',3,'messy, unlabeled CSVs to prepare for training','Glue crawler → DataBrew → S3','EMR Spark to clean',['D1 T1 Q60'],'works, but costlier than DataBrew',2,'surveyor',[],['1:2.85']],
+ ['1:1.62',3,'aggregate S3 + on-prem sources, align schemas','AWS Lake Formation','Data Wrangler connects, aggregates and preprocesses',['D1 T1 Q62','D1 T1-A2 Q40'],'not large-scale aggregation',7,'lake',[],['1:2.85','1:1.60']],
+ ['1:1.53',3,'fuzzy duplicates, minimal code','AWS Glue FindMatches','Data Wrangler detects and groups duplicates',['D1 T1 Q53','D1 T1-A2 Q12'],'no fuzzy matching',7,'magnifier',[],[]],
+ ['A2:47',3,'Data Wrangler from S3, Redshift and Snowflake must always show the latest changes','Direct connections','Cataloged connections',['D1 T1-A2 Q47'],'cataloged data is a copy that can lag behind the source.',0,'bench',[],[]],
+
+ ['1:1.10',4,'visual low-code prep: clean, merge, drop columns','SageMaker Data Wrangler','Custom pandas or Glue code',['D1 T1 Q10','D1 T3 Q33','D1 T2 Q70'],'more effort than built-in',10,'bench',['gt','cl'],['1:2.84']],
+ ['1:2.84',4,'analysts, no code, data prep','Data Wrangler in SageMaker Canvas','Studio SQL extension (needs SQL)',['D1 T2 Q84'],'needs SQL code',0,'bench',[],['1:1.10','1:1.35']],
+ ['1:1.35',4,'aggregate sources, prep, visualize anomalies','SageMaker Data Wrangler','EMR Spark MLlib + custom dashboards',['D1 T1 Q35','D1 T1-A2 Q14'],'heavy setup and code',2,'bench',[],['1:2.84']],
+ ['1:3.10',4,'distributed big-data preprocessing','Amazon EMR in SageMaker Studio','Built-in SQL extension in SageMaker Studio',['D1 T3 Q10'],'sampling and EDA, not big data',0,'crane',['gt'],[]],
+ ['2:1.52',4,'small, messy, imbalanced data: is ML feasible?','exploratory data analysis first','Oversample, then train XGBoost',['D2 T1 Q52','D1 T1-A2 Q5'],'oversampling first skips checking data quality, missing values and feature importance.',0,'bench',[],[]],
+
+ ['1:3.52',5,'fill numeric gaps with the mean','Impute','Scale',['D1 T3 Q52'],'rescales; leaves gaps',14,'patch',[],[]],
+ ['1:2.16',5,'missing categorical values','Data Wrangler impute with the mode','Drop columns with missing values',['D1 T2 Q16'],'throws away features',14,'patch',['cl'],[]],
+ ['1:2.43',5,'remove outliers in Data Wrangler','Filter','Format string',['D1 T2 Q43'],'string formatting',14,'sieve',[],['1:2.10']],
+ ['1:2.10',5,'two extreme records skew a price model','remove outliers + log transform','Keep the outliers',['D1 T2 Q10'],'normalizing rescales, but the outliers stay',0,'sieve',[],['1:2.43']],
+
+ ['1:3.26',6,'keep only the most relevant features','feature selection','Feature transformation',['D1 T3 Q26'],'replaces or reshapes values',18,null,[],[]],
+ ['1:3.59',6,'structured vs unstructured feature engineering','normalize/impute vs tokenize/vectorize','Structured needs none',['D1 T3 Q59'],'both need engineering',18,null,[],[]],
+ ['1:2.4',6,'unordered categories for a neural network','one-hot encoding','Label encoding to integers',['D1 T2 Q4'],'implies a false order',13,'switches',[],['1:1.41','1:1.22']],
+ ['1:1.41',6,'encode categories + scale numbers, least effort','Data Wrangler one-hot + standardization','One-hot encode the numbers',['D1 T1 Q41','D1 T1-A2 Q37'],"one-hot doesn't do that",13,'switches',[],['1:2.4','1:1.22']],
+ ['1:1.22',6,'compound, categorical and numeric features','split / one-hot / standardize','building_size → Binning',['D1 T1 Q22'],"binning doesn't suit building size",0,'switches',[],['1:2.4','1:1.41']],
+ ['1:3.28',6,'same normalization at inference as training','reuse the DataBrew recipe','SageMaker Processing job derives new parameters',['D1 T3 Q28'],'new parameters break consistency',12,'recipe',[],[]],
+ ['1:3.9',6,'bias vs variance','high bias → underfit, high variance → overfit','High bias overfits',['D1 T3 Q9'],'effects swapped',18,null,[],[]],
+
+ ['1:1.30',7,'class imbalance, minimal effort','Data Wrangler balance data (oversample)','Feature Store balances classes automatically',['D1 T1 Q30','D1 T1-A2 Q72'],'stores features; no balancing',9,'copier',[],['1:2.42','A2:52']],
+ ['1:2.42',7,'few defect images vs many normal','oversample the minority (with augmentation)','Undersample the defect images',['D1 T2 Q42'],'minority gets smaller',15,'copier',[],['1:1.30','A2:52']],
+ ['1:2.17',7,'split imbalanced data reliably','stratified train/validation/test','Random split, ignore class mix',['D1 T2 Q17'],'sets may lack fraud',16,'jars',[],[]],
+ ['1:1.44',7,'production images vary in quality','Data Wrangler corrupt image transform','Filter low-quality images before inference',['D1 T1 Q44','D1 T1-A2 Q9'],'drops useful inputs',0,'copier',[],['1:2.42','A2:52']],
+ ['1:2.2',7,'pre-training: representation + label gap','CI + DPL','DI or DPPL (need predictions)',['D1 T2 Q2'],'post-training metric',17,'scales',['cl'],['A2:41']],
+ ['A2:52',7,'cracked panels <2% of images; improve the cracked class','Optimize for F1 + image augmentation of the cracked images','F1 + SMOTE on the cracked images',['D1 T1-A2 Q52'],'SMOTE interpolates tabular feature vectors; interpolated pixels aren’t realistic images.',0,'copier',[],['1:1.30','1:2.42','1:1.44']],
+ ['A2:41',7,'approved label uneven across age groups, before training','Difference in proportions of labels (DPL)','Class imbalance (CI)',['D1 T1-A2 Q41'],'CI counts members per group and ignores the labels.',0,'scales',[],['1:2.2']],
+
+ ['1:3.11',8,'transform, then store reusable features','Data Wrangler → Feature Store','Glue transforms to S3',['D1 T3 Q11'],'no feature store',0,'pantry',['cl'],['1:1.19','A2:39']],
+ ['1:1.19',8,'same features for training and real-time inference','SageMaker Feature Store (online + offline)','Separate DynamoDB + S3 copies',['D1 T1 Q19','D1 T2 Q51'],'two copies drift',12,'pantry',['gt','cl'],['1:3.11','A2:39']],
+ ['1:1.55',8,'Feature Store workflow order','feature group → ingest → build training set','Ingest before defining a group',['D1 T1 Q55'],'the feature group defines the schema first; records are ingested into it.',0,'pantry',[],[]],
+ ['1:2.61',8,'stop bad ETL data before training','Glue Data Quality (DQDL) in the ETL job','Weekly Athena queries',['D1 T2 Q61'],'manual, after the fact',11,'turnstile',['mm'],[]],
+ ['A2:39',8,'Flink-computed features: endpoint needs millisecond lookups + full history for training','Feature group with online + offline stores; PutRecord from the Flink app','Online store only + scheduled GetRecord job to build history',['D1 T1-A2 Q39'],"the online store keeps only the latest value, so the history can't be rebuilt.",0,'pantry',[],['1:1.19','1:3.11']],
+
+ ['1:3.40',9,'mask PII, keep structure','Comprehend + Data Wrangler PII masking','Glue removes the fields',['D1 T3 Q40'],'loses the structure',0,'frost',[],['A2:34']],
+ ['1:3.62',9,'hide PII columns in Redshift, no copies','Redshift dynamic data masking','Materialized view without the sensitive fields',['D1 T3 Q62'],'extra storage and refreshes',0,'frost',[],[]],
+ ['1:2.60',9,'remove spoken PII before storing text','Amazon Transcribe PII redaction','Send the audio to Comprehend DetectPiiEntities',['D1 T2 Q60'],'Comprehend reads text, not audio',20,'mic',[],[]],
+ ['A2:34',9,'remove PII from petabytes of unstructured feedback before training','AWS Glue interactive sessions (serverless Spark) + Detect PII transform','Comprehend DetectPiiEntities from Lambda for each object',['D1 T1-A2 Q34'],"per-object API calls don't scale to petabytes; you'd manage quotas, Lambda timeouts and custom redaction code.",0,'frost',[],['1:3.40']],
+
+ ['1:2.28',10,'clean fine-tuning data: toxic, PII, malformed','ApplyGuardrail + Glue Data Quality','Clarify CI drops records',['D1 T2 Q28'],'CI measures representation',8,'checkpoint',['cl'],[]],
+ ['1:2.37',10,'distill from logs, one use case, no regeneration','metadata filter + logged prompt-response pairs','Send prompts only, regenerate',['D1 T2 Q37'],'teacher regenerates; extra cost',20,'cards',[],[]],
+ ['A2:28',10,'CSV of tickets + approved summaries to fine-tune Llama 3.1 in Bedrock','JSONL: one record per line with prompt and completion fields, uploaded to S3','Upload the CSV and map the column headers in the job',['D1 T1-A2 Q28'],"customization jobs don't accept CSV and have no column-mapping setting.",0,'cards',[],[]],
+ ['A2:63',10,'3 of 12 ticket categories <1%, poor recall, evaluation must stay honest','Split first, then a Bedrock FM paraphrases minority tickets in the training set only','Duplicate minority tickets until balanced, then split',['D1 T1-A2 Q63'],'copies land in both training and test sets, inflating recall, and a balanced test set no longer matches production.',0,'copier',[],[]],
+ ['A2:68',10,'label 400,000 confidential claims, small budget, experts have a few hours a week, never used Ground Truth','Bedrock batch inference with a few-shot prompt pre-labels; experts review a stratified sample + uncertain records','New Ground Truth job with automated labeling + private workforce',['D1 T1-A2 Q68'],'Ground Truth is closed to new customers (from July 30, 2026), and its active learning still needs thousands of expert labels.',0,'cards',['gt','mt'],[]],
+
+ ['1:3.12',11,'semantic search over S3 documents','Amazon Kendra','Glue catalog plus Athena semantic queries',['D1 T3 Q12'],'SQL, not semantic search',9,'librarian',[],[]],
+ ['1:2.39',11,'RAG over long videos','knowledge base + Bedrock Data Automation parser','Ingest transcripts only',['D1 T2 Q39'],'loses on-screen content',20,'projector',[],['A2:24']],
+ ['A2:24',11,'knowledge base misreads tables and wiring diagrams in PDFs, least custom code','Bedrock Data Automation or a foundation model as the parser, then resync','Semantic chunking with a higher breakpoint threshold',['D1 T1-A2 Q24'],'chunking changes where text splits, not how tables and diagrams are extracted; the default parser outputs text only.',0,'projector',[],['1:2.39']],
+ ['A2:10',11,'small chunks match precisely but answers miss surrounding steps; big chunks lose precision','Hierarchical chunking: small child chunks for matching, larger parent chunks returned','Fixed-size 1,500-token chunks with 50% overlap',['D1 T1-A2 Q10'],'big chunks still mix unrelated topics, so precision stays low, and 50% overlap multiplies vectors and cost.',0,'dolls',[],['A2:67']],
+ ['A2:67',11,'Titan Text Embeddings V2 fails with a validation error on 80,000-character documents','Split each document into logical segments within the input limit, embed each','Set maxTokenCount to 16,000',['D1 T1-A2 Q67'],"Titan embeddings models don't support maxTokenCount; the input limit (8,192 tokens / 50,000 characters) is fixed.",0,'dolls',[],['A2:10']],
+ ['A2:58',11,'RAG returns near-identical chunks and cites outdated drafts','Before ingestion: drop exact duplicates by content hash and near-duplicates by embedding similarity; keep the latest approved version','Add a reranker to remove the duplicates',['D1 T1-A2 Q58'],'a reranker reorders by relevance, so equally relevant duplicates stay side by side, and the drafts stay in the store.',0,'librarian',[],[]],
+
+ ['1:2.54',12,'cut vector storage with smaller embeddings','512-dimension index + re-embed everything','normalize=false to shrink vectors',['D1 T2 Q54'],"normalize doesn't change size",19,'stamp',[],[]],
+ ['1:2.58',12,'huge vector set, rare queries, cheapest','Amazon S3 Vectors','Aurora pgvector, always-on',['D1 T2 Q58'],'always-on database cost',19,'cabinet',[],[]],
+ ['A2:29',12,'store vectors in the Aurora PostgreSQL we already run; strong SQL team','pgvector extension + table with vector, text and metadata columns (HNSW + GIN indexes)','DynamoDB table with embeddings as list attributes',['D1 T1-A2 Q29'],"DynamoDB isn't a supported knowledge base vector store, and it adds a new database technology.",0,'cabinet',[],[]],
+ ['A2:60',12,'knowledge base ingestion failures; Easy-create OpenSearch domain shows high CPU, write rejections, storage nearly full','Scale data nodes and storage, raise IOPS and throughput, then sync again','Higher StartIngestionJob quota to run jobs in parallel',['D1 T1-A2 Q60'],'one job already overloads the domain; parallel jobs add load.',0,'cabinet',[],[]],
+ ['A2:78',12,'knowledge base over Spanish, Portuguese and French PDF guides','Cohere Embed Multilingual as the embeddings model','Cohere Rerank to generate the embeddings',['D1 T1-A2 Q78'],"a reranker reorders retrieved results; it doesn't create the vectors.",0,'stamp',[],[]]
+];
+const CARDS = RAW.map(([k, r, cue, pick, not, refs, why, f, a, sc, ex]) => ({k, r, cue, pick, not, refs, why, f, a, sc, ex, kn: KN[k] || null, isNew: k.startsWith('A2:')}));
+const CK = Object.fromEntries(CARDS.map(c => [c.k, c]));
+/* ---------- deeper WHY: one chain per card, one principle per room ---------- */
+const DEEP = {"1:3.51": ["Flink keeps state for each one-minute window, so it can count page views and time per session as events arrive, with low latency and no cluster for you to run.", "SageMaker Processing jobs start, read data at rest and stop. Run on a schedule they add minutes of delay and a schedule to manage.", "A Processing job would win for a nightly refresh over days of data. The words 'continuously' and 'one-minute' rule it out here."], "1:2.3": ["Firehose can call a Lambda on each batch before delivery (drop email and ip_address, add session_hour) and convert JSON to Parquet in the same stream, so raw PII is never stored.", "An EC2 fleet can do the same work, but you size, patch and scale the servers. That breaks 'least overhead'.", "A server-based consumer would only win if the transform were long-running or stateful, which Firehose can't do."], "1:2.20": ["Kinesis Data Streams replicates records durably, so an EC2 reboot loses nothing in flight, and Flink can query the live stream in near real time.", "Instance store is wiped when the instance stops, and EBS isn't a streaming path. Neither survives the failure or gives live queries.", "Firehose to S3 plus Athena is fine when a few minutes of delay is acceptable and nothing is lost on reboot."], "1:2.23": ["Firehose waits to fill a buffer before delivering. Setting the buffer interval to zero with buffering hints makes it deliver as data arrives, which closes the gap for sub-second alerts.", "Caching on the dashboard speeds up reads, but the delay is before the data reaches OpenSearch, so the cache never sees it earlier.", "Caching helps when dashboard queries are slow. Here the stem blames ingestion delay (the 60-second buffer; the default is 300 s)."], "1:2.35": ["Kinesis Video Streams is built for live media. It ingests camera streams, keeps them for the retention period you set (30 days here), and lets you read live and replay later.", "Kinesis Data Streams carries small data records, not media with timestamps and fragments. You would hand-build frame handling and storage.", "Data Streams fits events and sensor readings. Video needs the video service."], "1:2.62": ["Data Streams takes thousands of records per second, Flink evaluates them as they arrive, and Random Cut Forest scores each point as normal or anomalous. All of it is managed.", "Comprehend analyzes text (sentiment, entities). Latency, packet loss and jitter are numbers.", "Comprehend would win if the stream carried customer messages or log text to classify."], "A2:82": ["Clickstream events arrive on a Kafka stream (MSK). Managed Service for Apache Flink processes them with SQL as they flow, and Flink Studio notebooks let you explore the live stream interactively.", "Data Streams to Firehose to Athena first buffers data into S3 and then queries data at rest. It has no stream processing and no notebook on the live stream.", "Athena fits when minutes of delay is fine and the analysis is on stored data. This stem asks for near real time with interactive notebooks."], "1:3.54": ["Partitions by year/month/day let Athena open only the seven folders a weekly report needs, so it scans less and costs less. A lifecycle rule moves objects to Glacier at day 90, so they are archived, not lost.", "Deleting after 90 days breaks 'archive to cheaper storage', and unpartitioned logs make every query scan everything.", "Expiring (deleting) would be right only if the stem said the data may be discarded after 90 days."], "1:1.20": ["Athena CTAS reads the CSVs once and writes a new table partitioned on observation date (it can also write Parquet), so later date filters touch only matching partitions. It is serverless.", "Loading into Redshift works, but it adds a warehouse to provision and manage for what is only an ad hoc query need.", "Redshift would win for heavy repeated joins and dashboards with many concurrent users."], "1:2.73": ["Parquet stores data by column, compressed, with nested types, so Canvas reads only the columns it needs and loads faster than row-based text.", "JSON repeats field names in every record and must be parsed as text. CSV is flat and cannot hold nested fields.", "CSV is fine for small flat tables, or when a tool accepts nothing else."], "1:3.31": ["When the data already sits on a file system in the same VPC, mount it into the training job and read it in place. There is no 8 TB copy before step one. On the real exam the natively supported choices are EFS and FSx for Lustre.", "Copying 8 TB into S3 first costs hours and storage, and DataSync only keeps a second copy in sync.", "Copy to S3 when the data is small, or when the file system isn't a supported training source (the ⚠ note on this card explains the ONTAP caveat)."], "1:1.16": ["Pipe mode streams data from S3 to the training instance, so training starts at once and the disks don't have to hold several TB.", "FastFile reads only from S3, so pairing it with FSx for Lustre is invalid. File mode downloads everything before training starts.", "FastFile is often the better modern choice for millions of small S3 files that need random access. File mode is fine for small data."], "1:3.36": ["Boto3 queries DynamoDB straight from the notebook, so there is no export, store and reload step.", "Data Wrangler has no DynamoDB import. Its sources include S3, Athena, Redshift and Snowflake.", "Exporting to S3 is right when you need repeated large-scale analytics on a snapshot."], "1:2.85": ["A Glue crawler scans S3, infers the schema and writes table definitions to the Data Catalog. Glue ETL then reads those tables, so discovery and metadata are automatic.", "EMR with Spark can infer schemas, but you run the cluster and have to build and maintain your own metadata store.", "EMR would win if you already run large Spark workloads or need custom processing Glue doesn't support."], "1:1.60": ["The order is crawler first (infer the missing schema), DataBrew second (clean visually, fill gaps, no code), then store the result back in S3 for training.", "Redshift Spectrum queries S3 data but needs a schema already defined. It doesn't infer one. EMR Spark can clean data but is more work than DataBrew.", "EMR would win for very large or highly custom cleaning logic."], "1:1.62": ["Lake Formation builds a governed data lake that pulls S3 and on-premises databases together, with one place for permissions and schemas.", "Data Wrangler preps one dataset in a flow. It isn't built to aggregate and govern many sources at scale, and DMS only migrates data.", "Data Wrangler would win when one analyst needs to visually prepare one dataset."], "1:1.53": ["FindMatches is an ML transform that learns what a duplicate looks like from labeled examples, so it catches misspelled names and partial addresses.", "Data Wrangler's duplicate handling matches exact values only.", "If the duplicates were exact only, a plain drop-duplicates step would be enough."], "A2:47": ["A direct connection queries the source every time you import, so the data you see is current.", "A cataloged connection reads a registered copy held in a catalog, and that copy can lag behind the source.", "Cataloged fits when you want governed, shared, stable datasets and a little lag is acceptable."], "1:1.10": ["Data Wrangler gives one visual interface to select, clean, explore and visualize data, then export the flow.", "Pandas or Glue code can do the job, but it takes more effort than the built-in transforms.", "Custom code wins when the transform doesn't exist in Data Wrangler or must run inside a production pipeline."], "1:2.84": ["Canvas is a no-code, point-and-click workspace. Data Wrangler inside it lets analysts combine, transform and clean data without writing code.", "The Studio SQL extension needs SQL, EMR needs code, and JumpStart is a model hub, not a prep tool.", "The SQL extension wins for people who write SQL and want sampling and exploration in notebooks."], "1:1.35": ["Data Wrangler can import both the S3 logs and the on-premises SQL source, aggregate and prepare them, and visualize anomalies in one tool.", "EMR with Spark MLlib plus custom dashboards means standing up a cluster and writing code for work Data Wrangler does visually.", "At very large scale with custom models, EMR would win."], "1:3.10": ["EMR in Studio gives you Spark, Hive and Presto, so big data across several sources is processed in a distributed way.", "The SQL extension is for sampling and exploration. It isn't a distributed transform engine.", "The SQL extension wins for quick exploration of a sample."], "2:1.52": ["Before modelling, exploratory data analysis shows data quality, missing values and feature importance, so you learn whether ML is feasible at all.", "Oversampling first assumes the problem is only imbalance. With small, messy data it can multiply the noise.", "Oversample once EDA confirms the data is clean enough and imbalance is the real issue."], "1:3.52": ["Impute fills missing values with a statistic such as the column mean.", "Scale rescales values but leaves the gaps. Drop removes rows. Encode is for categories.", "Drop is fine when few rows are missing at random. Scaling comes after imputing."], "1:2.16": ["A category has no meaningful average, so the fill is the mode, the most frequent value.", "Dropping every column with gaps throws away useful features, and a mean needs numbers.", "Dropping a column only makes sense when it is mostly empty."], "1:2.43": ["Filter keeps only the rows inside the range you set, which removes the outliers.", "Format string changes how text looks, and Impute fills gaps. Neither removes out-of-range rows.", "To keep every row, you would cap (clip) the values instead of filtering."], "1:2.10": ["Two extreme records drag the model toward values typical houses never have. Removing them and log-transforming the right-skewed Floor Area gives a model that is accurate for typical homes.", "Keeping the outliers and only normalizing rescales them, but they still dominate. One-hot encoding a continuous value makes no sense.", "Keep outliers when they are real cases the model must predict, for example if luxury estates are the target."], "1:3.26": ["Feature selection keeps the subset of existing features that matters most, which reduces complexity and often error.", "Extraction builds new features (PCA), creation adds features, and transformation reshapes them. None of them chooses a subset.", "Extraction wins when you must reduce dimensions but still keep information from every input."], "1:3.59": ["Structured data needs normalizing and handling missing values. Text and images must first become numbers: tokenization and vectorization.", "Both kinds need engineering, but the tasks differ by type, so 'none' and 'identical' are wrong.", "Hook: structured = clean and scale, unstructured = tokenize and vectorize."], "1:2.4": ["One-hot gives each fabric its own 0/1 column, so the network doesn't treat Silk as 'bigger' than Cotton.", "Label encoding to 1, 2, 3 implies an order. PCA and min-max scaling need numbers already.", "Label (ordinal) encoding is right when the categories do have an order, such as small, medium, large."], "1:1.41": ["The right transform per type: one-hot for categories, standardization for numbers, all in Data Wrangler with no code.", "One-hot encoding doesn't turn numbers into categories. Athena SQL and Glue scripts are manual work.", "Binning turns numbers into categories, if you ever need that."], "1:1.22": ["building_type_year is a compound value, so split it into parts. City has no order, so one-hot. building_size is a number, so standardize.", "Binning groups numeric ranges and doesn't suit an exact size here.", "Binning wins when only the size band matters, not the exact value."], "1:3.28": ["A z-score uses the training mean and standard deviation. Reusing the same recipe scales inference data exactly as the model saw it in training.", "Recomputing parameters on new data shifts the scale each time, so the same value maps to a different number (training–serving skew).", "Recompute only when you retrain, then use the new parameters everywhere from then on."], "1:3.9": ["High bias means the model is too simple and misses patterns, so it underfits. High variance means it is too sensitive to the training data, so it overfits.", "Options that swap the two, or say to raise both, are wrong.", "Hook: bias is wrong assumptions (too simple). Variance is wobble with the data (too complex)."], "1:1.30": ["Data Wrangler's balance data transform oversamples the minority class without code.", "Feature Store stores features and does no balancing. Custom Glue scripts take code, and DataBrew has no native balancing.", "Custom code wins when you need unusual sampling rules."], "1:2.42": ["Oversampling gives the model more minority examples to learn from. With images, add augmented variants.", "Undersampling the 300 defect images makes the rare class even smaller. Training longer doesn't change the imbalance.", "Undersample the majority class when data is plentiful and training time is the problem."], "1:2.17": ["A stratified split keeps the fraud ratio in every set, so each contains fraud. Separate training, validation and test sets give honest tuning and a final unseen check.", "A random split can leave a set with almost no fraud, and merging validation and test blurs tuning with testing.", "A plain random split is fine when classes are balanced and data is plentiful."], "1:1.44": ["The corrupt image transform adds realistic imperfections such as blur and brightness changes to training images, so the model learns to cope with lighting and quality differences.", "Filtering low-quality images before inference throws away inputs that production will keep sending.", "Filtering fits truly broken files, not natural variation."], "1:2.2": ["Before training only the dataset exists, so you can measure class imbalance (how many members per group) and DPL (how often each group has the positive label).", "DI, DPPL and recall difference are computed from a trained model's predictions.", "After training, use the post-training metrics to check the model's behaviour."], "A2:52": ["F1 balances precision and recall for a rare class, and image augmentation creates realistic extra cracked-panel images.", "SMOTE interpolates between tabular feature vectors. Interpolated pixels don't make realistic images.", "SMOTE suits tabular numeric features."], "A2:41": ["DPL measures the difference in the share of positive labels between groups, which is exactly an uneven approval rate.", "CI counts members per group and ignores their labels.", "CI answers 'is one group under-represented?'"], "1:3.11": ["Data Wrangler does the transforms, and Feature Store then holds the engineered features for reuse in training and inference.", "Glue to S3 and a load through the SDK has no feature repository: no sharing and no online lookup. Feature Store itself doesn't transform.", "Plain S3 is fine when features are used once, in batch."], "1:1.19": ["Feature Store has an online store (latest value, low latency) and an offline store (history in S3). You feed it once, so training and inference see the same values.", "Separate DynamoDB and S3 copies drift apart over time.", "A single database is fine when there is no separate training history."], "1:1.55": ["The feature group defines the schema and where features live. You then ingest records into it, then build the training set from the offline store.", "You can't ingest into something that doesn't exist yet, and you can't build a training set before data is loaded.", "Hook: define, load, use."], "1:2.61": ["A Glue Data Quality ruleset (DQDL) in the ETL job checks nulls, ranges and allowed values, and can stop the job and alert before bad data reaches training.", "Weekly Athena queries find problems after they have already hurt the model.", "Model Monitor watches deployed endpoint data, not ETL output."], "A2:39": ["A feature group with both stores: PutRecord writes to both, the endpoint reads the latest value in milliseconds, and training reads the full history from the offline store.", "The online store keeps only the latest value, so history can't be rebuilt from it.", "Online-only fits when you never need history."], "1:3.40": ["Comprehend detects PII, and in Data Wrangler you can mask it in place, so the rows and their order stay intact.", "Removing the fields loses the structure. Encryption protects data at rest but isn't masking, and Inspector scans for vulnerabilities.", "Removal is fine when the columns aren't needed."], "1:3.62": ["Dynamic data masking changes what a query returns for those columns, at query time. The source data is untouched and nothing is copied.", "A materialized view stores another copy and needs refreshes. Row-level security hides rows, not columns.", "Row-level security fits when users may see only some rows."], "1:2.60": ["Transcribe turns speech into text and can redact PII during the job, so only redacted text is ever stored.", "Comprehend reads text, not audio. Macie finds sensitive data in S3 but doesn't redact audio, and a guardrail doesn't attach to a bucket.", "Comprehend fits once you already have text."], "A2:34": ["Glue interactive sessions run serverless Spark, so the Detect PII transform scales across petabytes.", "Calling Comprehend per object from Lambda hits quotas and timeouts and needs custom redaction code.", "The Comprehend API is fine for small volumes."], "1:2.28": ["Two screens: ApplyGuardrail checks text for toxic content and PII without calling a model, and Glue Data Quality rules catch malformed records (missing completions, over-length text).", "Clarify's CI measures group representation, not content. Bedrock jobs don't screen content, and extra epochs just learn from the bad rows.", "If the data had no toxic or PII concern, the quality rules alone would do."], "1:2.37": ["Filter the logs by use_case so every example is relevant, and use the logged prompt-response pairs so the teacher doesn't have to regenerate responses.", "Prompts only makes the teacher regenerate (extra cost), unfiltered logs dilute the data, and fine-tuning the teacher isn't distillation.", "Prompts-only is right when no good responses were logged."], "A2:28": ["Bedrock customization jobs read JSONL from S3: one JSON record per line, with the fields the model expects, such as prompt and completion.", "A CSV isn't accepted, and the job has no column-mapping setting.", "Convert first, then upload."], "A2:63": ["Split first so the test set stays real. Then a foundation model paraphrases minority tickets into the training set only, which adds variety without leaking.", "Duplicating minority tickets before the split puts copies in the test set, which inflates recall. A balanced test set also no longer matches production.", "Duplicating after the split is safe but adds no variety."], "A2:68": ["A foundation model labels the 400,000 claims cheaply through batch inference with a few-shot prompt. The experts' few hours go on a stratified sample and the uncertain records.", "Ground Truth is closed to new customers (per your file), and its active learning still needs thousands of expert labels.", "Human labelling wins when labels must be near perfect, for example in high-stakes decisions."], "1:3.12": ["Kendra indexes the S3 documents and answers natural-language questions by meaning. It is managed, so there is nothing to build.", "Glue plus Athena is SQL over tables, Comprehend extracts phrases, and a custom search engine is something you build and run.", "Athena fits structured queries over tables."], "1:2.39": ["A Bedrock Data Automation parser extracts transcripts, scene summaries and on-screen text from video, so the knowledge base holds everything.", "Transcripts only lose the on-screen text and demonstrations, and the default parser skips video.", "Transcribe alone is enough when the videos are only speech."], "A2:24": ["A parser that understands layout (Bedrock Data Automation or a foundation model) turns tables and wiring diagrams into text. Resync afterwards.", "Semantic chunking changes where text splits, not how tables and diagrams are read. The default parser outputs text only.", "Chunking changes fix context that is cut apart, not extraction."], "A2:10": ["Hierarchical chunking matches small child chunks (precise) and returns their larger parent chunk (full context).", "Large fixed chunks mix topics, and 50% overlap multiplies vectors and cost.", "Fixed-size chunking is fine for uniform, short documents."], "A2:67": ["Titan Text Embeddings V2 has a fixed input limit (8,192 tokens or 50,000 characters). Splitting each document into logical segments within that limit fixes the error.", "Titan embeddings models have no maxTokenCount setting, so raising it does nothing.", "Hook: the limit belongs to the model. Change the data, not a parameter."], "A2:58": ["Remove exact duplicates (content hash) and near-duplicates (embedding similarity) before ingestion, and keep the latest approved version.", "A reranker reorders by relevance. Identical chunks stay tied, and the old drafts stay in the store.", "A reranker fits when results are relevant but badly ordered."], "1:2.54": ["A vector index has a fixed dimension. Going from 1,024 to 512 needs a new 512 index and re-embedding every document. Titan V2 offers 1,024, 512 and 256.", "normalize doesn't change vector size, and mixed dimensions break search.", "Hook: 512 keeps about 99% of the 1,024-dimension accuracy (see the Numbers tab), so the saving costs little."], "1:2.58": ["S3 Vectors stores vectors in S3 and bills for storage and queries, with no always-on servers. That suits a huge set with few queries.", "Aurora pgvector and an OpenSearch cluster bill for always-on capacity, and ElastiCache isn't a supported store.", "OpenSearch wins for high query rates and low latency."], "A2:29": ["Aurora PostgreSQL with pgvector stores vectors in a table with vector, text and metadata columns, plus HNSW and GIN indexes. Your SQL team already runs it.", "DynamoDB isn't a supported knowledge base vector store and adds a new database technology.", "Pick another store if you have no PostgreSQL."], "A2:60": ["Ingestion failures with high CPU, write rejections and nearly full storage mean the domain is undersized. Scale data nodes and storage, raise IOPS and throughput, then sync again.", "One job already overloads the domain, so raising the StartIngestionJob quota to run jobs in parallel only adds load.", "A quota increase helps when the target has spare capacity and concurrency is the limit."], "A2:78": ["An embeddings model turns chunks into vectors. Cohere Embed Multilingual supports 100+ languages, so Spanish, Portuguese and French share one index.", "Cohere Rerank only reorders results that were already retrieved.", "Rerank is for improving ranking after retrieval."]};
+const RWHY = {"1": "Pick the ingest path with two questions: how fresh must the data be, and what must survive a failure? A durable stream gives you replay and many readers. Firehose is managed delivery with buffering. Flink does windows and live queries. Video has its own stream type.", "2": "Storage layout decides how much data a query or a training job touches. Partitions cut what Athena scans, columnar formats cut what it reads inside a file, and the input mode decides how long training waits to start.", "3": "Data has to be discovered, catalogued and joined before it is useful. A crawler discovers schemas, Lake Formation governs many sources, FindMatches handles fuzzy duplicates and Kendra searches by meaning.", "4": "Choose the prep tool by who does the work and how big the data is: visual and low-code means Data Wrangler (Canvas for analysts), distributed code means EMR. First check the data is worth modelling at all.", "5": "Cleaning means matching the fix to the defect. A gap is imputed (mean or median for numbers, mode for categories), an out-of-range row is filtered, and extremes or skew are removed and log-transformed.", "6": "Models only take numbers on comparable scales. Encode categories without inventing an order, scale numbers, keep the same parameters at inference, and keep the features that carry signal.", "7": "Rare classes and fairness are settled before training. Split first (stratified), add minority examples to the training set only, and measure bias with dataset metrics while no model exists yet.", "8": "A feature must be identical in training and in serving. Feature Store keeps one definition with an online and an offline view, and Glue Data Quality stops bad data upstream.", "9": "Remove or mask sensitive data at the earliest point it becomes readable, and before it is stored. Speech goes to Transcribe, text to Comprehend, tables to masking in place, and petabytes to Glue Detect PII.", "10": "Customization data must be clean, correctly shaped (JSONL) and honest: screen out toxic or PII records, keep the test set real, reuse logged responses, and label cheaply with a model, with experts reviewing a sample.", "11": "RAG quality is decided at ingestion. Parse every content type, chunk so matching is precise but context stays whole, and clean the corpus of duplicates and stale drafts.", "12": "The embeddings model sets the vector size, and the index must match it. Choose the store by query rate, latency and what you already run."};
+const DLAB = ['Why is it right?', 'Why does the trap fail?', 'Edge or hook'];
+const deepHTML = k => DEEP[k] ? `<ol class="deep">${DEEP[k].map((t, i) => `<li><b>${DLAB[i]}</b> ${esc(t)}</li>`).join('')}</ol>` : '';
+const label = c => c.isNew ? 'T1-A2 Q' + c.k.slice(3) : 'Row ' + c.k;
+
+/* ---------- spacing (Leitner) ---------- */
+const INT = [0, 1, 3, 7, 16];
+const dayNum = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+function applyAnswer(st, key, right, today) {
+  const c = st.c[key] || {b: 1, d: today, r: 0, w: 0};
+  if (right) { c.b = Math.min(5, c.b + 1); c.r++; } else { c.b = 1; c.w++; }
+  c.d = today + INT[c.b - 1]; c.l = today;
+  st.c[key] = c; st.h[today] = (st.h[today] || 0) + 1;
+  return c;
+}
+const isDue = (st, key, today) => st.c[key] && st.c[key].d <= today;
+function rng32(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function buildSession(st, today, rnd = Math.random, size = 20, only = null) {
+  const due = CARDS.filter(c => isDue(st, c.k, today)).sort((a, b) => st.c[a.k].d - st.c[b.k].d || st.c[a.k].b - st.c[b.k].b);
+  const fresh = shuffle(CARDS.filter(c => !st.c[c.k]), rnd);
+  const pool = only ? shuffle(CARDS.filter(c => only.includes(c.k)), rnd) : shuffle(due, rnd).sort((a, b) => st.c[a.k].d - st.c[b.k].d).concat(fresh);
+  const out = [];
+  while (out.length < size && pool.length) {
+    const n = out.length, block = n >= 2 && out[n - 1].r === out[n - 2].r ? out[n - 1].r : null;
+    let i = pool.findIndex(c => c.r !== block);
+    if (i < 0) i = 0;
+    out.push(pool.splice(i, 1)[0]);
+  }
+  return out.map(c => c.k);
+}
+function buildOptions(c, rnd = Math.random) {
+  const ban = new Set([c.k, ...c.ex]);
+  const seen = new Set([c.pick.toLowerCase(), c.not.toLowerCase()]);
+  const pickD = list => { const res = []; for (const d of shuffle(list, rnd)) { const t = d.pick.toLowerCase(); if (ban.has(d.k) || seen.has(t)) continue; seen.add(t); res.push({t: d.pick, kind: 'd', k: d.k}); if (res.length === 2) break; } return res; };
+  let ds = pickD(CARDS.filter(d => d.r === c.r));
+  if (ds.length < 2) ds = ds.concat(pickD(CARDS.filter(d => d.r !== c.r && !ds.some(x => x.k === d.k)))).slice(0, 2);
+  return shuffle([{t: c.pick, kind: 'pick'}, {t: c.not, kind: 'trap'}, ...ds], rnd);
+}
+
+/* ---------- state ---------- */
+let st = {v: 1, c: {}, h: {}, m: 'choose'};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.c) st = Object.assign(st, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const today = () => dayNum();
+const roomStat = n => { const cs = CARDS.filter(c => c.r === n), m = cs.filter(c => st.c[c.k] && st.c[c.k].b >= 4).length, s = cs.filter(c => st.c[c.k]).length; return {len: cs.length, m, s, cls: m / cs.length >= .6 ? 'mas' : s ? 'lrn' : 'new'}; };
+const dueCount = () => { const t = today(); return {rev: CARDS.filter(c => isDue(st, c.k, t)).length, fresh: CARDS.filter(c => !st.c[c.k]).length}; };
+const streak = () => { const t = today(); let d = st.h[t] ? t : t - 1, n = 0; while (st.h[d]) { n++; d--; } return n; };
+const nextDue = () => { const ds = Object.values(st.c).map(c => c.d); return ds.length ? Math.min(...ds) : null; };
+
+/* ---------- floor plan + today card ---------- */
+const POS = {1:[1,1],2:[2,1],3:[3,1],4:[4,1],5:[4,2],6:[3,2],7:[2,2],8:[1,2],9:[1,3],10:[2,3],11:[3,3],12:[4,3]};
+const DIR = {1:'r',2:'r',3:'r',4:'d',5:'l',6:'l',7:'l',8:'d',9:'r',10:'r',11:'r'};
+const ARW = {r:'→',l:'←',d:'↓'};
+function renderPlan() {
+  $('#pgrid').innerHTML = ROOMS.map(r => { const s = roomStat(r.n), [c, w] = POS[r.n], d = DIR[r.n];
+    return `<button class="room ${s.cls}" type="button" data-r="${r.n}" style="grid-column:${c};grid-row:${w}" aria-label="Room ${r.n}, ${esc(r.name)}: ${esc(r.topic)}. ${s.m} of ${s.len} mastered. Open in palace walk."><span class="rn">${badge(r.n)}${r.n}</span><span class="nm">${esc(r.name)}</span><span class="ms">${s.m}/${s.len} mastered</span>${d ? `<span class="dr ${d}" aria-hidden="true">${ARW[d]}</span>` : ''}</button>`; }).join('');
+  const {rev, fresh} = dueCount(), n = Math.min(20, rev + Math.min(fresh, 20));
+  $('#hDue').textContent = rev + fresh ? n : 0;
+  const nd = nextDue(), t = today();
+  $('#hSub').textContent = rev + fresh ? `${rev} review${rev === 1 ? '' : 's'} due · ${fresh} new card${fresh === 1 ? '' : 's'} waiting · sessions of 20` : `All caught up. Next cards due ${nd === t + 1 ? 'tomorrow' : 'in ' + (nd - t) + ' days'}.`;
+  const sk = streak(); $('#hStreak').textContent = `Streak: ${sk} day${sk === 1 ? '' : 's'} · ${Object.keys(st.c).length} of ${CARDS.length} cards started`;
+  $('#hStart').disabled = !(rev + fresh);
+}
+$('#pgrid').addEventListener('click', e => { const b = e.target.closest('.room'); if (!b) return; wi = +b.dataset.r - 1; wRev = false; showTab('walk'); renderWalk(); });
+$('#hStart').addEventListener('click', () => { showTab('session'); startSession(); $('#p-session').scrollIntoView({behavior: R ? 'auto' : 'smooth'}); });
+
+/* ---------- tabs ---------- */
+function showTab(t) { $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); $$('.panel').forEach(p => p.hidden = p.id !== 'p-' + t); if (t === 'prog') renderProg(); if (t === 'review') renderReview(); if (t !== 'mech') stopMech(); }
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.t); });
+$('#tabs').addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const ts = $$('.tab'), i = ts.indexOf(document.activeElement); if (i < 0) return; const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + ts.length) % ts.length; ts[j].focus(); showTab(ts[j].dataset.t); });
+const activeTab = () => $('.tab[aria-selected=true]').dataset.t;
+
+/* ---------- session ---------- */
+let S = null, C = null;
+function startSession(only) { S = {list: buildSession(st, today(), Math.random, 20, Array.isArray(only) ? only : null), i: 0, right: 0, done: 0}; if (!S.list.length) { S = null; renderSess(); return; } openCard(); }
+function openCard() { const c = CK[S.list[S.i]]; C = {c, opts: buildOptions(c), sel: null, typed: '', conf: null, revealed: false, graded: null, box: st.c[c.k] ? st.c[c.k].b : 0}; renderSess(); }
+const STOP = new Set('the and for with into from then vs per not use its'.split(' '));
+const toks = s => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+function likely(typed, pick) { const p = [...new Set(toks(pick))], t = [...new Set(toks(typed))]; if (!p.length || !t.length) return false; let n = 0; for (const w of t) if (p.some(x => x === w || (x.length > 4 && w.length > 3 && (x.startsWith(w) || w.startsWith(x))))) n++; return n >= Math.min(2, p.length) || n / p.length >= .5; }
+function renderSess() {
+  const el = $('#sess');
+  if (!S) {
+    const {rev, fresh} = dueCount(), nd = nextDue(), t = today();
+    el.innerHTML = rev + fresh ? `<div class="empty"><h3>Ready when you are</h3><p>${rev} review${rev === 1 ? '' : 's'} due and ${fresh} new card${fresh === 1 ? '' : 's'} waiting. A session is 20 cards that mix rooms, due cards first.</p><button class="btn main" type="button" data-a="start">Start session</button></div>`
+      : `<div class="empty"><h3>All caught up</h3><p>Next cards due ${nd === t + 1 ? 'tomorrow' : 'in ' + (nd - t) + ' days'}. Walk the palace or run a contrast drill meanwhile.</p></div>`;
+    return;
+  }
+  if (S.i >= S.list.length) {
+    const {rev, fresh} = dueCount(), back = S.done - S.right;
+    el.innerHTML = `<div class="empty"><h3>Session done: ${S.right} of ${S.done} right</h3><p>${back ? `${back} card${back === 1 ? ' is' : 's are'} back in box 1 and due again today.` : 'Every card moved up a box.'} ${rev + fresh ? `${rev} review${rev === 1 ? '' : 's'} and ${fresh} new card${fresh === 1 ? '' : 's'} remain today.` : 'All caught up – next cards due tomorrow.'}</p>${rev + fresh ? '<button class="btn main" type="button" data-a="start">Start another session</button>' : ''}</div>`;
+    return;
+  }
+  const {c} = C, r = RM[c.r], typeMode = st.m === 'type', locked = C.revealed;
+  let h = `<article class="sc" aria-labelledby="cueq"><div class="shead">${badge(c.r)}<b>Room ${r.n} · ${esc(r.name)}</b><span>${esc(r.topic)}</span><span class="chip">${C.box ? 'Box ' + C.box : 'New card'}</span><span class="cnt">${S.i + 1} / ${S.list.length}</span></div>
+   <p class="cue" id="cueq">${esc(c.cue)}</p>`;
+  if (!locked) h += `<div class="mode" role="group" aria-label="Answer mode"><button type="button" data-m="choose" aria-pressed="${!typeMode}">Choose 1 of 4</button><button type="button" data-m="type" aria-pressed="${typeMode}">Type it</button></div>`;
+  if (typeMode) h += `<label class="sr" for="typed">Your answer</label><textarea id="typed" placeholder="Type the service or answer in a few words" ${locked ? 'disabled' : ''}>${esc(C.typed)}</textarea>`;
+  else h += `<ol class="opts">${C.opts.map((o, i) => { let cls = ''; if (locked && C.graded !== null) { if (o.kind === 'pick') cls = 'right'; else if (i === C.sel) cls = 'wrong'; } return `<li><button class="ob ${cls}" type="button" data-i="${i}" aria-pressed="${C.sel === i}" ${locked ? 'disabled' : ''}><span class="k">${i + 1}</span><span class="t">${esc(o.t)}</span></button></li>`; }).join('')}</ol>`;
+  const answered = typeMode ? C.typed.trim().length > 1 : C.sel !== null;
+  if (!locked) h += `<div class="conf" role="group" aria-label="Confidence"><span>How sure are you?</span><button class="btn" type="button" data-c="1" aria-pressed="${C.conf === 1}" ${answered ? '' : 'disabled'}>Sure (S)</button><button class="btn" type="button" data-c="0" aria-pressed="${C.conf === 0}" ${answered ? '' : 'disabled'}>Unsure (U)</button></div>
+   <div class="acts"><button class="btn main" type="button" data-a="reveal" ${answered && C.conf !== null ? '' : 'disabled'}>Reveal (Space)</button></div>
+   <p class="keys">Keys: 1–4 choose · S / U confidence · Space reveal · → next</p>`;
+  h += `<div id="back"></div></article>`;
+  el.innerHTML = h;
+  if (locked) renderBack(false);
+}
+function renderBack(fresh) {
+  const {c} = C, b = $('#back'), typeMode = st.m === 'type', wrong = C.graded === false, sure = C.conf === 1;
+  let h = '';
+  if (C.graded === null) {
+    const sug = likely(C.typed, c.pick);
+    h += `<div class="grade" role="group" aria-label="Grade your typed answer"><p style="flex-basis:100%"><span class="lbl">Your answer</span>${esc(C.typed)}</p><p style="flex-basis:100%"><span class="lbl">Pick</span><span class="pk">${esc(c.pick)}</span></p><p style="flex-basis:100%;color:var(--muted)">${sug ? 'Looks like a match. Confirm:' : "Doesn't look like a match. Be honest:"}</p><button class="btn ${sug ? 'main' : ''}" type="button" data-g="1">I got it (Y)</button><button class="btn ${sug ? '' : 'main'}" type="button" data-g="0">I missed it (N)</button></div>`;
+  } else {
+    const chosen = !typeMode && C.sel !== null ? C.opts[C.sel] : null, cb = st.c[c.k].b;
+    const verdict = !wrong ? (sure ? `<span class="qc" aria-hidden="true">✓</span> Confirmed. Up to box ${cb}.` : `✓ Right. Up to box ${cb}.`) : (sure ? '✗ Sure, but wrong: back to box 1.' : '✗ Not this time: back to box 1.');
+    h += `<p class="verdict ${wrong ? 'no' : 'ok'}">${verdict}</p>`;
+    h += `<div><span class="lbl">Pick</span><span class="pk">${esc(c.pick)}</span></div>`;
+    h += `<div><span class="lbl">The trap</span><span class="trap ${fresh && wrong && sure ? 'crack' : ''}" id="trapc"><span class="h l"><s>${esc(c.not)}</s></span><span class="h r" aria-hidden="true"><s>${esc(c.not)}</s></span></span></div>`;
+    if (chosen && chosen.kind === 'd') h += `<p class="other">You chose the answer to another cue: “${esc(CK[chosen.k].cue)}” → ${esc(chosen.t)}.</p>`;
+    if (c.a) h += `<div class="anc ${fresh && wrong && sure ? 'slide' : ''}">${ancSVG(c.a)}<div><b>${esc(AN[c.a].n)}</b>${esc(AN[c.a].h)}</div></div>`;
+    h += `<p class="refs">${esc(label(c))} · ${c.refs.map(esc).join(', ')}</p>`;
+    if (c.kn) h += `<div class="kn"><b>⚠ ${esc(c.kn.l)}.</b> ${esc(c.kn.t)}${c.kn.s.length ? ' Source: ' + c.kn.s.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.' : ''}</div>`;
+    if (c.sc.length) h += `<div class="kn"><b>⚠ Service change.</b> ${c.sc.map(s => esc(SC[s])).join(' ')}</div>`;
+    h += `<div class="acts" style="margin:0"><button class="btn" type="button" data-a="why" aria-expanded="${wrong}" aria-controls="whyp">Why not the trap?</button><button class="btn" type="button" data-a="deep" aria-expanded="false" aria-controls="deepp">Why? Go deeper</button></div><p class="why" id="whyp" ${wrong ? '' : 'hidden'}>${c.f ? `<span class="fl">Red flag ${c.f} · ${esc(FLAGS[c.f])}:</span> ` : ''}${esc(c.why)}</p><div class="deepbox" id="deepp" hidden>${deepHTML(c.k)}</div>`;
+    h += `<div class="acts"><button class="btn main" type="button" data-a="next">${S.i + 1 < S.list.length ? 'Next card (→)' : 'Finish session (→)'}</button></div>`;
+  }
+  b.className = 'back' + (fresh ? ' in' : '');
+  b.innerHTML = h;
+}
+function reveal() {
+  if (!C || C.revealed || C.conf === null) return;
+  if (st.m === 'type' ? C.typed.trim().length < 2 : C.sel === null) return;
+  C.revealed = true;
+  if (st.m !== 'type') { finalize(C.opts[C.sel].kind === 'pick'); return; }
+  renderSess(); renderBack(true); const g = $('[data-g]'); if (g) g.focus();
+}
+function finalize(right) {
+  C.graded = right; C.revealed = true;
+  const firstToday = !st.h[today()];
+  applyAnswer(st, C.c.k, right, today()); save();
+  S.done++; if (right) S.right++;
+  renderSess(); renderBack(true); renderPlan(); renderReviewBadge(); if (firstToday) popToday = true;
+  const n = $('[data-a=next]'); if (n) n.focus({preventScroll: true});
+}
+function nextCard() { if (!C || C.graded === null) return; S.i++; if (S.i < S.list.length) openCard(); else { C = null; renderSess(); } $('#sess').scrollIntoView({behavior: 'auto', block: 'nearest'}); }
+$('#sess').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.a === 'start') return startSession();
+  if (t.dataset.m && C && !C.revealed) { st.m = t.dataset.m; save(); renderSess(); return; }
+  if (t.classList.contains('ob') && C && !C.revealed) { C.sel = +t.dataset.i; renderSess(); return; }
+  if (t.dataset.c && C && !C.revealed) { C.conf = +t.dataset.c; renderSess(); return; }
+  if (t.dataset.a === 'reveal') return reveal();
+  if (t.dataset.g) return finalize(t.dataset.g === '1');
+  if (t.dataset.a === 'deep') { const p = $('#deepp'), o = p.hidden; p.hidden = !o; t.setAttribute('aria-expanded', o); return; }
+  if (t.dataset.a === 'why') { const p = $('#whyp'), o = p.hidden; p.hidden = !o; t.setAttribute('aria-expanded', o); return; }
+  if (t.dataset.a === 'next') return nextCard();
+});
+$('#sess').addEventListener('input', e => { if (e.target.id === 'typed' && C) { const had = C.typed.trim().length > 1; C.typed = e.target.value; if (had !== C.typed.trim().length > 1) { const pos = e.target.selectionStart; renderSess(); const ta = $('#typed'); ta.focus(); ta.setSelectionRange(pos, pos); } } });
+document.addEventListener('keydown', e => {
+  if (activeTab() !== 'session' || !C || e.metaKey || e.ctrlKey || e.altKey) return;
+  const inText = e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT';
+  if (inText) return;
+  const k = e.key.toLowerCase();
+  if (!C.revealed) {
+    if (st.m === 'choose' && /^[1-4]$/.test(k)) { C.sel = +k - 1; renderSess(); }
+    else if ((k === 's' || k === 'u') && (st.m === 'type' ? C.typed.trim().length > 1 : C.sel !== null)) { C.conf = k === 's' ? 1 : 0; renderSess(); }
+    else if (k === ' ') { e.preventDefault(); reveal(); }
+  } else if (C.graded === null) { if (k === 'y') finalize(true); else if (k === 'n') finalize(false); }
+  else if (k === 'arrowright') { e.preventDefault(); nextCard(); }
+  else if (k === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); nextCard(); }
+});
+
+/* ---------- palace walk ---------- */
+let wi = 0, wRev = false;
+function renderWalk() {
+  const r = ROOMS[wi], cs = CARDS.filter(c => c.r === r.n), top = cs.slice(0, 3), ans = Object.keys(AN).filter(k => AN[k].r === r.n);
+  $('#walk').innerHTML = `<div class="whead">${badge(r.n)}<div><h3 style="font-size:24px">Room ${r.n} · ${esc(r.name)}</h3><p style="color:var(--muted)">${esc(r.topic)} · ${cs.length} cards</p></div></div>
+   <div class="walk"><div class="alist">${ans.map(k => `<div class="anc">${ancSVG(k)}<div><b>${esc(AN[k].n)}</b>${esc(AN[k].h)}</div></div>`).join('') || '<p>No anchor objects in this room.</p>'}</div>
+   <div class="recall"><label for="wtext"><b>From memory: this room's top 3 cues and their answers</b></label><textarea id="wtext" placeholder="Write what you remember before revealing"></textarea>
+    <button class="btn main" type="button" id="wrev" ${wRev ? 'hidden' : ''}>Reveal the top 3 cues</button>
+    ${wRev ? `<ol class="cues">${top.map(c => `<li><b>${esc(c.cue)}</b><span>→ ${esc(c.pick)}</span></li>`).join('')}</ol>` : ''}</div></div>
+   <div class="rwhy"><h3>Why this room works this way</h3><p>${esc(RWHY[r.n])}</p></div>
+   ${wRev ? `<div class="rdeep"><h3 style="font-size:18px">Go deeper: why each card in this room works</h3>${cs.map(c => `<details><summary>${esc(c.cue)}<span>→ ${esc(c.pick)}</span></summary>${deepHTML(c.k)}</details>`).join('')}</div>` : `<p class="pnote" style="margin-top:14px">Reveal the top 3 cues to unlock a deeper explanation of every card in this room.</p>`}
+   <div class="wnav"><button class="btn" type="button" id="wprev" ${wi ? '' : 'disabled'}>← ${wi ? 'Room ' + wi : 'Start'}</button><button class="btn main" type="button" id="wnext">${wi < 11 ? `Room ${wi + 2} →` : 'Back to room 1'}</button></div>`;
+}
+$('#walk').addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'wrev') { const v = $('#wtext').value; wRev = true; renderWalk(); $('#wtext').value = v; } else if (id === 'wprev' && wi) { wi--; wRev = false; renderWalk(); } else if (id === 'wnext') { wi = (wi + 1) % 12; wRev = false; renderWalk(); } });
+
+/* ---------- contrast drill ---------- */
+const PAIRS = [
+ ['Kinesis Data Streams','Data Firehose','durable stream for custom real-time consumers','managed delivery to S3 or OpenSearch with buffering','T2 Q20 · T3 Q51 · T2 Q3 · T2 Q23','strip fields + Parquet before storage, near real-time',1],
+ ['Managed Service for Apache Flink','SageMaker Processing','real-time stream aggregation and queries','batch jobs on data at rest','T3 Q51 · T2 Q62 · T2 Q20','one-minute aggregations from a Kinesis stream',0],
+ ['Kinesis Video Streams','Kinesis Data Streams','live camera video with retention','records such as logs and events','T2 Q35','live camera video + 30-day replay',0],
+ ['Apache Parquet','CSV','large, nested data, fast columnar reads','flat, simple tables','T2 Q73 · T2 Q3','large nested data, fast loading',0],
+ ['Date-partitioned prefixes','One large file per day','queries touch only recent days','no pruning: every query scans it all','T3 Q54 · T1 Q20','7-day queries + 90-day archive',0],
+ ['Pipe input mode','File input mode','stream multi-TB S3 datasets','small data, download first','T1 Q16','multi-TB S3 dataset, avoid I/O wait',0],
+ ['FastFile input mode','Pipe input mode','many small files from S3, low latency','large datasets streamed in sequence','T1 Q16','multi-TB images in S3, and the FastFile option is paired with FSx for Lustre',1],
+ ['Amazon EMR in Studio','Data Wrangler','distributed big-data processing with code','visual, low-code preparation','T3 Q10 · T2 Q84','distributed big-data preprocessing',0],
+ ['Data Wrangler in Canvas','Studio SQL extension','analysts who want no code','SQL sampling and EDA in notebooks','T2 Q84 · T3 Q10','analysts, no code, data prep',0],
+ ['Glue crawler','Redshift Spectrum','infer schemas, populate the Data Catalog','query S3 data with SQL','T1 Q60 · T2 Q85','ETL + schema discovery + metadata store',0],
+ ['Glue FindMatches','Data Wrangler','fuzzy duplicate detection','general visual preparation','T1 Q53','fuzzy duplicates, minimal code',0],
+ ['AWS Lake Formation','AWS DMS','aggregate and govern many sources','migrate a database','T1 Q62','aggregate S3 + on-prem sources, align schemas',0],
+ ['Amazon Kendra','Amazon Comprehend','semantic search over documents','entities, key phrases, PII in text','T3 Q12 · T3 Q40','mask PII with Data Wrangler, keep structure',1],
+ ['Impute','Filter','fill missing values','drop rows outside a range','T3 Q52 · T2 Q43','remove outliers in Data Wrangler',1],
+ ['Mean imputation','Mode imputation','numeric columns','categorical columns','T3 Q52 · T2 Q16','missing categorical values',1],
+ ['One-hot encoding','Standardization','unordered categorical features','numeric features on different scales','T2 Q4 · T1 Q41 · T1 Q22','unordered categories for a neural network',0],
+ ['Feature selection','Feature extraction','keep the most relevant subset','reduce dimensions (PCA, ICA, LDA)','T3 Q26','keep only the most relevant features',0],
+ ['Oversampling','Undersampling','grow the minority class','shrink the majority class','T2 Q42 · T1 Q30','few defect images vs many normal',0],
+ ['CI and DPL','DPPL, DI, recall difference','before training (the dataset)','after training (the predictions)','T2 Q2','pre-training: representation + label gap',0],
+ ['Feature Store online store','Feature Store offline store','low-latency real-time inference','historical data for batch training','T2 Q51 · T1-A2 Q39','endpoint needs millisecond lookups of the latest value',0],
+ ['Glue Data Quality','SageMaker Model Monitor','validate ETL output before training','watch deployed endpoint data','T2 Q61','stop bad ETL data before training',0],
+ ['Redshift dynamic data masking','Redshift row-level security','hide sensitive columns','restrict which rows a user sees','T3 Q62','hide PII columns in Redshift, no copies',0],
+ ['Transcribe PII redaction','Comprehend PII detection','spoken PII in audio','PII in text','T2 Q60 · T3 Q40','remove spoken PII before storing text',0],
+ ['Amazon S3 Vectors','OpenSearch cluster','huge vector sets, infrequent queries, cheapest','high-throughput, low-latency search','T2 Q58','huge vector set, rare queries, cheapest',0],
+ ['Bedrock Data Automation parser','Default parser','video and audio content','text documents','T2 Q39','RAG over long videos',0],
+ ['Class imbalance (CI)','Difference in proportions of labels (DPL)','how many members each group has','how often each group gets the positive label','T2 Q2 · T1-A2 Q41','approved label uneven across age groups',1],
+ ['Hierarchical chunking','Fixed-size chunking','small child chunks match, larger parent chunks returned','one chunk size for both matching and context','T1-A2 Q10','small chunks precise, but answers miss surrounding steps',0],
+ ['Direct connection','Cataloged connection','queries the source on every import: always the latest data','a registered copy in a catalog that can lag the source','T1-A2 Q47','Data Wrangler must always show the latest changes',0],
+ ['Image augmentation','SMOTE','image data: flips, rotations, crops, brightness','tabular numeric feature vectors','T1-A2 Q52 · T2 Q42','cracked panels <2% of images',0],
+ ['Cohere Embed Multilingual','Cohere Rerank','turn chunks into vectors (100+ languages)','reorder retrieved results by relevance','T1-A2 Q78','embed Spanish, Portuguese and French guides into the vector store',0],
+ ['Glue Detect PII (serverless Spark)','Comprehend DetectPiiEntities','petabytes, distributed redaction','PII in text, one API call per document','T1-A2 Q34 · T3 Q40','remove PII from petabytes of unstructured feedback',0]
+];
+const TWINS = {
+ 5:{ok:0,a:'Use the ==Pipe== input mode ==to stream the data from Amazon S3==',b:'Use the ==File== input mode ==to download the entire dataset first==',ref:'T1 Q16'},
+ 9:{ok:0,a:'Use ==AWS Glue crawlers== to infer the schemas and available columns',b:'Use ==Amazon Redshift Spectrum== to infer the schemas and available columns',ref:'T1 Q60'},
+ 14:{ok:1,a:'Impute the missing categorical values with ==the column mean== value',b:'Impute the missing categorical values with ==the most frequent (mode)== value',ref:'T2 Q16'},
+ 17:{ok:0,a:'==Oversample== the 300 images in which defects are visible',b:'==Undersample== the 300 images in which defects are visible',ref:'T2 Q42'},
+ 18:{ok:0,a:'Difference in ==proportions of labels (DPL)==',b:'Difference in ==positive proportions in predicted labels (DPPL)==',ref:'T2 Q2'},
+ 21:{ok:0,a:'Redshift ==dynamic data masking== policies on sensitive ==columns==',b:'Redshift ==row-level security== policies on sensitive ==rows==',ref:'T3 Q62'}
+};
+const segs = s => s.split('==');
+function morphHTML(a, b) {
+  const A = segs(a), B = segs(b);
+  if (A.length !== B.length || A.some((x, i) => i % 2 === 0 && x !== B[i])) return null;
+  return A.map((x, i) => i % 2 ? `<span class="mw"><span class="va">${esc(x)}</span><span class="vb">${esc(B[i])}</span></span>` : esc(x)).join('');
+}
+let ci = 0, cq = null;
+function renderPairList() {
+  $('#plist').innerHTML = PAIRS.map((p, i) => `<button type="button" data-i="${i}" aria-current="${i === ci}">${i + 1}. ${esc(p[0])} vs ${esc(p[1])}</button>`).join('');
+  $('#psel').innerHTML = PAIRS.map((p, i) => `<option value="${i}" ${i === ci ? 'selected' : ''}>${i + 1}. ${esc(p[0])} vs ${esc(p[1])}</option>`).join('');
+}
+function renderPair() {
+  const p = PAIRS[ci], tw = TWINS[ci];
+  cq = {qs: shuffle([[p[2], 0], [p[3], 1], [p[5], p[6]]]), i: 0, score: 0, ans: false};
+  const gm = morphHTML(`Pick ==${p[0]}== when ==${p[2]}==`, `Pick ==${p[1]}== when ==${p[3]}==`);
+  const tm = tw ? morphHTML(tw.a, tw.b) : null;
+  $('#pair').innerHTML = `<div class="duo"><div class="side"><h3>${esc(p[0])}</h3><p>Pick it when: ${esc(p[2])}</p></div><div class="side"><h3>${esc(p[1])}</h3><p>Pick it when: ${esc(p[3])}</p></div></div>
+   <div class="morph" id="morph"><span class="lab">Morph: the shared words stay put; only the deciding words change.</span><p aria-live="polite">${gm}</p>${tm ? `<span class="lab" style="margin-top:12px">Exam twin from ${esc(tw.ref)}: <span class="mt"><span class="a">${tw.ok === 0 ? '✓ the right option' : '✗ the trap'}</span><span class="b">${tw.ok === 1 ? '✓ the right option' : '✗ the trap'}</span></span></span><p>${tm}</p>` : ''}</div>
+   <div class="acts"><button class="btn main" type="button" id="mbtn" aria-pressed="false">Morph to ${esc(p[1])}</button><span style="align-self:center;color:var(--muted);font-size:14px">Refs: ${esc(p[4])}</span></div>
+   <div class="quiz" id="quiz"></div>`;
+  renderQuiz();
+}
+function renderQuiz() {
+  const p = PAIRS[ci], q = $('#quiz');
+  if (cq.i >= 3) { q.innerHTML = `<p class="q">${cq.score} of 3 right.</p><div class="acts"><button class="btn" type="button" data-q="again">Ask again</button><button class="btn" type="button" data-q="next">Next pair →</button></div>`; return; }
+  const [cue] = cq.qs[cq.i];
+  q.innerHTML = `<span style="font-size:14px;color:#dcd6ff">Prompt ${cq.i + 1} of 3 · which one?</span><p class="q">“${esc(cue)}”</p><div class="ch">${[0, 1].map(s => `<button type="button" data-s="${s}">${esc(p[s])}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`;
+}
+$('#plist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ci = +b.dataset.i; renderPairList(); renderPair(); });
+$('#psel').addEventListener('change', e => { ci = +e.target.value; renderPairList(); renderPair(); });
+$('#pair').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'mbtn') { const m = $('#morph'), on = !m.classList.contains('showb'); m.classList.toggle('showb', on); b.setAttribute('aria-pressed', on); b.textContent = 'Morph to ' + PAIRS[ci][on ? 0 : 1]; return; }
+  if (b.dataset.s !== undefined && !cq.ans) {
+    /* (b) FEEDBACK: right/wrong colours appear only after the learner taps a choice */
+    cq.ans = true; const side = cq.qs[cq.i][1], ok = +b.dataset.s === side, p = PAIRS[ci];
+    $$('#quiz .ch button').forEach(x => { if (+x.dataset.s === side) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong'); else cq.score++;
+    $('#quiz .fb').innerHTML = `${ok ? '<b>Right.</b>' : `<b>It's ${esc(p[side])}.</b>`} ${esc(p[0])}: ${esc(p[2])}. ${esc(p[1])}: ${esc(p[3])}.`;
+    setTimeout(() => { cq.i++; cq.ans = false; renderQuiz(); const f = $('#quiz button'); if (f) f.focus({preventScroll: true}); }, R ? 900 : 1700);
+    return;
+  }
+  if (b.dataset.q === 'again') { cq = {qs: shuffle(cq.qs), i: 0, score: 0, ans: false}; renderQuiz(); }
+  if (b.dataset.q === 'next') { ci = (ci + 1) % PAIRS.length; renderPairList(); renderPair(); }
+});
+
+/* ---------- mechanisms ---------- */
+const T = 6000;
+function tl(el, init, sg) {
+  const E = 'ease-out', fr = [{offset: 0, easing: 'linear', ...init}]; let cur = init;
+  for (const [a, b, p] of sg) { fr.push({offset: a / T, easing: E, ...cur}); fr.push({offset: b / T, easing: 'linear', ...p}); cur = p; }
+  fr.push({offset: 1, ...cur});
+  return el.animate(fr, {duration: T, fill: 'both'});
+}
+const op = v => ({opacity: v}), tr = (x, y = 0, s = 1) => ({transform: `translate(${x}px,${y}px) scale(${s})`});
+const dia = (x, y, r = 9) => `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`;
+const tdia = (x, y, r = 9, a = 22) => { const p = [0, 90, 180, 270].map(d => { const t = (d + a) * Math.PI / 180; return [x + r * Math.sin(t), y - r * Math.cos(t)]; }); return 'M' + p.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z'; };
+const MECH = [
+ {name:'Stream paths', h:300,
+  /* (d) MECHANISM: one durable stream feeding Flink, and two separate Firehose streams (OpenSearch alerts vs S3 Parquet) */
+  svg:`<text class="t" x="10" y="22">Kinesis Data Streams</text>
+   <g id="ec2"><rect x="10" y="36" width="54" height="40" rx="6" class="bx"/><text class="t" x="37" y="61" text-anchor="middle">EC2</text></g>
+   <text id="rb" class="s red" x="37" y="96" text-anchor="middle">reboot</text>
+   <line x1="70" y1="76" x2="296" y2="76" class="ln"/>
+   <rect id="p1" x="72" y="56" width="18" height="18" class="pkt"/><rect id="p2" x="72" y="56" width="18" height="18" class="pkt"/><rect id="p3" x="72" y="56" width="18" height="18" class="pkt"/>
+   <rect x="304" y="36" width="108" height="42" rx="6" class="bx2"/><text class="t" x="358" y="54" text-anchor="middle">Flink</text><text class="s" x="358" y="71" text-anchor="middle">1-min window</text>
+   <text id="cnt" class="t ind" x="358" y="98" text-anchor="middle">count: 3</text>
+   <text class="t" x="10" y="128">Firehose → OpenSearch (alerts)</text>
+   <rect x="10" y="138" width="84" height="40" rx="6" class="bx"/><text id="b60" class="t" x="52" y="163" text-anchor="middle">60 s</text><text id="b0" class="t ind" x="52" y="163" text-anchor="middle">0 s</text>
+   <line x1="94" y1="158" x2="304" y2="158" class="ln"/>
+   <rect x="306" y="138" width="108" height="40" rx="6" class="bx2"/><text class="t" x="360" y="163" text-anchor="middle">OpenSearch</text>
+   <rect id="q1" x="100" y="149" width="18" height="18" class="pkt"/>
+   <text class="t" x="10" y="206">Firehose → S3 (Parquet)</text>
+   <rect x="10" y="216" width="84" height="40" rx="6" class="bx"/><rect x="114" y="216" width="84" height="40" rx="6" class="bx"/>
+   <path d="M322 216h80l-6 40h-68z" class="bx"/>
+   <text class="s" x="52" y="276" text-anchor="middle">Lambda</text><text class="s" x="156" y="276" text-anchor="middle">Parquet</text><text class="s" x="362" y="276" text-anchor="middle">S3</text>
+   <rect id="fp" x="43" y="227" width="18" height="18" class="pkt"/><rect id="tag" x="57" y="223" width="9" height="9" class="rd"/>
+   <g id="cols"><rect x="146" y="227" width="5" height="18" class="pkt"/><rect x="154" y="227" width="5" height="18" class="pkt"/><rect x="162" y="227" width="5" height="18" class="pkt"/></g>
+   <text class="s" x="10" y="296">red square = email / ip_address fields</text>`,
+  run: s => [tl(s.querySelector('#p1'), tr(0), [[0, 1600, tr(196)], [1900, 2200, tr(212)]]), tl(s.querySelector('#p1'), op(1), [[1900, 2200, op(0)]]),
+   tl(s.querySelector('#p2'), tr(0), [[300, 1700, tr(170)], [1900, 2200, tr(212)]]), tl(s.querySelector('#p2'), op(1), [[1900, 2200, op(0)]]),
+   tl(s.querySelector('#p3'), tr(0), [[600, 1800, tr(144)], [1900, 2200, tr(212)]]), tl(s.querySelector('#p3'), op(1), [[1900, 2200, op(0)]]),
+   tl(s.querySelector('#ec2'), op(1), [[900, 1100, op(.25)], [1100, 1300, op(1)]]), tl(s.querySelector('#rb'), op(0), [[900, 1100, op(1)]]),
+   tl(s.querySelector('#cnt'), op(0), [[2200, 2500, op(1)]]),
+   tl(s.querySelector('#b60'), op(1), [[2900, 3100, op(0)]]), tl(s.querySelector('#b0'), op(0), [[2900, 3100, op(1)]]),
+   tl(s.querySelector('#q1'), tr(0), [[3100, 3500, tr(196)]]), tl(s.querySelector('#q1'), op(1), [[3500, 3700, op(0)]]),
+   tl(s.querySelector('#tag'), op(1), [[3900, 4200, op(0)]]),
+   tl(s.querySelector('#fp'), tr(0), [[4300, 4700, tr(104)]]), tl(s.querySelector('#fp'), op(1), [[4700, 4900, op(0)]]),
+   tl(s.querySelector('#cols'), {opacity: 0, transform: 'translate(0px,0px) scale(1)'}, [[4700, 4900, {opacity: 1, transform: 'translate(0px,0px) scale(1)'}], [5000, 5600, {opacity: 1, transform: 'translate(206px,0px) scale(1)'}]])],
+  caps:[[0,'Kinesis Data Streams holds every record durably: the EC2 reboot loses nothing in flight.'],[1800,'Managed Service for Apache Flink aggregates the stream in one-minute windows.'],[2600,'Alerts stream: this stem’s Firehose buffered 60 s before OpenSearch (the default is 300 s). Set the buffer interval to 0 with buffering hints and records arrive in under a second.'],[3800,'Training-data stream: the Lambda transform strips email and ip_address, then record format conversion writes Parquet, before anything lands in S3. Format conversion only works with an S3 destination, so these are two separate streams.']],
+  q:['Sensitive fields must be gone before any record is stored. Where do you remove them?',['In flight: a Firehose Lambda transform','After delivery: an S3 event Lambda rewrites each object','Overnight: a Glue job cleans the raw JSON'],0,'Anything that runs after delivery means the raw fields were stored first (red flag 4).','D1 T2 Q3 · T2 Q20 · T2 Q23 · T3 Q51']},
+ {name:'Partitions + lifecycle', h:290,
+  /* (d) MECHANISM: partition pruning vs a full scan, CTAS to create partitions, then lifecycle archiving */
+  svg:`<text class="t" x="10" y="22">Athena: “last 7 days”</text><text class="s" x="10" y="40">year= / month= / day= partitions</text>
+   ${Array.from({length: 14}, (_, i) => `<rect id="f${i}" x="${12 + i * 28.5}" y="50" width="22" height="18" rx="3" class="pkt"/>`).join('')}
+   <text id="sc" class="t ind" x="10" y="94">opens only the 7 folders it needs</text>
+   <rect id="big" x="10" y="110" width="400" height="30" rx="5" class="rd"/><text class="s" x="18" y="130" style="fill:#fff">one big file per day, no partitions</text>
+   <text id="sall" class="t red" x="10" y="162">scans everything: slower, costlier</text>
+   <text id="ctas" class="t ind" x="10" y="188" style="font-size:12.5px">↑ flat CSVs? Athena CTAS writes a date-partitioned Parquet copy</text>
+   <text class="t" x="10" y="222">Day 90</text><rect id="mv" x="76" y="208" width="22" height="18" rx="3" class="pkt"/>
+   <rect x="56" y="248" width="206" height="32" rx="5" class="bx2"/><text class="t" x="96" y="269">S3 Glacier (archive)</text>
+   <g id="tr"><path d="M300 226h28l-3 34h-22z" class="bx"/><path d="M296 226h36"/><path d="M294 222l40 44M334 222l-40 44" class="redl"/></g>
+   <text id="nd" class="t red" x="334" y="252">not deleted</text>`,
+  run: s => [...Array.from({length: 14}, (_, i) => i < 7 ? tl(s.querySelector('#f' + i), op(.25), []) : tl(s.querySelector('#f' + i), op(.25), [[300 + (i - 7) * 150, 550 + (i - 7) * 150, op(1)]])),
+   tl(s.querySelector('#sc'), op(0), [[1500, 1800, op(1)]]), tl(s.querySelector('#big'), op(.25), [[2000, 2400, op(1)]]), tl(s.querySelector('#sall'), op(0), [[2400, 2700, op(1)]]), tl(s.querySelector('#ctas'), op(0), [[2900, 3200, op(1)]]),
+   tl(s.querySelector('#mv'), tr(0), [[3800, 4600, tr(-12, 49)]]), tl(s.querySelector('#tr'), op(0), [[5000, 5300, op(1)]]), tl(s.querySelector('#nd'), op(0), [[5000, 5300, op(1)]])],
+  caps:[[0,'Partitioned by year/month/day, Athena prunes: a 7-day report opens only 7 date folders.'],[2000,'Without partitions (one big file per day), every query scans everything: slower and costlier.'],[2900,'Starting from flat CSVs in S3? An Athena CTAS query can write a date-partitioned copy in Parquet or ORC, with no servers to manage.'],[3600,'At day 90 an S3 Lifecycle rule moves objects to S3 Glacier: archived, not deleted.']],
+  q:['Logs must be kept for 90 days, then moved to cheaper storage. Which lifecycle action?',['Transition to S3 Glacier after 90 days','Expire (delete) after 90 days','No lifecycle rule; rely on Athena filters'],0,'The stem says archive, so deleting fails the requirement.','D1 T3 Q54 · T1 Q20']},
+ {name:'Training input modes',
+  /* (d) MECHANISM: when training can start under File mode, Pipe mode and a mounted file system */
+  svg:`<text class="t" x="10" y="38">File mode</text><rect x="110" y="26" width="196" height="16" rx="8" class="bx"/><rect id="fill" x="110" y="26" width="196" height="16" rx="8" class="pkt" style="transform-box:fill-box;transform-origin:left center"/>
+   <text class="s" x="110" y="62">copies the whole dataset first</text>
+   <g id="s1"><rect x="316" y="20" width="98" height="28" rx="14" class="go"/><text class="gotx" x="365" y="39" text-anchor="middle">training ▶</text></g>
+   <text class="t" x="10" y="122">Pipe mode</text><line x1="110" y1="116" x2="306" y2="116" class="ln"/>
+   <circle id="d1" cx="112" cy="116" r="6" class="pkt"/><circle id="d2" cx="112" cy="116" r="6" class="pkt"/><circle id="d3" cx="112" cy="116" r="6" class="pkt"/>
+   <text class="s" x="110" y="146">streams from S3</text>
+   <g id="s2"><rect x="316" y="102" width="98" height="28" rx="14" class="go"/><text class="gotx" x="365" y="121" text-anchor="middle">training ▶</text></g>
+   <text class="t" x="10" y="206">Mount FS</text><ellipse cx="132" cy="192" rx="22" ry="7" class="bx"/><path d="M110 192v18a22 7 0 0 0 44 0v-18" class="ln"/>
+   <line x1="160" y1="202" x2="306" y2="202" class="ln"/>
+   <text class="s" x="110" y="244">exam: EFS or FSx for Lustre</text>
+   <text id="ff" class="s ind" x="10" y="94">⚠ FastFile also streams, but from S3 only</text>
+   <g id="s3"><rect x="316" y="188" width="98" height="28" rx="14" class="go"/><text class="gotx" x="365" y="207" text-anchor="middle">in place ▶</text></g>`,
+  run: s => [tl(s.querySelector('#fill'), {transform: 'scaleX(0)'}, [[0, 3500, {transform: 'scaleX(1)'}]]), tl(s.querySelector('#s1'), op(0), [[3500, 3800, op(1)]]),
+   tl(s.querySelector('#d1'), tr(0), [[300, 1300, tr(190)]]), tl(s.querySelector('#d2'), tr(0), [[600, 1600, tr(190)]]), tl(s.querySelector('#d3'), tr(0), [[900, 1900, tr(190)]]),
+   tl(s.querySelector('#s2'), op(0), [[500, 800, op(1)]]), tl(s.querySelector('#s3'), op(0), [[1200, 1500, op(1)]]), tl(s.querySelector('#ff'), op(0), [[4200, 4500, op(1)]])],
+  caps:[[0,'File mode copies the whole dataset to the instance before step 1: multi-TB means a long wait.'],[500,'Pipe mode streams from S3, and training starts at once.'],[1200,'A mounted file system is read in place, with no copy (on the exam: EFS or FSx for Lustre).'],[3500,'File mode starts training only after the download completes.'],[4200,'⚠ Caveat: for millions of separate files AWS now often points to FastFile mode, which streams S3 objects behind a normal file path, but it reads S3 only, so “FastFile with FSx for Lustre” is an invalid option.']],
+  q:['10 million images (several TB) in S3; avoid I/O waits. Which option wins?',['Pipe mode streaming from S3','File mode, downloading the dataset first','FastFile mode with FSx for Lustre'],0,'FastFile reads S3 prefixes only, so pairing it with FSx for Lustre is invalid; File mode waits for the copy.','D1 T1 Q16 · T3 Q31']},
+ {name:'Split, then balance',
+  /* (d) MECHANISM: stratified split, augmentation in the training jar only, and the leak when you synthesize first */
+  svg:(() => { const dm = [2, 6, 10], jars = [75, 210, 345], cir = [[0, 1, 3], [4, 5, 7], [8, 9, 11]]; let h = '<text class="s" x="10" y="20">rare class = red diamonds</text>';
+   for (let i = 0; i < 12; i++) h += dm.includes(i) ? `<path id="o${i}" d="${dia(40 + i * 30, 44)}" class="rd"/>` : `<circle id="o${i}" cx="${40 + i * 30}" cy="44" r="8" class="gr"/>`;
+   jars.forEach((x, j) => { h += `<rect x="${x - 55}" y="128" width="110" height="102" rx="10" class="bx2"/><text class="t" x="${x}" y="252" text-anchor="middle">${['train', 'validation', 'test'][j]}</text>`; });
+   h += `<path id="a1" d="${tdia(61, 146)}" class="rd" style="transform-box:fill-box;transform-origin:center"/><path id="a2" d="${tdia(89, 146, 9, -22)}" class="rd" style="transform-box:fill-box;transform-origin:center"/>
+    <text id="al" class="s" x="20" y="118">+ copies, train only ✓</text>
+    <path id="gh" d="${dia(89, 146)}" fill="none" stroke-dasharray="3 3" class="redl"/><text id="gl" class="t red" x="250" y="118">✗ before the split: leak</text>`; return h; })(),
+  run: s => { const dm = [2, 6, 10], jars = [75, 210, 345], cir = [[0, 1, 3], [4, 5, 7], [8, 9, 11]], out = [], slots = [[-14, 200], [14, 200], [-14, 172], [14, 172]];
+   jars.forEach((x, j) => { const ids = [dm[j], ...cir[j]]; ids.forEach((id, k) => { const x0 = 40 + id * 30, dx = x + slots[k][0] - x0, dy = slots[k][1] - 44, t0 = 200 + (j * 4 + k) * 70; out.push(tl(s.querySelector('#o' + id), tr(0), [[t0, t0 + 700, tr(dx, dy)]])); }); });
+   out.push(tl(s.querySelector('#a1'), {opacity: 0, transform: 'scale(.3)'}, [[2000, 2500, {opacity: 1, transform: 'scale(1)'}]]), tl(s.querySelector('#a2'), {opacity: 0, transform: 'scale(.3)'}, [[2200, 2700, {opacity: 1, transform: 'scale(1)'}]]), tl(s.querySelector('#al'), op(0), [[2300, 2600, op(1)]]),
+    tl(s.querySelector('#gh'), {opacity: 0, transform: 'translate(0px,0px) scale(1)'}, [[3600, 3800, {opacity: 1, transform: 'translate(0px,0px) scale(1)'}], [3900, 4700, {opacity: 1, transform: 'translate(270px,0px) scale(1)'}]]), tl(s.querySelector('#gl'), op(0), [[4700, 5000, op(1)]]));
+   return out; },
+  caps:[[0,'Split first, stratified: train, validation and test each keep the same class ratio.'],[2000,'Then add minority examples (oversampling, augmentation, paraphrases) to the training set only.'],[3600,'Wrong way: synthesizing before the split leaks copies into the test set, so recall looks better than it is.']],
+  q:['When do you add synthetic minority examples?',['After the split, to the training set only','Before the split, so every set is balanced','To all three sets, after the split'],0,'Validation and test must keep the real distribution, or the metrics are inflated.','D1 T2 Q17 · T2 Q42 · T1-A2 Q52 · T1-A2 Q63']},
+ {name:'Feature Store', h:290,
+  /* (d) MECHANISM: feature group first, PutRecord writes once to both stores, endpoint reads online, training reads offline */
+  svg:`<rect x="8" y="104" width="80" height="48" rx="6" class="bx2"/><text class="t" x="48" y="133" text-anchor="middle">Flink</text>
+   <rect x="110" y="110" width="88" height="36" rx="6" class="bx"/><text class="t" x="154" y="133" text-anchor="middle">PutRecord</text><text id="ing" class="s ind" x="154" y="166" text-anchor="middle">2 · ingest</text>
+   <path d="M198 122L220 70M198 134L220 186" class="ln"/>
+   <rect id="fg" x="214" y="12" width="120" height="250" rx="10" fill="none" stroke="var(--ind)" stroke-width="2" stroke-dasharray="6 5"/><text id="fgl" class="t ind" x="274" y="282" text-anchor="middle">1 · feature group</text>
+   <rect x="222" y="20" width="104" height="72" rx="6" class="bx2"/><text class="t" x="274" y="40" text-anchor="middle">Online</text><text class="s" x="274" y="57" text-anchor="middle">latest value</text>
+   <text id="v1" class="t ind" x="274" y="80" text-anchor="middle">3 tx</text><text id="v2" class="t ind" x="274" y="80" text-anchor="middle">5 tx</text>
+   <rect x="222" y="160" width="104" height="92" rx="6" class="bx2"/><text class="t" x="274" y="180" text-anchor="middle">Offline (S3)</text>
+   <text id="r1" class="t ind" x="274" y="208" text-anchor="middle">3 tx</text><text id="r2" class="t ind" x="274" y="232" text-anchor="middle">5 tx</text>
+   <path id="e1" d="M326 56h14" class="redl" style="stroke:var(--ind)"/><path id="e2" d="M326 206h14" class="redl" style="stroke:var(--ind)"/>
+   <g id="ep"><rect x="342" y="30" width="72" height="52" rx="6" class="bx"/><text class="t" x="378" y="52" text-anchor="middle">Endpoint</text><text class="s" x="378" y="70" text-anchor="middle">ms read</text></g>
+   <g id="tj"><rect x="342" y="180" width="72" height="52" rx="6" class="bx"/><text class="t" x="378" y="202" text-anchor="middle">Training</text><text class="s" x="378" y="220" text-anchor="middle">history</text></g><g id="ts"><circle cx="409" cy="172" r="9" class="go"/><text class="gotx" x="409" y="177" text-anchor="middle">3</text></g>
+   <g id="k1"><rect x="24" y="160" width="48" height="22" rx="4" class="pkt"/><text x="48" y="176" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">3 tx</text></g>
+   <g id="k2"><rect x="24" y="160" width="48" height="22" rx="4" class="pkt"/><text x="48" y="176" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">5 tx</text></g>`,
+  run: s => { const S = 500, out = [tl(s.querySelector('#fg'), op(0), [[0, 450, op(1)]]), tl(s.querySelector('#fgl'), op(0), [[0, 450, op(1)]]), tl(s.querySelector('#ing'), op(0), [[S + 300, S + 600, op(1)]]), tl(s.querySelector('#ts'), op(0), [[4600, 4900, op(1)]])];
+   out.push(tl(s.querySelector('#k1'), {opacity: 0, transform: 'translate(0px,0px) scale(1)'}, [[S + 100, S + 300, {opacity: 1, transform: 'translate(0px,0px) scale(1)'}], [S + 300, S + 900, {opacity: 1, transform: 'translate(106px,-42px) scale(1)'}], [S + 900, S + 1100, {opacity: 0, transform: 'translate(106px,-42px) scale(1)'}]]),
+    tl(s.querySelector('#v1'), op(0), [[S + 1100, S + 1400, op(1)], [S + 2900, S + 3100, op(0)]]), tl(s.querySelector('#r1'), op(0), [[S + 1100, S + 1400, op(1)]]),
+    tl(s.querySelector('#k2'), {opacity: 0, transform: 'translate(0px,0px) scale(1)'}, [[S + 2000, S + 2200, {opacity: 1, transform: 'translate(0px,0px) scale(1)'}], [S + 2200, S + 2800, {opacity: 1, transform: 'translate(106px,-42px) scale(1)'}], [S + 2800, S + 3000, {opacity: 0, transform: 'translate(106px,-42px) scale(1)'}]]),
+    tl(s.querySelector('#v2'), op(0), [[S + 3000, S + 3300, op(1)]]), tl(s.querySelector('#r2'), {opacity: 0, transform: 'translate(0px,-10px) scale(1)'}, [[S + 3000, S + 3300, {opacity: 1, transform: 'translate(0px,0px) scale(1)'}]]),
+    tl(s.querySelector('#e1'), op(.15), [[4600, 4900, op(1)]]), tl(s.querySelector('#e2'), op(.15), [[4600, 4900, op(1)]]), tl(s.querySelector('#ep'), op(.4), [[4600, 4900, op(1)]]), tl(s.querySelector('#tj'), op(.4), [[4600, 4900, op(1)]]));
+   return out; },
+  caps:[[0,'First create a feature group with both the online and the offline store enabled.'],[500,'The Flink app ingests by calling PutRecord once for each update.'],[1600,'The online store keeps only the latest value; the offline store appends every record in S3.'],[3100,'The next update replaces the online value, and the offline history grows.'],[4600,'The endpoint reads online in milliseconds; step 3 builds training sets from the offline history. Same feature values, no training–serving skew.']],
+  q:['The endpoint needs millisecond lookups and data scientists need the full history. Which setup?',['One feature group with online + offline stores','Online store only, plus a scheduled GetRecord job','Offline store only, queried with Athena per request'],0,'The online store keeps only the latest value; querying the offline store per request takes seconds.','D1 T1-A2 Q39 · T2 Q51 · T1 Q55']},
+ {name:'Knowledge base ingestion', h:290,
+  /* (d) MECHANISM: parser choice, hierarchical child-to-parent swap, matching embedding dimensions, incremental sync */
+  svg:`<rect x="10" y="14" width="62" height="96" rx="4" class="bx"/><path d="M18 28h46M18 38h46M18 48h30" class="ln"/><g id="dt"><rect x="18" y="58" width="46" height="20" class="bx2"/><path d="M18 68h46M41 58v20" class="ln"/></g><path id="dv" d="M30 86l14 9-14 9z" class="pkt"/>
+   <path d="M74 40H196M74 86H196" class="ln"/>
+   <rect x="198" y="16" width="214" height="44" rx="6" class="bx"/><text class="t" x="206" y="43">Default: text only</text>
+   <g id="xo"><rect x="356" y="26" width="22" height="16" class="bx2"/><path d="M386 26l12 8-12 8z" class="pkt"/><path d="M352 22l50 26M402 22l-50 26" class="redl"/></g>
+   <rect x="198" y="66" width="214" height="44" rx="6" class="bx"/><text class="t" x="206" y="93">Data Automation</text>
+   <g id="ko"><rect x="350" y="78" width="22" height="16" class="bx2"/><path d="M380 78l12 8-12 8z" class="pkt"/><text class="t ind" x="398" y="93">✓</text></g>
+   <rect id="par" x="10" y="140" width="140" height="94" rx="6" class="bx"/><rect id="parh" x="10" y="140" width="140" height="94" rx="6" fill="none" stroke="var(--ind)" stroke-width="4"/>
+   <rect x="22" y="148" width="116" height="20" rx="3" class="bx2"/><rect id="ch2" x="22" y="176" width="116" height="20" rx="3" class="go"/><rect x="22" y="176" width="116" height="20" rx="3" class="bx2"/><rect x="22" y="204" width="116" height="20" rx="3" class="bx2"/>
+   <text id="cl" class="s" x="10" y="254">child match → parent</text>
+   <path d="M168 168h28l8 12v14h-44v-14z" class="bx"/><text class="t" x="182" y="214" text-anchor="middle">512</text>
+   <rect x="300" y="134" width="112" height="90" rx="6" class="bx2"/><text class="t" x="356" y="154" text-anchor="middle">index 512</text>
+   <g id="c5"><rect x="168" y="224" width="44" height="20" rx="4" class="pkt"/><text x="190" y="239" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">512</text></g>
+   <text id="ok5" class="t ind" x="356" y="214" text-anchor="middle">✓ fits</text>
+   <g id="c1"><rect x="230" y="224" width="52" height="20" rx="4" class="rd"/><text x="256" y="239" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">1,024</text></g>
+   <text id="no1" class="t red" x="300" y="254">✗ re-embed all</text>
+   <g id="sy"><rect x="168" y="262" width="244" height="26" rx="13" class="go"/><text class="gotx" x="290" y="280" text-anchor="middle">↻ sync: only changed documents</text></g>`,
+  run: s => [tl(s.querySelector('#xo'), op(0), [[500, 900, op(1)]]), tl(s.querySelector('#ko'), op(0), [[1200, 1600, op(1)]]),
+   tl(s.querySelector('#ch2'), op(0), [[2200, 2500, op(1)]]), tl(s.querySelector('#parh'), op(0), [[2800, 3100, op(1)]]), tl(s.querySelector('#cl'), op(0), [[2800, 3100, op(1)]]),
+   tl(s.querySelector('#c5'), tr(0), [[3600, 4200, tr(166, -60)]]), tl(s.querySelector('#ok5'), op(0), [[4200, 4400, op(1)]]),
+   tl(s.querySelector('#c1'), {opacity: 0, transform: 'translate(0px,0px) scale(1)'}, [[4300, 4400, {opacity: 1, transform: 'translate(0px,0px) scale(1)'}], [4400, 4800, {opacity: 1, transform: 'translate(40px,-34px) scale(1)'}], [4800, 5200, {opacity: .45, transform: 'translate(0px,0px) scale(1)'}]]),
+   tl(s.querySelector('#no1'), op(0), [[5000, 5300, op(1)]]), tl(s.querySelector('#sy'), op(0), [[5400, 5700, op(1)]])],
+  caps:[[0,'The default parser keeps only text: tables, diagrams and video are lost.'],[1200,'A Data Automation (or foundation model) parser keeps tables, on-screen text and video content.'],[2200,'Hierarchical chunking matches a small child chunk, then returns its larger parent for context.'],[3600,'Embedding dimensions must match the index: a 512 vector fits the 512 index; a 1,024 vector does not.'],[5000,'Changed the dimension? Create a new index and re-embed everything; syncs are incremental after that.']],
+  q:['Your index is 1,024-dimension. You switch Titan Text Embeddings V2 to 512. What must happen?',['A new 512-dimension index, then re-embed all documents','Keep the index; embed only new documents at 512','Set normalize to false so vectors shrink'],0,"Mixed dimensions break search, and normalize doesn't change the vector size.",'D1 T2 Q54 · T1-A2 Q10 · T1-A2 Q24 · T2 Q39']},
+ {name:'Crawler → Catalog → ETL', h:290,
+  /* (d) MECHANISM: a Glue crawler infers the schema into the Data Catalog; Glue ETL and Athena reuse that one table */
+  svg:`<text class="t" x="10" y="22">S3 (raw files)</text>
+   <path d="M10 32h82l-7 76H17z" class="bx"/>
+   <rect x="22" y="44" width="26" height="18" rx="2" class="bx2"/><text class="s" x="35" y="57" text-anchor="middle" style="font-size:10px">CSV</text>
+   <rect x="54" y="44" width="26" height="18" rx="2" class="bx2"/><text class="s" x="67" y="57" text-anchor="middle" style="font-size:8.5px">JSON</text>
+   <rect x="22" y="72" width="26" height="18" rx="2" class="bx2"/><text class="s" x="35" y="85" text-anchor="middle" style="font-size:10px">CSV</text>
+   <rect x="54" y="72" width="26" height="18" rx="2" class="bx2"/><text class="s" x="67" y="85" text-anchor="middle" style="font-size:10px">CSV</text>
+   <circle id="cr" cx="35" cy="53" r="7" class="go" stroke="currentColor" stroke-width="1.5"/>
+   <line x1="94" y1="70" x2="140" y2="70" class="ln"/>
+   <text class="t" x="206" y="22" text-anchor="middle">Data Catalog</text>
+   <rect x="142" y="30" width="128" height="100" rx="6" class="bx2"/>
+   <text id="tn" class="t ind" x="150" y="50">table (inferred)</text>
+   <text id="r1" class="s" x="150" y="74">id · bigint</text><text id="r2" class="s" x="150" y="94">day · date</text><text id="r3" class="s" x="150" y="114">price · double</text>
+   <line x1="270" y1="58" x2="300" y2="58" class="ln"/>
+   <rect x="300" y="36" width="110" height="44" rx="6" class="bx"/><text class="t" x="355" y="63" text-anchor="middle">Glue ETL job</text>
+   <rect id="etlh" x="300" y="36" width="110" height="44" rx="6" fill="none" stroke="var(--ind)" stroke-width="4"/>
+   <rect id="e1" x="272" y="51" width="14" height="14" class="pkt"/>
+   <line x1="355" y1="80" x2="355" y2="96" class="ln"/>
+   <g id="pq"><rect x="300" y="98" width="110" height="34" rx="6" class="pkt"/><text x="355" y="120" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">S3 (output)</text><text class="s" x="410" y="152" text-anchor="end" style="font-size:12px">messy CSVs: DataBrew</text></g>
+   <g id="ath"><line x1="206" y1="130" x2="206" y2="150" class="ln"/><rect x="150" y="150" width="112" height="32" rx="6" class="bx"/><text class="t" x="206" y="171" text-anchor="middle">Athena</text><text class="s" x="10" y="171">reuses the table →</text></g>
+   <text id="x1" class="s red" x="10" y="214">✗ Redshift Spectrum: queries S3 with SQL, infers no schema</text>
+   <text id="x2" class="s red" x="10" y="236">✗ EMR Spark: infers one, but you run a cluster + catalog</text>
+   <text id="lf" class="s ind" x="10" y="272" style="font-weight:600">S3 + on-prem sources, one governed lake → Lake Formation</text>`,
+  run: s => [tl(s.querySelector('#cr'), tr(0), [[0, 350, tr(32, 0)], [350, 700, tr(32, 28)], [700, 1000, tr(0, 28)], [1000, 1400, tr(140, -3)]]), tl(s.querySelector('#cr'), op(1), [[1400, 1600, op(0)]]),
+   tl(s.querySelector('#tn'), op(.15), [[1300, 1600, op(1)]]), tl(s.querySelector('#r1'), op(0), [[1600, 1900, op(1)]]), tl(s.querySelector('#r2'), op(0), [[1900, 2200, op(1)]]), tl(s.querySelector('#r3'), op(0), [[2200, 2500, op(1)]]),
+   tl(s.querySelector('#e1'), tr(0), [[2600, 3000, tr(30)]]), tl(s.querySelector('#e1'), op(0), [[2500, 2600, op(1)], [3000, 3100, op(0)]]), tl(s.querySelector('#etlh'), op(0), [[2900, 3200, op(1)]]),
+   tl(s.querySelector('#pq'), op(.15), [[3200, 3600, op(1)]]), tl(s.querySelector('#ath'), op(0), [[3800, 4200, op(1)]]),
+   tl(s.querySelector('#x1'), op(0), [[4500, 4800, op(1)]]), tl(s.querySelector('#x2'), op(0), [[4800, 5100, op(1)]]), tl(s.querySelector('#lf'), op(0), [[5300, 5700, op(1)]])],
+  caps:[[0,'A Glue crawler walks the raw files in S3 and infers their schema.'],[1300,'It writes a table (columns and types) to the Glue Data Catalog, the shared metadata store.'],[2600,'A Glue ETL job reads through the catalog table and writes its output back to S3. For messy, unlabeled CSVs, Glue DataBrew cleans them in this step.'],[3800,'Athena reuses the same catalog table: one schema, not one per tool.'],[4500,'Not these: Redshift Spectrum queries S3 with SQL but infers no schema; EMR Spark can infer one, but you run a cluster and a custom catalog.'],[5300,'Many sources (S3 plus an on-premises database) to aggregate, align and govern in one place: AWS Lake Formation.']],
+  q:['You need ETL, schema discovery and a metadata store with the least to manage. Which?',['Glue crawler + Data Catalog + Glue ETL','EMR Spark infers the schema into a custom catalog','Redshift Spectrum infers the schemas'],0,'EMR means a cluster and a catalog to run; Redshift Spectrum queries S3 data but infers no schema.','D1 T2 Q85 · T1 Q60 · T1 Q62']},
+ {name:'Encode, scale, transform', h:340,
+  /* (d) MECHANISM: label encoding invents an order, one-hot does not; standardize a wide numeric column; remove outliers then log-transform; reuse the same parameters at inference */
+  svg:`<text class="t" x="10" y="22">colour</text><text class="s" x="10" y="48">red</text><text class="s" x="10" y="70">green</text><text class="s" x="10" y="92">blue</text>
+   <g id="le"><text class="t" x="96" y="22">label</text><text class="t ind" x="110" y="48">0</text><text class="t ind" x="110" y="70">1</text><text class="t ind" x="110" y="92">2</text><text class="s red" x="80" y="114">✗ invents an order</text></g>
+   <path id="lex" d="M86 30l60 70" class="redl"/>
+   <g id="oh"><text class="t" x="230" y="22">one-hot</text>
+    ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${230 + c * 26}" y="${36 + r * 22}" width="20" height="16" rx="3" class="${r === c ? 'pkt' : 'bx'}"/>`).join('')).join('')}
+    <text class="s" x="230" y="114" style="font-size:12px">r</text><text class="s" x="256" y="114" style="font-size:12px">g</text><text class="s" x="282" y="114" style="font-size:12px">b</text>
+    <text class="s ind" x="314" y="60">✓ one</text><text class="s ind" x="314" y="78">switch on</text><text class="s ind" x="314" y="96">per row</text></g>
+   <text class="t" x="10" y="146">size</text><line x1="60" y1="170" x2="410" y2="170" class="ln"/>
+   <circle id="d0" cx="70" cy="170" r="6" class="pkt"/><circle id="d1" cx="110" cy="170" r="6" class="pkt"/><circle id="d2" cx="190" cy="170" r="6" class="pkt"/><circle id="d3" cx="300" cy="170" r="6" class="pkt"/><circle id="d4" cx="400" cy="170" r="6" class="pkt"/>
+   <text class="s" x="60" y="154">wide, uneven scale</text>
+   <text id="sdl" class="s ind" x="150" y="196" style="font-weight:600">standardized: mean 0, std 1</text>
+   <text class="t" x="10" y="228">price</text><line x1="60" y1="300" x2="410" y2="300" class="ln"/>
+   <g id="sk">${[60, 40, 22, 12, 8, 5].map((h, i) => `<rect x="${60 + i * 28}" y="${300 - h}" width="22" height="${h}" class="gr"/>`).join('')}</g>
+   <g id="o1"><rect x="360" y="294" width="22" height="6" class="rd"/><rect x="388" y="296" width="22" height="4" class="rd"/><text class="s red" x="356" y="284" style="font-size:12px">2 extreme</text></g>
+   <text id="ol" class="s red" x="300" y="252">outliers removed</text>
+   <g id="lg">${[30, 36, 34, 28, 22, 16].map((h, i) => `<rect x="${60 + i * 28}" y="${300 - h}" width="22" height="${h}" class="pkt"/>`).join('')}<text class="s ind" x="240" y="292">log-transformed</text></g>
+   <text id="rc" class="s ind" x="10" y="330" style="font-weight:600">↻ inference reuses the same parameters (DataBrew recipe)</text>`,
+  run: s => [tl(s.querySelector('#le'), op(0), [[0, 600, op(1)]]), tl(s.querySelector('#lex'), op(0), [[900, 1300, op(1)]]), tl(s.querySelector('#oh'), op(0), [[1400, 2000, op(1)]]),
+   ...[130, 110, 45, -50, -130].map((dx, i) => tl(s.querySelector('#d' + i), tr(0), [[2400, 3200, tr(dx)]])), tl(s.querySelector('#sdl'), op(0), [[3200, 3500, op(1)]]),
+   tl(s.querySelector('#o1'), op(1), [[3800, 4200, op(0)]]), tl(s.querySelector('#ol'), op(0), [[3900, 4200, op(1)]]),
+   tl(s.querySelector('#sk'), op(1), [[4300, 4800, op(0)]]), tl(s.querySelector('#lg'), op(0), [[4400, 4900, op(1)]]), tl(s.querySelector('#rc'), op(0), [[5300, 5700, op(1)]])],
+  caps:[[0,'Label encoding turns unordered categories into 0, 1, 2, an order the model will believe.'],[1400,'One-hot encoding gives each category its own column: exactly one switch on per row, no false order.'],[2400,'A numeric column on a wide, uneven scale is standardized to mean 0, standard deviation 1.'],[3800,'Two extreme prices skew the column: remove the outliers, then log-transform. Normalizing alone rescales but keeps the outliers.'],[5300,'At inference, apply the same fitted parameters (reuse the DataBrew recipe), or training and serving drift apart.']],
+  q:['Unordered categories feed a neural network. Which encoding?',['One-hot encoding','Label encoding to integers','Standardization'],0,'Label encoding implies a false order; standardization is for numeric features on different scales.','D1 T2 Q4 · T1 Q41 · T1 Q22 · T2 Q10 · T3 Q28']},
+ {name:'Quality gate + PII path', h:318,
+  /* (d) MECHANISM: a DQDL ruleset in the ETL job stops bad records and alerts; PII is redacted or masked before anything is stored */
+  svg:`<text class="t" x="10" y="22">ETL job</text>
+   <line x1="10" y1="56" x2="320" y2="56" class="ln"/>
+   <rect x="150" y="30" width="100" height="52" rx="6" class="bx2" style="fill:var(--card)"/><text class="t" x="200" y="52" text-anchor="middle">DQDL rules</text><text class="s" x="200" y="72" text-anchor="middle" style="font-size:12px">Glue Data Quality</text>
+   <rect x="320" y="34" width="90" height="44" rx="6" class="bx"/><text class="t" x="365" y="54" text-anchor="middle">training</text><text class="s" x="365" y="71" text-anchor="middle">bucket</text>
+   <rect id="g1" x="14" y="49" width="14" height="14" class="pkt"/><rect id="b1" x="14" y="49" width="14" height="14" class="rd"/><rect id="g2" x="14" y="49" width="14" height="14" class="pkt"/><rect id="g3" x="14" y="49" width="14" height="14" class="pkt"/>
+   <g id="al"><path d="M150 104a8 8 0 0 1 16 0v7h-16z" class="go"/><circle cx="158" cy="114" r="2" fill="currentColor"/><text class="s" x="174" y="112">bad record stopped · team alerted</text></g>
+   <text id="wk" class="s red" x="10" y="142">✗ weekly Athena queries: manual, after the fact</text>
+   <line x1="10" y1="156" x2="410" y2="156" class="ln" style="stroke-dasharray:4 4"/>
+   <rect x="10" y="172" width="60" height="30" rx="6" class="bx"/><text class="t" x="40" y="192" text-anchor="middle">audio</text>
+   <line x1="70" y1="187" x2="90" y2="187" class="ln"/><rect x="90" y="172" width="172" height="30" rx="6" class="bx2"/><text class="t" x="176" y="192" text-anchor="middle">Transcribe redaction</text>
+   <line x1="262" y1="187" x2="280" y2="187" class="ln"/>
+   <rect id="ap" x="72" y="181" width="12" height="12" class="rd"/>
+   <g id="pa"><rect x="280" y="172" width="130" height="30" rx="6" class="go"/><text class="gotx" x="345" y="192" text-anchor="middle">text with [PII]</text></g>
+   <text id="ca" class="s red" x="10" y="222">✗ Comprehend DetectPiiEntities reads text, not audio</text>
+   ${['name', 'ssn', 'city'].map((h, i) => `<rect x="${10 + i * 44}" y="238" width="42" height="20" class="bx"/><text class="s" x="${31 + i * 44}" y="253" text-anchor="middle" style="font-size:12px">${h}</text>`).join('')}
+   ${['A. Lee', '123-…', 'Oslo'].map((v, i) => `<rect x="${10 + i * 44}" y="260" width="42" height="20" class="bx"/><text class="s" x="${31 + i * 44}" y="275" text-anchor="middle" style="font-size:12px">${v}</text>`).join('')}
+   <g id="mk"><rect x="54" y="260" width="42" height="20" class="go"/><text class="gotx" x="75" y="275" text-anchor="middle">•••</text></g>
+   <text id="m1" class="s ind" x="150" y="252" style="font-weight:600">masked in place, no copies</text>
+   <g id="m2"><text class="s" x="150" y="270">Comprehend + Data Wrangler</text><text class="s" x="150" y="288">or Redshift dynamic masking</text></g>
+   <text id="m3" class="s" x="10" y="308">petabytes: Glue Detect PII (serverless Spark)</text>`,
+  run: s => [tl(s.querySelector('#g1'), tr(0), [[0, 1000, tr(320)]]), tl(s.querySelector('#g1'), op(1), [[1000, 1150, op(0)]]),
+   tl(s.querySelector('#b1'), tr(0), [[250, 900, tr(124)], [1000, 1300, tr(124, 46)]]), tl(s.querySelector('#b1'), op(1), [[1300, 1500, op(0)]]),
+   tl(s.querySelector('#g2'), tr(0), [[500, 1500, tr(320)]]), tl(s.querySelector('#g2'), op(1), [[1500, 1650, op(0)]]),
+   tl(s.querySelector('#g3'), tr(0), [[750, 1750, tr(320)]]), tl(s.querySelector('#g3'), op(1), [[1750, 1900, op(0)]]),
+   tl(s.querySelector('#al'), op(0), [[1300, 1600, op(1)]]), tl(s.querySelector('#wk'), op(0), [[2000, 2300, op(1)]]),
+   tl(s.querySelector('#ap'), tr(0), [[2600, 3200, tr(190)]]), tl(s.querySelector('#ap'), op(1), [[3100, 3250, op(0)]]), tl(s.querySelector('#pa'), op(.15), [[3200, 3500, op(1)]]), tl(s.querySelector('#ca'), op(0), [[3600, 3900, op(1)]]),
+   tl(s.querySelector('#mk'), op(0), [[4300, 4700, op(1)]]), tl(s.querySelector('#m1'), op(0), [[4500, 4800, op(1)]]), tl(s.querySelector('#m2'), op(0), [[4700, 5000, op(1)]]), tl(s.querySelector('#m3'), op(0), [[5200, 5500, op(1)]])],
+  caps:[[0,'A Glue Data Quality ruleset (DQDL) runs inside the ETL job: a record that breaks a rule stops at the gate.'],[1300,'Bad records never reach the training bucket, and the team is alerted.'],[2000,'Weekly Athena queries would find problems manually, after the bad data was already used.'],[2600,'Spoken PII: Amazon Transcribe redacts names, SSNs and card numbers while it transcribes, so only clean text is stored. Comprehend reads text, not audio.'],[4300,'Tables: mask PII in place so the structure stays (Comprehend + Data Wrangler masking, or Redshift dynamic data masking with no copies). At petabyte scale: Glue Detect PII on serverless Spark.']],
+  q:['Bad records from an ETL job must be stopped before training, and the team alerted. Which?',['A Glue Data Quality (DQDL) ruleset in the ETL job','Weekly Athena queries on the training bucket','SageMaker Model Monitor on the endpoint'],0,'Athena checks are manual and after the fact; Model Monitor watches deployed endpoint data, not ETL output.','D1 T2 Q61 · T2 Q60 · T3 Q40 · T3 Q62 · T1-A2 Q34']}
+];
+let mi = 0, anims = [], raf = 0, mqAns = false;
+function stopMech() { anims.forEach(a => a.pause()); cancelAnimationFrame(raf); }
+function renderMechList() { $('#mlist').innerHTML = MECH.map((m, i) => `<button type="button" data-i="${i}" aria-current="${i === mi}">${i + 1}. ${esc(m.name)}</button>`).join(''); }
+function renderMech() {
+  stopMech(); const m = MECH[mi]; mqAns = false;
+  $('#mstage').innerHTML = `<div class="stage"><svg viewBox="0 0 420 ${m.h || 260}" role="img" aria-label="${esc(m.name)} animation; the steps are listed below">${m.svg}</svg>
+   <div class="mctl"><button class="btn main" type="button" id="mplay">${R ? 'Show final state' : '▶ Play'}</button><button class="btn" type="button" id="mrep">↻ Replay</button><span class="mprog" aria-hidden="true"><i id="mbar"></i></span></div>
+   <ol class="caps" id="caps">${m.caps.map(c => `<li>${esc(c[1])}</li>`).join('')}</ol>
+   <div class="check" id="mcheck" ${R ? '' : 'hidden'}><b>${esc(m.q[0])}</b><div class="ch">${m.q[1].map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="mfb" aria-live="polite"></p><small style="color:var(--muted)">Refs: ${esc(m.q[4])}</small></div></div>`;
+  /* (d) MECHANISM: each element runs one keyframed timeline (transform/opacity only) so Play, Pause and Replay stay in sync */
+  anims = m.run($('#mstage svg'));
+  anims.forEach(a => { a.pause(); a.currentTime = R ? T : 0; });
+  if (R) $$('#caps li').forEach(l => l.classList.add('on'));
+  tick();
+}
+function tick() {
+  const t = anims.length ? anims[0].currentTime || 0 : 0, m = MECH[mi];
+  $('#mbar').style.transform = `scaleX(${Math.min(1, t / T)})`;
+  $$('#caps li').forEach((l, i) => l.classList.toggle('on', R || t >= m.caps[i][0]));
+  const playing = anims.some(a => a.playState === 'running');
+  $('#mplay').textContent = R ? 'Show final state' : playing ? '❚❚ Pause' : t >= T ? '▶ Play' : t > 0 ? '▶ Resume' : '▶ Play';
+  if (t >= T) $('#mcheck').hidden = false;
+  if (playing) raf = requestAnimationFrame(tick);
+}
+$('#mlist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mi = +b.dataset.i; renderMechList(); renderMech(); });
+$('#mstage').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'mplay') { if (R) { anims.forEach(a => a.currentTime = T); tick(); return; } const playing = anims.some(a => a.playState === 'running'); if (playing) { anims.forEach(a => a.pause()); } else { if ((anims[0].currentTime || 0) >= T) anims.forEach(a => a.currentTime = 0); anims.forEach(a => a.play()); } tick(); return; }
+  if (b.id === 'mrep') { anims.forEach(a => { a.currentTime = R ? T : 0; if (!R) a.play(); }); if (!R) $('#mcheck').hidden = true; tick(); return; }
+  if (b.closest('#mcheck .ch') && !mqAns) {
+    /* (b) FEEDBACK: the check marks right/wrong only after a choice */
+    mqAns = true; const m = MECH[mi], i = +b.dataset.i, ok = i === m.q[2];
+    $$('#mcheck .ch button').forEach((x, j) => { if (j === m.q[2]) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    $('#mcheck .mfb').innerHTML = `${ok ? '<b>Right.</b>' : `<b>It's “${esc(m.q[1][m.q[2]])}”.</b>`} ${esc(m.q[3])}`;
+  }
+});
+
+/* ---------- numbers ---------- */
+const NUMS = [
+ ['Firehose buffer interval: the default, and for sub-second?','300 s by default (range 0–900 s; the stem’s stream used 60 s) → set it to 0 for sub-second delivery','D1 T2 Q23 · AWS BufferingHints docs'],
+ ['Kinesis Video Streams retention?','The retention period you set (30 days in the stem)','D1 T2 Q35'],
+ ['Embeddings from 1,024 to 512 dimensions: what must happen?','A new 512-dimension index, then re-embed everything','D1 T2 Q54'],
+ ['Which service changes should you know?','Model Monitor closed to new customers July 30, 2026 · Kinesis Data Analytics for SQL ended January 27, 2026','D1 heads-up'],
+ ['Titan Text Embeddings V2: input limit?','Up to 8,192 tokens or 50,000 characters per request','D1 T1-A2 Q67'],
+ ['Titan Text Embeddings V2: output sizes?','1,024 (default), 512 or 256 dimensions','D1 T1-A2 Q67, D1 T2 Q54'],
+ ['512 vs 1,024 dimensions: accuracy kept?','About 99% of the 1,024-dimension retrieval accuracy','D1 T2 Q54'],
+ ['Characters per token for planning record sizes?','About 6 characters per token','D1 T1-A2 Q28, D1 T2 Q28'],
+ ['Bedrock fine-tuning records for Llama 3.1 (default)?','100–10,000 training + validation records','D1 T1-A2 Q28'],
+ ['Default knowledge base chunk size?','About 300 tokens, honouring sentence boundaries','D1 T1-A2 Q10'],
+ ['Cohere Embed Multilingual?','1,024 dimensions, 100+ languages','D1 T1-A2 Q78'],
+ ['Ground Truth and Mechanical Turk: open to new customers?','No. Ground Truth closed to new customers from July 30, 2026; Mechanical Turk is closed to new customers','D1 T1-A2 Q68'],
+ ['SageMaker Clarify: open to new customers?','No, it is closed to new customers','D1 T2 Q2, D1 T2 Q28'],
+ ['Data Wrangler import sources?','Amazon S3, Amazon Athena, Amazon Redshift, Snowflake (not DynamoDB)','D1 T3 Q36']
+];
+$('#ngrid').innerHTML = NUMS.map((n, i) => `<div class="num"><h3>${esc(n[0])}</h3><p class="ans" id="na${i}" hidden>${esc(n[1])}</p><button class="btn" type="button" data-i="${i}" aria-expanded="false" aria-controls="na${i}">Show</button><small>${esc(n[2])}</small></div>`).join('');
+$('#ngrid').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = $('#na' + b.dataset.i), open = a.hidden; a.hidden = !open; a.classList.toggle('in', open); b.textContent = open ? 'Hide' : 'Show'; b.setAttribute('aria-expanded', open); });
+
+/* ---------- progress ---------- */
+let popToday = false, resetArm = 0;
+function renderProg() {
+  $('#rbars').innerHTML = ROOMS.map(r => { const s = roomStat(r.n); return `<div class="brow"><span class="nm">${badge(r.n)}${esc(r.name)}</span><span class="bar" role="img" aria-label="${s.s} of ${s.len} seen, ${s.m} mastered"><i class="sn" style="--p:${s.s / s.len}"></i><i class="mm" style="--p:${s.m / s.len}"></i></span><span class="v">${s.m}/${s.len}</span></div>`; }).join('');
+  const bc = [CARDS.filter(c => !st.c[c.k]).length, ...[1, 2, 3, 4, 5].map(b => CARDS.filter(c => st.c[c.k] && st.c[c.k].b === b).length)];
+  $('#bbars').innerHTML = ['New', 'Box 1 · today', 'Box 2 · 1 day', 'Box 3 · 3 days', 'Box 4 · 7 days', 'Box 5 · 16 days'].map((l, i) => `<div class="brow"><span class="nm">${l}</span><span class="bar" aria-hidden="true"><i class="${i >= 4 ? 'mm' : 'sn'}" style="--p:${bc[i] / CARDS.length}"></i></span><span class="v">${bc[i]}</span></div>`).join('');
+  const t = today(), f = new Intl.DateTimeFormat(undefined, {day: 'numeric'});
+  $('#cal').innerHTML = Array.from({length: 14}, (_, i) => { const d = t - 13 + i, n = st.h[d] || 0, dt = new Date(d * 86400000 + new Date().getTimezoneOffset() * 60000); return `<div class="${n ? 'on' : ''} ${d === t ? 'today' : ''} ${d === t && popToday ? 'pop' : ''}" title="${n} answers">${f.format(dt)}</div>`; }).join('');
+  popToday = false;
+  const sk = streak(); $('#calnote').textContent = `Streak: ${sk} day${sk === 1 ? '' : 's'} in a row. A filled square means you answered at least one card that day.`;
+}
+$('#reset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); b.textContent = 'Tap again to reset'; setTimeout(() => { if (b.textContent !== 'Reset progress') b.textContent = 'Reset progress'; }, 4000); return; }
+  st = {v: 1, c: {}, h: {}, m: st.m}; save(); resetArm = 0; S = null; C = null; b.textContent = 'Progress cleared'; renderPlan(); renderSess(); renderProg(); renderReviewBadge();
+});
+
+
+/* ---------- review: cards you have missed ---------- */
+const missed = () => CARDS.filter(c => st.c[c.k] && st.c[c.k].w > 0);
+const recapNow = () => missed().filter(c => st.c[c.k].b === 1);
+const drillSet = () => missed().filter(c => st.c[c.k].b <= 3).map(c => c.k);
+function renderReviewBadge() { const n = recapNow().length; $('#tReview').textContent = n ? `Review (${n})` : 'Review'; }
+function rvRow(c) {
+  const s = st.c[c.k], rm = ROOMS[c.r - 1];
+  return `<div class="rvrow"><div class="top">${badge(c.r)}<span>${esc(rm.name)}</span><span class="rvtag bad">missed ${s.w}×</span><span class="rvtag">box ${s.b}</span><span>${esc(label(c))}</span></div><p class="cue">${esc(c.cue)}</p><details><summary>Show answer</summary><p class="ans"><b>${esc(c.pick)}</b> <s>${esc(c.not)}</s></p><p class="ans">${esc(c.why)}</p>${deepHTML(c.k)}</details></div>`;
+}
+function renderReview() {
+  const all = missed(), now = recapNow(), mid = all.filter(c => st.c[c.k].b >= 2 && st.c[c.k].b <= 3), ok = all.filter(c => st.c[c.k].b >= 4);
+  const tried = Object.keys(st.c).length;
+  $('#rvSum').textContent = !tried ? 'Nothing answered yet. Do a session first; wrong answers land here.' : all.length ? `${now.length} to recap now · ${mid.length} still wobbly · ${ok.length} recovered` : `${tried} cards answered, none missed so far.`;
+  const grp = (t, sub, list) => list.length ? `<div class="rvgrp"><h3>${t} (${list.length})</h3><p class="sub">${sub}</p>${list.sort((a, b) => st.c[b.k].w - st.c[a.k].w || a.r - b.r).map(rvRow).join('')}</div>` : '';
+  $('#rvList').innerHTML = grp('Recap now', 'Your last answer was wrong. These are back in box 1 and due today.', now) + grp('Still wobbly', 'Missed before and answered right since, but not yet in box 4.', mid) + grp('Recovered', 'Missed before, now in box 4 or 5. They will come back on the long intervals.', ok) || '<div class="rvempty">No missed cards to show.</div>';
+  const ds = drillSet(); $('#rvDrill').disabled = !ds.length; $('#rvDrill').textContent = ds.length ? `Drill these now (${Math.min(20, ds.length)})` : 'Drill these now';
+}
+$('#rvDrill').addEventListener('click', () => { const ds = drillSet(); if (!ds.length) return; showTab('session'); startSession(ds); $('#p-session').scrollIntoView({behavior: R ? 'auto' : 'smooth'}); });
+
+/* ---------- back up: export and import ---------- */
+const bkText = () => JSON.stringify({app: 'mla-palace-d1', v: 1, saved: new Date().toISOString(), c: st.c, h: st.h});
+const bkMsg = t => { $('#bkMsg').textContent = t; };
+function bkImport(txt) {
+  let o; try { o = JSON.parse(txt); } catch (e) { return bkMsg('That is not a valid backup: it could not be read.'); }
+  if (!o || o.app !== 'mla-palace-d1' || typeof o.c !== 'object' || !o.c || typeof o.h !== 'object' || !o.h) return bkMsg('That file is not a Domain 1 palace backup.');
+  let added = 0, upd = 0;
+  for (const [k, v] of Object.entries(o.c)) {
+    if (!CK[k] || !v || ![1, 2, 3, 4, 5].includes(v.b) || !Number.isFinite(v.d)) continue;
+    const mine = st.c[k];
+    if (!mine) { st.c[k] = {b: v.b, d: v.d, r: v.r | 0, w: v.w | 0, l: v.l | 0}; added++; }
+    else if ((v.l | 0) > (mine.l | 0)) { st.c[k] = {b: v.b, d: v.d, r: Math.max(v.r | 0, mine.r | 0), w: Math.max(v.w | 0, mine.w | 0), l: v.l | 0}; upd++; }
+  }
+  for (const [d, n] of Object.entries(o.h)) if (Number.isFinite(+d) && Number.isFinite(n)) st.h[d] = Math.max(st.h[d] || 0, n | 0);
+  save(); renderPlan(); renderProg(); renderSess(); renderReviewBadge();
+  bkMsg(`Imported: ${added} new card${added === 1 ? '' : 's'}, ${upd} updated from the file.`);
+}
+$('#bkExp').addEventListener('click', async () => {
+  const name = `mla-d1-progress-${new Date().toISOString().slice(0, 10)}.json`, text = bkText();
+  /* published artifact: the viewer blocks plain downloads, so save through the downloads capability when it is there */
+  try { const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (dl) { try { await dl.save({filename: name, data: text}); bkMsg('Saved. Keep the file safe; Import file restores it on any device.'); } catch (e) { bkMsg(e && e.code === 'declined' ? 'Save cancelled.' : 'Saving a file is not available here. Use Copy to clipboard instead.'); } return; } } catch (e) {}
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); bkMsg('Exported. If no file appeared, use Copy to clipboard and keep the text somewhere safe.'); }
+  catch (e) { bkMsg('Download is blocked here. Use Copy to clipboard instead.'); }
+});
+$('#bkCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(bkText()); bkMsg('Copied. Paste it into a note or message to yourself.'); }
+  catch (e) { $('#bkPaste').value = bkText(); $('#bkPaste').select(); bkMsg('Clipboard is blocked here. The backup text is in the box below: select it and copy.'); }
+});
+$('#bkImp').addEventListener('click', () => $('#bkFile').click());
+$('#bkFile').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => bkImport(String(r.result)); r.onerror = () => bkMsg('The file could not be read.'); r.readAsText(f); e.target.value = ''; });
+$('#bkGo').addEventListener('click', () => { const t = $('#bkPaste').value.trim(); if (!t) return bkMsg('Paste a backup first.'); bkImport(t); });
+
+/* ---------- boot ---------- */
+window.__palace = {CARDS, ROOMS, PAIRS, MECH, AN, INT, applyAnswer, buildSession, buildOptions, rng32, dayNum};
+renderPlan(); renderSess(); renderWalk(); renderPairList(); renderPair(); renderMechList(); renderMech(); renderProg(); renderReviewBadge();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLA Domain 4 Memory Palace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm harbour master; short prompts, honest feedback, no fanfare
+   IDEA: the Harbour Watch, a memory palace where the launched model is kept on course, fuelled and guarded; 11 rooms walked in exam task order
+   PICTURE: the station floor plan above the water line, rooms tinted by mastery, a walker marking your place
+   COLOUR and TYPE: white paper, ink, indigo for mastered, red pen for traps, yellow highlighter for deciding words; one fixed colour per room; Space Grotesk / Inter
+   LAYOUT: session card beside the floor plan, then tabs: Session · Palace walk · Contrast drill · Mechanisms · Numbers · Progress */
+:root{color-scheme:light dark;
+ --paper:light-dark(#ffffff,#10121c);--ink:light-dark(#0d0f1a,#ecebf7);--muted:light-dark(#4b4e66,#a8a6c6);
+ --pale:light-dark(#f2f0ff,#191830);--line:light-dark(#dcd8f4,#302e4f);--card:light-dark(#ffffff,#171826);
+ --red:light-dark(#d4231a,#ff6a5e);--redbg:light-dark(#ffe9e6,#3a1714);--ok:light-dark(#3a1fd1,#a796ff);--okbg:light-dark(#efeaff,#241f4a);
+ --amber:light-dark(#8a5a00,#ffcf66);--amberbg:light-dark(#fff3d6,#2b2410);--hl:#ffe14d;--indigo:#3a1fd1;--focus:light-dark(#3a1fd1,#a796ff);
+ --sea:light-dark(#dcecf7,#0f2233);--sea2:light-dark(#c3ddef,#15304a);
+ --sh:light-dark(rgba(20,10,80,.12),rgba(0,0,0,.45));--newbg:light-dark(#eeeef3,#22222f);--learnbg:light-dark(#fff1cc,#3a2f12);--mastbg:light-dark(#e3dcff,#2a2260)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;left:-9999px}
+.btn{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600}
+.btn:hover{border-color:var(--focus)}.btn.main{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}.btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+kbd{font:600 12px Inter;opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pale);padding:clamp(22px,3.5vw,44px) max(4vw,16px) 0}
+.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:880px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.today{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 40px -28px var(--sh)}
+.today h1{font-size:clamp(28px,3.4vw,40px)}
+.today .sub{color:var(--muted);margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.fig{border-radius:12px;background:var(--pale);padding:10px 12px}
+.fig b{display:block;font:700 30px/1 "Space Grotesk",Inter,sans-serif}.fig span{font-size:13px;color:var(--muted);font-weight:600}
+.modes{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.modes .btn{min-height:44px;padding:6px 14px;font-size:14px}
+.hint{font-size:13.5px;color:var(--muted);margin-top:10px}
+.plan h2{font-size:15px;color:var(--muted);font-family:Inter;font-weight:700;margin:0 0 10px}
+.station{position:relative;border:2px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:12px;background:var(--card)}
+.floor{position:relative;display:grid;gap:10px}
+.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.path polyline{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.water{display:block;width:100%;height:34px;margin-top:-1px}
+.water .w1{fill:var(--sea)}.water .w2{fill:var(--sea2)}
+.room{position:relative;z-index:1;text-align:left;border:1.5px solid var(--line);border-top:5px solid var(--rc);border-radius:12px;padding:9px 10px 8px;min-height:92px;display:grid;gap:3px;align-content:start;background:var(--newbg);transition:background-color .45s ease-out}
+/* job: PROGRESS — room tint eases grey → amber → indigo as its cards reach mastery */
+.room[data-s=learning]{background:var(--learnbg)}.room[data-s=mastered]{background:var(--mastbg)}
+.room:hover{border-color:var(--focus);border-top-color:var(--rc)}
+.room b{font:700 14px/1.15 "Space Grotesk",Inter,sans-serif}.room small{font-size:13px;color:var(--muted);line-height:1.2}
+.mbar{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+/* job: PROGRESS — per-room mastery bar grows to its share */
+.mbar i{display:block;height:100%;background:var(--indigo);width:0;transition:width .5s ease-out}
+/* job: CUE — the walker moves along the fixed route, so each room keeps a place and an order */
+.walker{position:absolute;z-index:2;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--hl);border:3px solid var(--ink);transition:transform .5s ease-out;pointer-events:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:10px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.ic{fill:none;stroke:var(--rc,currentColor);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.room .ic{width:22px;height:22px}
+</style>
+<header class="hero"><div class="in">
+ <section class="today" aria-labelledby="h1">
+  <h1 id="h1">Domain 4 memory palace: the Harbour Watch</h1>
+  <p class="sub">Monitoring, operating and securing ML and AI solutions. Answer first, rate your confidence, then see the answer. Cards come back on a spaced schedule, so ten minutes a day beats one long night.</p>
+  <div class="figs"><div class="fig"><b id="fDue">0</b><span>due today</span></div><div class="fig"><b id="fNew">0</b><span>new cards</span></div><div class="fig"><b id="fStreak">0</b><span>day streak</span></div></div>
+  <div class="modes" role="group" aria-label="Answer mode"><span>Answer by</span><button class="btn" type="button" data-mode="choose" aria-pressed="true">Choosing</button><button class="btn" type="button" data-mode="type" aria-pressed="false">Typing</button></div>
+  <button class="btn main" id="bStart" type="button">Start today's session</button>
+  <p class="hint" id="nextDue"></p>
+ </section>
+ <section class="plan" aria-labelledby="hPlan">
+  <h2 id="hPlan">The station: 11 rooms, walked in exam task order (monitor the model → infrastructure and cost → security)</h2>
+  <div class="station"><div class="floor" id="floor"><svg class="path" id="pathSvg" aria-hidden="true"><polyline id="pathLine"/></svg><span class="walker" id="walker" aria-hidden="true"></span></div></div>
+  <svg class="water" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 6c50 0 50 8 100 8s50-8 100-8 50 8 100 8 50-8 100-8 50 8 100 8 50-8 100-8v28H0z"/><path class="w2" d="M0 18c50 0 50 6 100 6s50-6 100-6 50 6 100 6 50-6 100-6 50 6 100 6 50-6 100-6v16H0z"/></svg>
+  <div class="legend"><span><i style="background:var(--newbg)"></i>New</span><span><i style="background:var(--learnbg)"></i>Learning</span><span><i style="background:var(--mastbg)"></i>Mastered (80% in box 4–5)</span><span>Tap a room to walk it.</span></div>
+ </section>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+@media(max-width:899px){.tabs{position:static}}
+.tabs .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px max(4vw,16px)}
+.tab{flex:none;min-height:44px;border:0;background:none;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--muted)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.tbadge{display:inline-block;min-width:22px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;padding:1px 6px;margin-left:4px}.tbadge[hidden]{display:none}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+.panel[hidden]{display:none}
+.panel>h2{font-size:clamp(24px,3vw,32px)}
+.lede{color:var(--muted);max-width:68ch;margin:6px 0 18px}
+</style>
+<nav class="tabs" aria-label="Views"><div class="in" role="tablist">
+ <button class="tab" role="tab" id="tab-session" aria-controls="session" aria-selected="true">Session</button>
+ <button class="tab" role="tab" id="tab-misses" aria-controls="misses" aria-selected="false">My misses <span class="tbadge" id="missCount" hidden></span></button>
+ <button class="tab" role="tab" id="tab-walk" aria-controls="walk" aria-selected="false">Palace walk</button>
+ <button class="tab" role="tab" id="tab-contrast" aria-controls="contrast" aria-selected="false">Contrast drill</button>
+ <button class="tab" role="tab" id="tab-mechanisms" aria-controls="mechanisms" aria-selected="false">Mechanisms</button>
+ <button class="tab" role="tab" id="tab-numbers" aria-controls="numbers" aria-selected="false">Numbers</button>
+ <button class="tab" role="tab" id="tab-progress" aria-controls="progress" aria-selected="false">Progress</button>
+</div></nav>
+
+<style>
+.sess{max-width:820px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--rc);border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 40px -30px var(--sh)}
+.chead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
+.rchip{display:inline-flex;gap:7px;align-items:center;color:var(--ink)}.rchip .ic{width:20px;height:20px}
+.newtag{border:1.5px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px}
+.trig{font:700 clamp(21px,2.8vw,28px)/1.2 "Space Grotesk",Inter,sans-serif;margin:16px 0 18px}
+.opts{display:grid;gap:9px}
+.opt{position:relative;display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 14px;overflow:hidden}
+.opt kbd{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 13px "Space Grotesk",Inter,sans-serif;background:var(--pale);border:1px solid var(--line);opacity:1}
+.opt[aria-pressed=true]{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.opt:disabled{cursor:default}
+.opt.win{border-color:#e0b800;background:light-dark(#fff8d1,#33300f);box-shadow:0 0 0 3px var(--hl)}
+.opt.lose{border-color:var(--red);background:var(--redbg)}
+.opt.lose span.t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.opt.dim{opacity:.55}
+.typ{width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:10px 14px;font-size:16px}
+.conf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.conf span{font-weight:600;font-size:14px;color:var(--muted);margin-right:4px}
+.back{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.verdict{font:700 19px "Space Grotesk",Inter,sans-serif;margin-bottom:12px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+.verdict small{display:block;font:500 14px Inter;color:var(--muted);margin-top:3px}
+.ans{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:520px){.ans{grid-template-columns:minmax(0,1fr)}}
+.anchor{background:var(--pale);border-radius:12px;padding:6px;text-align:center}
+.anchor .art{width:100%;height:auto;max-width:150px}.anchor .ic{width:48px;height:48px;margin:12px auto 6px;display:block}
+.anchor b{display:block;font-size:12.5px;line-height:1.2}
+.pickl{font:700 20px/1.25 "Space Grotesk",Inter,sans-serif}
+.trap{color:var(--red);margin-top:4px}.trap s{text-decoration-thickness:2px}
+.refs{font-size:13px;color:var(--muted);margin-top:4px}
+.hook{font-size:14.5px;margin-top:8px}
+.why{margin-top:12px;border-radius:12px;background:var(--redbg);padding:10px 14px;font-size:15px}
+.why[hidden]{display:none}.why b{color:var(--red)}
+.kn{margin-top:10px;border:1.5px solid #e0a400;background:var(--amberbg);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.kn .lv{font-weight:700;color:var(--amber)}.kn a{color:var(--focus)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.boxmv{display:inline-block;border-radius:14px;background:var(--pale);padding:6px 12px;font-weight:600;font-size:14px;line-height:1.5}.boxmv .mv{white-space:nowrap}
+.boxmv .to{display:inline-block;background:var(--indigo);color:#fff;border-radius:6px;padding:0 7px}
+.boxmv.down .to{background:var(--red)}
+.done{max-width:820px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.done ul{margin:10px 0 0;padding-left:20px}
+.qbar{display:flex;gap:4px;margin:0 0 12px}.qbar i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.qbar i.r{background:var(--indigo)}.qbar i.w{background:var(--red)}.qbar i.c{background:var(--ink)}
+/* job: FEEDBACK — the trap cracks only after a sure-but-wrong commit */
+.opt.crack{animation:crack .5s ease-out both}
+.opt.crack::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 L60 22 L95 40 L150 18 L190 38 L240 20 L290 42 L330 24 L400 36' fill='none' stroke='%23d4231a' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:left;animation:draw .45s .15s ease-out both}
+@keyframes crack{0%{transform:none}20%{transform:translateX(-5px) rotate(-.6deg)}45%{transform:translateX(4px) rotate(.4deg)}100%{transform:rotate(-.8deg) translateY(2px)}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* job: FEEDBACK — the correct option settles with a ring: a quiet confirm */
+.opt.win{animation:settle .3s ease-out both}
+@keyframes settle{0%{transform:scale(.98)}60%{transform:scale(1.015)}100%{transform:none}}
+/* job: CUE — after a confident error the anchor object slides in beside the answer, binding picture to fact */
+.anchor.in{animation:slidein .45s ease-out both}
+@keyframes slidein{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+/* job: PROGRESS — the box chip rises to show the card climbing (or dropping) a Leitner box */
+.boxmv .to{animation:rise .4s .15s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* anchor art */
+.art .sh{fill:var(--sh)}.art .rc{fill:var(--rc)}.art .lt{fill:#fff;opacity:.38}.art .dk{fill:var(--ink)}.art .ac{fill:var(--hl)}.art .odd{fill:var(--red)}.art .scr{fill:var(--card)}
+.art .pc{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.art .emp{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.art .ln{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round}.art .rim{fill:none;stroke:var(--ink);stroke-width:2.4}
+.art .nd{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}.art .kb{fill:none;stroke:var(--rc);stroke-width:5;stroke-linecap:round}
+.art .hose{fill:none;stroke:var(--rc);stroke-width:8;stroke-linecap:round}.art .thin{fill:none;stroke:var(--rc);stroke-width:3;stroke-linecap:round}
+.art .dash{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3}.art .pulse{fill:none;stroke:var(--rc);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.art .sig{fill:none;stroke:var(--indigo);stroke-width:2.2;stroke-linecap:round}.art .lens{fill:var(--card);fill-opacity:.65;stroke:var(--ink);stroke-width:3}
+.art .col{stroke:var(--rc);stroke-width:3}.art .dkl{stroke:var(--ink);stroke-width:3;stroke-linecap:round;fill:none}
+.art .curve{fill:none;stroke:var(--rc);stroke-width:3;stroke-linecap:round}.art .stop{stroke:var(--red);stroke-width:3;stroke-linecap:round;fill:none}
+.art .perf{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.art .tx{font:700 8px Inter,sans-serif;fill:var(--ink);text-anchor:middle}.art .big{font:700 14px "Space Grotesk",Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+</style>
+<main>
+ <section class="panel" id="session" role="tabpanel" aria-labelledby="tab-session">
+  <h2>Session</h2>
+  <p class="lede">Up to 20 cards: due cards first, then new ones, mixed across rooms (never three in a row from one room). Keys: 1–4 choose · S sure · U unsure · Space reveal · → next. A missed card comes back about three cards later for a second look.</p>
+  <div class="sess" id="sess"></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+ </section>
+
+<style>
+.reask{margin:10px 0 0;border-radius:10px;background:var(--amberbg);border:1.5px solid #e0a400;padding:8px 12px;font-size:14.5px;font-weight:600}
+.newtag.rl{border-color:var(--red);color:var(--red)}
+.fgrp{display:flex;flex-wrap:wrap;gap:4px;background:var(--pale);border-radius:999px;padding:3px}
+.fb2{min-height:44px;border:0;border-radius:999px;background:transparent;padding:6px 14px;font-weight:600;font-size:14px}
+.fb2[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.mh{font-size:19px;margin:18px 0 10px}.mh small{font:600 14px Inter;color:var(--muted);margin-left:6px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.miss{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--rc);border-radius:14px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.mhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:600}
+.mcue{font:700 17px/1.25 "Space Grotesk",Inter,sans-serif}.mpick{font-weight:600}
+.mwhy{color:var(--muted)}.mflag{font-size:13px;color:var(--muted)}
+</style>
+ <section class="panel" id="misses" role="tabpanel" aria-labelledby="tab-misses" hidden>
+  <h2>My misses</h2>
+  <p class="lede">Every card you have answered wrong, with the trap that caught you. Cards still relearning come first, confident errors before plain misses. Practise them as a session of up to 20.</p>
+  <div id="missBody"></div>
+ </section>
+
+<style>
+.corr{position:relative;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:4px 0 20px;padding:14px 0 4px}
+.corr button{position:relative;z-index:1;min-height:44px;border:1.5px solid var(--line);border-bottom:4px solid var(--rc);border-radius:10px;background:var(--card);display:grid;place-items:center;padding:0}
+.corr button[aria-current=step]{background:var(--pale);border-color:var(--ink);border-bottom-color:var(--rc)}
+.corr .ic{width:20px;height:20px}.corr .walker{top:3px}
+.wroom{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--rc);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.wroom h3{font-size:26px;display:flex;gap:10px;align-items:center}.wroom h3 .ic{width:30px;height:30px}
+.anchors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0}
+.anc{background:var(--pale);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start}
+.anc .art{width:100%;max-width:160px;height:auto;margin:0 auto}.anc b{font-family:"Space Grotesk",Inter,sans-serif}.anc p{font-size:14px}
+textarea{width:100%;min-height:96px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:10px 12px;font-size:16px}
+.top3{display:grid;gap:8px;margin-top:12px;padding:0;list-style:none}.top3[hidden]{display:none}
+.top3 li{border-radius:10px;background:var(--pale);padding:9px 12px}
+</style>
+ <section class="panel" id="walk" role="tabpanel" aria-labelledby="tab-walk" hidden>
+  <h2>Palace walk</h2>
+  <p class="lede">Walk the rooms in order. In each room, write its top three triggers and answers from memory before you reveal them. Free recall is harder than recognising an option, and that is why it works.</p>
+  <div class="corr" id="corr"><span class="walker" id="walker2" aria-hidden="true"></span></div>
+  <div id="wroom"></div>
+ </section>
+
+<style>
+.pair{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.morph{position:relative;min-height:84px;display:grid;align-items:center;margin:10px 0 16px;font:700 clamp(22px,3.2vw,34px)/1.15 "Space Grotesk",Inter,sans-serif}
+.morph .ln2{grid-area:1/1}.morph .w{display:inline-block;margin-right:.28em}
+.morph .d{background:var(--hl);color:#0d0f1a;border-radius:6px;padding:0 6px}
+.morph .ln2.a .d{background:var(--redbg);color:var(--red);text-decoration:line-through}
+/* job: CONTRAST — shared words only fade; the deciding words lift out, drop in and carry the highlight */
+.morph.go .ln2.a{animation:fadeout .5s .9s ease-out both}
+.morph.go .ln2.a .d{animation:liftout .5s .9s ease-out both}
+.morph.go .ln2.b{animation:fadein .5s 1.1s ease-out both}
+.morph.go .ln2.b .d{animation:dropin .5s 1.1s ease-out both}
+.morph:not(.go) .ln2.b{opacity:0}
+@keyframes fadeout{to{opacity:0}}@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes liftout{to{transform:translateY(-18px)}}@keyframes dropin{from{transform:translateY(18px)}to{transform:none}}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.sides{grid-template-columns:minmax(0,1fr)}}
+.side{border-radius:12px;background:var(--pale);padding:12px 14px}.side b{font-family:"Space Grotesk",Inter,sans-serif;display:block}
+.side.b{border-left:4px solid var(--hl)}.side.a{border-left:4px solid var(--red)}
+.prompts{display:grid;gap:10px;margin-top:16px}
+.pr{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:8px}
+.pr p{font-weight:600}.pr .row{margin:0}
+.btn.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.btn.wrong{background:var(--redbg);border-color:var(--red);color:var(--red);text-decoration:line-through}
+.plist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.plist button{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.plist button[aria-current=true]{background:var(--ink);color:var(--paper)}
+.plist button.nw{border-style:dashed}
+</style>
+ <section class="panel" id="contrast" role="tabpanel" aria-labelledby="tab-contrast" hidden>
+  <h2>Contrast drill</h2>
+  <p class="lede">Two look-alikes. Watch one turn into the other: only the deciding words change. Then answer three quick cues. Dashed numbers are the four pairs from your new practice files.</p>
+  <div class="plist" id="plist"></div>
+  <div id="pair"></div>
+ </section>
+
+<style>
+.mechs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.mech{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}
+.mech h3{font-size:19px}
+.mech svg{width:100%;height:auto;background:var(--pale);border-radius:12px}
+.mech .cap{font-size:14.5px;color:var(--muted)}
+.mech .chk{border-top:1px dashed var(--line);padding-top:10px}.mech .chk[hidden]{display:none}
+.mech .chk p{font-weight:600;margin-bottom:8px}
+.mech .chk .btn{min-height:44px;font-size:14px;padding:6px 12px;border-radius:10px;text-align:left}
+.opts2{display:grid;gap:6px}.res{font-size:14px;margin-top:6px}
+svg .lbl{font:600 11px Inter,sans-serif;fill:var(--ink)}svg .lbs{font:500 9.5px Inter,sans-serif;fill:var(--muted)}
+svg .stk{stroke:var(--ink);stroke-width:2;fill:none}svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+svg .in{fill:var(--indigo)}svg .hlf{fill:var(--hl)}svg .rd{fill:var(--red)}svg .mu{fill:var(--line)}svg .gr{fill:var(--muted)}
+svg .ink{fill:var(--ink)}svg .rdl{stroke:var(--red);stroke-width:2.5;fill:none}svg .inl{stroke:var(--indigo);stroke-width:2.5;fill:none}
+/* job: MECHANISM — each mini plays once on demand (≤6 s), pausable; every step is 0.3–0.6 s with a delay.
+   Before Play, and under reduced motion, the diagram shows its finished state with no movement. */
+.mech svg .a{animation-play-state:paused;animation-fill-mode:both;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.mech svg.run .a{animation-play-state:running}.mech svg.run.paused .a{animation-play-state:paused}
+.mech svg:not(.started) .a{animation-name:none!important}
+@keyframes m-in{from{opacity:0}to{opacity:1}}
+@keyframes m-out{from{opacity:1}to{opacity:.12}}
+@keyframes m-gone{from{opacity:1}to{opacity:0}}
+@keyframes m-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes m-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes m-shift{from{transform:translateX(0)}to{transform:translateX(var(--dx,30px))}}
+@keyframes m-rot{from{transform:rotate(0)}to{transform:rotate(var(--rot,30deg))}}
+@keyframes m-move{from{transform:translate(0,0)}to{transform:translate(var(--dx,0),var(--dy,0))}}
+@keyframes m-rise{from{transform:scaleY(.33)}to{transform:scaleY(1)}}
+@keyframes m-fall{from{transform:scaleY(1)}to{transform:scaleY(.33)}}
+</style>
+ <section class="panel" id="mechanisms" role="tabpanel" aria-labelledby="tab-mechanisms" hidden>
+  <h2>Mechanisms</h2>
+  <p class="lede">Ten short animations of how the most-confused services work. The finished diagram is shown first; press Play to watch it build step by step, then answer its check question.</p>
+  <div class="mechs" id="mechs"></div>
+ </section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.num{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--indigo);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
+.num h3{font:600 15.5px/1.35 Inter,sans-serif}
+.num .val{font:700 19px/1.25 "Space Grotesk",Inter,sans-serif}.num .val[hidden]{display:none}
+.num small{color:var(--muted);font-size:12.5px}
+.num .row{margin-top:0}
+.num .btn{min-height:44px;padding:6px 14px;font-size:14px}
+.tally{font-size:13px;color:var(--muted)}
+</style>
+ <section class="panel" id="numbers" role="tabpanel" aria-labelledby="tab-numbers" hidden>
+  <h2>Numbers</h2>
+  <p class="lede">Say the number out loud before you reveal it, then mark whether you knew it. The tally is saved in this browser.</p>
+  <div class="row" style="margin:0 0 14px"><button class="btn" type="button" id="nHide">Hide all answers</button></div>
+  <div class="nums" id="nums"></div>
+ </section>
+
+<style>
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pbox h3{font-size:18px;margin-bottom:10px}
+.mrow{display:grid;grid-template-columns:132px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.mrow .nm{display:flex;gap:6px;align-items:center;font-weight:600}.mrow .ic{width:16px;height:16px}
+.stack3{display:flex;height:12px;border-radius:8px;overflow:hidden;background:var(--newbg)}
+/* job: PROGRESS — mastery and box bars grow to their value when the view opens */
+.stack3 i{display:block;height:100%;transition:width .5s ease-out}
+.stack3 .m{background:var(--indigo)}.stack3 .l{background:#e0a400}
+.mrow .pc{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.boxes div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12.5px;color:var(--muted)}
+.boxes i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--indigo);min-height:3px;transition:height .5s ease-out}
+.boxes div:first-child i{background:var(--line)}.boxes b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal div{height:36px;border-radius:8px;background:var(--newbg);display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.cal div.h1{background:#d9d2ff;color:#0d0f1a}.cal div.h2{background:#9b8cf2;color:#0d0f1a}.cal div.h3{background:var(--indigo);color:#fff}
+.cal div.now{outline:2px solid var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats div{background:var(--pale);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font:700 24px "Space Grotesk",Inter,sans-serif}.stats span{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padding:20px max(4vw,16px)}
+footer .in{max-width:1240px;margin:0 auto}
+</style>
+ <section class="panel" id="progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+  <h2>Progress</h2>
+  <p class="lede">Saved in this browser only. A card counts as mastered in box 4 or 5, after several right answers spaced over days; a room counts as mastered when 80% of its cards are.</p>
+  <div class="prog" id="prog"></div>
+ </section>
+</main>
+<footer><div class="in">Built only from the quick mapping guide and Domain 4 pattern guide in this project, plus your Practice Test 1 (attempt 2) and Practice Test 2 result files. Refs: D4 T2 Q30 = Domain 4, Practice Test 2, Question 30; D4 T1-A2 Q8 = Practice Test 1, attempt 2, Question 8. Practice Test 2 adds no new rows. Rows 3:1.9 and 3:1.42 come from Domain 3 because attempt 2 labels them Domain 4. Anchor pictures are original memory hooks, not AWS icons.</div></footer>
+
+<script>
+{
+/* Domain 4 palace data. Sources: claude/mla-quick-mapping-guide.html (rows, pairs, NUMS),
+   claude/mla-domain4-pattern-guide.html (red flags, red-pen notes, key notes, heads-up),
+   claude/mla-domain3-pattern-guide.html (red flags for 3:1.9 and 3:1.42),
+   Practice Test 1 attempt 2 result file (refs "D4 T1-A2 Q#" and 11 new rows). */
+const ROOMS = [
+  {k:"sonar",   n:"Sonar room",      dec:"Drift & data quality",               c:"#0072B2", i:"sonar"},
+  {k:"inspect", n:"Inspection bay",  dec:"Explain, bias & metrics",            c:"#C97B00", i:"lens"},
+  {k:"dock",    n:"Test dock",       dec:"A/B & live validation",              c:"#B5508F", i:"split"},
+  {k:"archive", n:"Logbook archive", dec:"Pipelines, registry & lineage",      c:"#8C564B", i:"book"},
+  {k:"radar",   n:"Radar room",      dec:"Operational monitoring & alerts",    c:"#00896A", i:"radar"},
+  {k:"signal",  n:"Signal room",     dec:"Gen AI observability & audit",       c:"#3B8FC4", i:"antenna"},
+  {k:"engine",  n:"Engine room",     dec:"Scaling, hosting & performance",     c:"#D55E00", i:"gear"},
+  {k:"purser",  n:"Purser's office", dec:"Cost tools & purchase options",      c:"#9A7B00", i:"coins"},
+  {k:"keys",    n:"Key cabinet",     dec:"Access, keys & sensitive data",      c:"#6A3D9A", i:"key"},
+  {k:"gate",    n:"Harbour gate",    dec:"Network & image scanning",           c:"#4D5A6A", i:"gate"},
+  {k:"break",   n:"Breakwater",      dec:"Gen AI guardrails",                  c:"#1B7F79", i:"waves"}
+];
+
+/* Domain 4 red flags (pattern guide) */
+const FLAGS = {
+ 1:["Audit trail and metrics swapped","CloudTrail records who called which API; CloudWatch holds metrics, logs and alarms. Neither does the other's job, and neither counts tokens or document status."],
+ 2:["Right family, wrong monitor","Model Monitor watches drift and quality on SageMaker models, Clarify explains and checks bias, CloudWatch tracks operations. Pick by what must be watched."],
+ 3:["Infrastructure metrics for a quality question","CPU, memory, latency and error counts show health, not whether predictions or answers are right or biased."],
+ 4:["Offline metrics for a live question","Training loss and held-out accuracy are fixed before deployment; they can't show user behaviour or serving capacity."],
+ 5:["Manual or periodic eyeballing","Manual reviews, quarterly checks, one-off analyses and spreadsheets are slow and miss issues; the answer is automated monitoring with alerts."],
+ 6:["Custom build beside a managed feature","Custom apps, scripts, rules and Lambda filters add overhead when QuickSight, Macie, Inspector or blocked phrases already do it."],
+ 7:["Copy, split or move to control access","Extra buckets, accounts, data copies or regrouped models add overhead and break lineage. Scope access in place instead."],
+ 8:["Security group as a wall or a road","Security groups are allow-only, create no network path and grant no IAM permissions."],
+ 9:["Public or on-prem pipe for a private need","Transfer Acceleration uses the internet, Direct Connect links on-premises, a VPC VPN can't reach S3, and gateway endpoints only cover S3 and DynamoDB."],
+ 10:["Permissions on the wrong identity","Groups and inline policies can't attach to resources, ACLs are outdated, per-user grants decentralize, GetBucketAcl reads no objects. Services get IAM roles."],
+ 11:["Reporter mistaken for an alarm or an actor","Cost Explorer analyzes and forecasts, Trusted Advisor recommends, Budgets alerts. None of them changes or deletes resources."],
+ 12:["Purchase option vs interruption risk","Spot only where an interruption loses nothing (task nodes, tolerant tuning). A committed discount for steady always-on (on SageMaker that is a Savings Plan). On-Demand for weekly jobs and must-not-lose nodes."],
+ 13:["Shadow or canary when a live split is asked","Shadow responses never reach callers and canary shifting needs more automation. A simple live split uses production variant weights."],
+ 14:["Wrong inference mode for the workload","Real-time endpoints serve interactive low latency; large async datasets go to Batch Transform; Lambda is a poor fit for high-throughput low-latency ML."],
+ 15:["Slow signal or long cooldown","1-minute metrics, lagging CPU, scheduled scaling and long cooldowns delay the reaction. A 10-second metric with default cooldowns reacts fastest."],
+ 16:["Tweaking the model to cure drift","Deployed models don't change themselves, and bigger, smaller or older models don't fix drift. Monitor, then retrain on recent data."],
+ 17:["Fairness standing in for drift","Bias and disparity checks measure fairness between groups, not shifts in the input distribution."],
+ 18:["Tool from another lifecycle stage","Autopilot builds, Data Wrangler, DataBrew and Glue prepare, Feature Store serves features, Lineage records, Neo compiles: none of them monitors, approves or benchmarks."],
+ 19:["Tags in the wrong place","AWS-owned foundation models can't take your tags, tags aren't a hierarchy, Studio tag propagation is domain-level, and version tags duplicate model groups."],
+ 20:["Sounds related, does another job","Textract, Comprehend, Kendra, GuardDuty, WAF, CloudFormation, EFS, S3 access points, Parameter Store and KMS rotation each sound close but solve something else."]
+};
+/* Domain 3 red flags used by the two rows brought in from Domain 3 */
+const D3FLAGS = {
+ 6:["Manual step where automation exists","Manual scaling, console provisioning, manual rollbacks, hand-run upgrades and manual tests are slow and error-prone; the answer automates them."],
+ 12:["Purchase option vs workload pattern","Spot for interruption-tolerant work, On-Demand for sporadic jobs that must finish, auto-scaled capacity for live traffic; Reserved terms are 1 or 3 years and Dedicated Hosts are for licensing."]
+};
+
+const KN = {
+ "4:3.37":{lvl:"nuance",ref:"D4 T3 Q37",t:"Variant weights are relative: traffic = weight ÷ sum of all weights, and an unspecified weight defaults to 1.0. A new variant at 0.2 beside an existing variant at 1.0 gets about 17%, not 20%. The exam intent is 0.2 vs 0.8; 20 vs 80 would also give 20%, so 'weight 20' is only wrong if the other weight isn't 80.",src:[["ProductionVariant API","https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html"],["Production variants","https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html"]]},
+ "4:2.36":{lvl:"doubt",ref:"D4 T2 Q36",t:"SageMaker doesn't sell Reserved Instances: its pricing choices are On-Demand and SageMaker Savings Plans (1- or 3-year commitments). The pattern \"commit for steady, always-on endpoints\" holds, but on SageMaker the committed discount is a Savings Plan.",src:[["Machine Learning Savings Plans","https://aws.amazon.com/savingsplans/ml-pricing/"],["Inference cost optimization","https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"]]},
+ "4:1.15":{lvl:"nuance",ref:"D4 T1 Q15",t:"The human approval itself lives in Model Registry (status PendingManualApproval → Approved). A pipeline condition step can also set the approval status, but it evaluates metrics automatically rather than waiting for a person. If an option offers Model Registry approval + EventBridge, prefer it (as in Domain 3, T2 Q76).",src:[["Update the approval status of a model","https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html"]]}
+};
+const HEADSUP = "Heads-up: SageMaker Model Monitor and Clarify are closed to new customers (Model Monitor from July 30, 2026). If the options offer capture-and-compare (data capture + a scheduled comparison job + an alert), pick that.";
+
+/* Cards. f = D4 red flag number; f3 = Domain 3 red flag; a = anchor key; hu = show heads-up */
+const CARDS = [
+/* 1 Sonar room */
+{key:"4:3.6",r:"sonar",cue:"accuracy + drift in production",pick:"SageMaker Model Monitor",not:"CloudWatch (no drift detection)",refs:["D4 T3 Q6"],why:"general metrics; no drift detection",f:2,a:"monitor",hu:1},
+{key:"4:1.28",r:"sonar",cue:"accuracy decays, distribution changed",pick:"monitor with statistical tests + retrain on recent data",not:"Simplify the model",refs:["D4 T1 Q28","D4 T1-A2 Q33"],why:"adds bias; no drift fix",f:16,a:"capture"},
+{key:"4:1.38",r:"sonar",cue:"accuracy falls, model unchanged",pick:"concept drift",not:"Architecture degraded over time",refs:["D4 T1 Q38","D4 T1-A2 Q7"],why:"architectures don't decay",f:16,a:"drift"},
+{key:"4:1.43",r:"sonar",cue:"data drift vs model drift",pick:"Data drift = shift in the input distribution (compare captured inputs with the training baseline); model drift = the input–outcome relationship changed (retrain on recent data)",not:"Data drift = accuracy change",refs:["D4 T1 Q43","D4 T1-A2 Q3"],why:"definitions swapped; bias metrics measure fairness, not drift",f:17,a:"drift"},
+{key:"4:2.34",r:"sonar",cue:"new demographics, feature importance shifting",pick:"scheduled distribution + SHAP drift job with alerts",not:"One-time check at training",refs:["D4 T2 Q34"],why:"can't see post-deploy change",f:5,a:"capture"},
+{key:"4:2.55",r:"sonar",cue:"misclassifications, suspected pipeline anomalies",pick:"capture inputs + predictions, compare to baseline, alert",not:"CPU and memory alarms",refs:["D4 T2 Q55"],why:"healthy CPU, wrong predictions",f:3,a:"capture"},
+{key:"4:2.72",r:"sonar",cue:"accuracy slipping as preferences shift",pick:"data capture + drift alert, then retrain",not:"Monitor fairness metrics only",refs:["D4 T2 Q72"],why:"fairness can't see drift",f:17,a:"capture"},
+{key:"4:3.53",r:"sonar",cue:"large historical data, async + data-quality alerts",pick:"Batch Transform + Model Monitor",not:"Real-time inference + Model Monitor",refs:["D4 T3 Q53"],why:"real-time is for low latency",f:14,a:"monitor",hu:1},
+{key:"T1-A2 Q25",r:"sonar",cue:"detect production inputs moving away from the training distribution",pick:"Monitor drift in data quality statistics against the training baseline",not:"Monitor drift in model quality metrics",refs:["D4 T1-A2 Q25"],why:"it needs ground-truth labels that arrive weeks later, and it doesn't compare input distributions",isNew:1,a:"capture"},
+/* 2 Inspection bay */
+{key:"4:3.1",r:"inspect",cue:"explain predictions, influencing factors",pick:"SageMaker Clarify processing job",not:"Model Monitor explains quality",refs:["D4 T3 Q1"],why:"monitors drift, doesn't explain",f:2,a:"clarify",hu:1},
+{key:"4:3.43",r:"inspect",cue:"regulators, fairness, explainability, governance",pick:"SageMaker Clarify",not:"Model Monitor or CloudTrail",refs:["D4 T3 Q43"],why:"drift watcher and API audit; neither explains",f:2,a:"clarify",hu:1},
+{key:"4:1.3",r:"inspect",cue:"on-demand bias drift on endpoint traffic",pick:"Data capture + an on-demand Processing job that joins captured predictions with ground truth and computes fairness metrics per group",not:"Analyzer image auto-fixes drift",refs:["D4 T1 Q3","D4 T1-A2 Q59"],why:"analyzes only; no monitoring container fixes a model on its own",a:"capture"},
+{key:"4:3.2",r:"inspect",cue:"false negatives costly, rare disease",pick:"high recall",not:"Prioritize a model with low recall",refs:["D4 T3 Q2"],why:"more false negatives: dangerous"},
+{key:"4:3.27",r:"inspect",cue:"discriminative vs generative distinction",pick:"generate new data vs classify between classes",not:"Generative needs labels",refs:["D4 T3 Q27"],why:"labels aren't the distinction"},
+{key:"4:3.50",r:"inspect",cue:"how deep learning trains",pick:"data + gradient descent adjusts weights and biases",not:"Weights set from rules",refs:["D4 T3 Q50"],why:"weights are learned, not set"},
+/* 3 Test dock */
+{key:"4:3.37",r:"dock",cue:"route 20% live traffic, minimal overhead",pick:"production variant, weight 0.2",not:"Shadow variant, weight 0.2",refs:["D4 T3 Q37"],why:"shadow replies never reach users",f:13,a:"tap"},
+{key:"4:2.7",r:"dock",cue:"A/B test: do visitors act on it?",pick:"conversion rate",not:"Offline test accuracy",refs:["D4 T2 Q7"],why:"offline, not real visitors",f:4,a:"gangway"},
+{key:"4:2.40",r:"dock",cue:"A/B test on business outcomes",pick:"random user split + engagement metrics",not:"Deploy fully, revert if worse",refs:["D4 T2 Q40"],why:"no comparison; risks users",a:"gangway"},
+/* 4 Logbook archive */
+{key:"4:3.63",r:"archive",cue:"existing EMR job inside SageMaker Pipelines",pick:"callback step + execution-role permission",not:"EMR job as processing step",refs:["D4 T3 Q63"],why:"processing step = SageMaker Processing"},
+{key:"4:1.15",r:"archive",cue:"manual approval before deploy, central models",pick:"Pipelines + Model Registry approval status",not:"Model Monitor approves models",refs:["D4 T1 Q15"],why:"post-deploy drift only",f:2,a:"logbook"},
+{key:"4:1.40",r:"archive",cue:"DAG + regulatory audit",pick:"SageMaker Pipelines + ML Lineage Tracking",not:"Pipelines + Experiments for audit",refs:["D4 T1 Q40","D4 T1-A2 Q83"],why:"Experiments has no lineage",a:"logbook"},
+{key:"4:1.54",r:"archive",cue:"organize model groups, don't disturb them",pick:"Model Registry collections",not:"Move models into new groups",refs:["D4 T1 Q54"],why:"breaks lineage and approvals",f:7,a:"logbook"},
+{key:"4:1.61",r:"archive",cue:"central model versions, least overhead",pick:"Model Registry + model groups",not:"Unique tags per version",refs:["D4 T1 Q61"],why:"redundant with model groups",f:19,a:"logbook"},
+{key:"4:2.27",r:"archive",cue:"track versions + which instance type",pick:"Model Registry + Inference Recommender",not:"SageMaker Neo recommends instances",refs:["D4 T2 Q27"],why:"Neo compiles; doesn't benchmark",f:18,a:"trials"},
+/* 5 Radar room */
+{key:"4:3.4",r:"radar",cue:"metric below threshold → email",pick:"CloudWatch custom metric + CloudWatch alarm (SNS)",not:"Log metrics to CloudTrail",refs:["D4 T3 Q4"],why:"audits API calls only",f:1,a:"gauge"},
+{key:"4:3.23",r:"radar",cue:"endpoint latency + timeouts",pick:"CloudWatch Logs + alarms on latency/errors + notifications",not:"CloudTrail API alarms",refs:["D4 T3 Q23"],why:"audits APIs, not performance",f:1,a:"gauge"},
+{key:"4:3.24",r:"radar",cue:"dashboard for technical + non-technical users",pick:"QuickSight",not:"CloudWatch Dashboard + SNS",refs:["D4 T3 Q24"],why:"suits technical users mostly"},
+{key:"4:1.47",r:"radar",cue:"request count over threshold",pick:"CloudWatch Invocations alarm + SNS",not:"CloudTrail Insights",refs:["D4 T1 Q47","D4 T1-A2 Q74"],why:"unusual activity, not thresholds",f:1,a:"gauge"},
+{key:"4:2.9",r:"radar",cue:"log retraining API activity, alert on unauthorized",pick:"CloudTrail + CloudWatch Alarms",not:"CloudWatch logs API calls",refs:["D4 T2 Q9"],why:"CloudWatch doesn't log API calls",f:1,a:"trail"},
+{key:"4:2.59",r:"radar",cue:"Lambda latency root cause",pick:"X-Ray tracing + Lambda Insights",not:"X-Ray periodic sampling",refs:["D4 T2 Q59"],why:"sampling misses intermittent issues"},
+/* 6 Signal room */
+{key:"T1-A2 Q17",r:"signal",cue:"ready-made Bedrock dashboards (invocations, tokens by model, errors, latency) + drill into one prompt and response, minimal custom work",pick:"Bedrock model invocation logging to CloudWatch Logs + the Model Invocations dashboard in CloudWatch generative AI observability",not:"CloudTrail to S3 + Athena + a custom QuickSight dashboard",refs:["D4 T1-A2 Q17"],why:"CloudTrail doesn't record prompts or responses, and the dashboards would be custom work",isNew:1,a:"recorder"},
+{key:"T1-A2 Q57",r:"signal",cue:"audit who invoked which model or knowledge base + keep full prompts and responses for 7 years",pick:"CloudTrail trail with advanced event selectors for AWS::Bedrock::KnowledgeBase data events + model invocation logging to S3 with a Lifecycle rule to Glacier for 7 years",not:"Rely on CloudTrail event history",refs:["D4 T1-A2 Q57"],why:"event history keeps only 90 days of management events and never records prompts or responses",isNew:1,a:"recorder"},
+{key:"T1-A2 Q64",r:"signal",cue:"AgentCore agents: token-cost spikes from loops; need session, latency, token and error metrics plus alerts, minimal instrumentation",pick:"Built-in AgentCore Observability metrics in CloudWatch for dashboards and alarms + traces of high-token sessions",not:"Cost Explorer at daily granularity, filtered to Bedrock",refs:["D4 T1-A2 Q64"],why:"it shows no sessions, tool calls, latency or errors, daily data is too coarse, and it can't alert on agent behaviour",isNew:1,a:"flight"},
+{key:"4:2.63",r:"signal",cue:"Bedrock answer quality weekly, no human raters",pick:"judge-model evaluation on logged traffic",not:"Latency and error alarms",refs:["D4 T2 Q63"],why:"fast answers can still be wrong",f:3,a:"referee"},
+{key:"4:2.82",r:"signal",cue:"which KB documents failed ingestion",pick:"KB log delivery + Logs Insights",not:"CloudTrail data events",refs:["D4 T2 Q82"],why:"logs API calls, not documents",f:1,a:"manifest"},
+/* 7 Engine room */
+{key:"4:2.30",r:"engine",cue:"rightsize endpoint, keep low latency",pick:"Inference Recommender load tests",not:"Lowest cost regardless of latency",refs:["D4 T2 Q30"],why:"ignores performance needs",a:"trials"},
+{key:"4:2.74",r:"engine",cue:"scale out fast with target tracking",pick:"high-res ConcurrentRequestsPerModel, default cooldown",not:"600 s scale-in cooldown",refs:["D4 T2 Q74"],why:"slower to scale back in",f:15,a:"thermo"},
+{key:"4:3.55",r:"engine",cue:"peak latency + dropped requests",pick:"CloudWatch alarms + endpoint auto scaling",not:"Manually enlarge the instance",refs:["D4 T3 Q55"],why:"too slow for spikes",f:5,a:"thermo"},
+{key:"4:3.34",r:"engine",cue:"scalability, utilization, throughput",pick:"CPU/memory + throughput + auto scaling",not:"Scheduled scaling",refs:["D4 T3 Q34"],why:"scheduled scaling can't react live",f:15,a:"thermo"},
+{key:"4:3.48",r:"engine",cue:"millions of files, faster training",pick:"FSx for Lustre linked to S3",not:"Amazon EFS linked to S3",refs:["D4 T3 Q48"],why:"far less throughput than Lustre",f:20},
+{key:"T1-A2 Q20",r:"engine",cue:"traffic will triple during a sale, keep the endpoint available",pick:"Automatic scaling policies on the endpoint (Application Auto Scaling, e.g. target tracking on InvocationsPerInstance)",not:"Attach an EC2 Auto Scaling group to the endpoint",refs:["D4 T1-A2 Q20"],why:"SageMaker AI manages the endpoint instances, so you can't attach an EC2 Auto Scaling group",isNew:1,a:"thermo"},
+{key:"T1-A2 Q8",r:"engine",cue:"40 same-framework models on GPUs, a few requests per hour each, a short delay on the first call is OK, cheapest",pick:"One multi-model endpoint (shared container, models load from S3 on demand)",not:"A separate serverless endpoint per model",refs:["D4 T1-A2 Q8"],why:"Serverless Inference doesn't support GPUs, and 40 endpoints add management work",isNew:1},
+/* 8 Purser's office */
+{key:"4:3.35",r:"purser",cue:"alert when cost exceeds threshold",pick:"user-profile tags + AWS Budgets",not:"Cost Explorer sends the alert",refs:["D4 T3 Q35"],why:"Cost Explorer analyzes; no alerts",f:11,a:"wallet"},
+{key:"4:2.6",r:"purser",cue:"analyze spend + find savings",pick:"Cost Explorer + Trusted Advisor",not:"Cost Explorer deletes resources",refs:["D4 T2 Q6"],why:"analysis only; never acts",f:11,a:"wallet"},
+{key:"4:2.81",r:"purser",cue:"allocate cost by project and team",pick:"resource tags + Cost Explorer",not:"Budgets per project alone",refs:["D4 T2 Q81"],why:"alerts lack breakdowns",f:11,a:"wallet"},
+{key:"4:2.80",r:"purser",cue:"per-app Bedrock cost + token alerts",pick:"application inference profiles + invocation logging",not:"Tag the shared model ARN",refs:["D4 T2 Q80"],why:"can't tag AWS-owned models",f:19,a:"meter"},
+{key:"4:2.14",r:"purser",cue:"EMR, no data loss, cheapest",pick:"On-Demand primary + core, Spot task nodes",not:"Spot core nodes",refs:["D4 T2 Q14"],why:"Spot core nodes lose HDFS data",f:12,a:"seat"},
+{key:"4:2.36",r:"purser",cue:"always-on vs interruptible",pick:"committed discount (SageMaker Savings Plan) for real-time, Spot for tuning",not:"On-Demand for always-on",refs:["D4 T2 Q36"],why:"works, but a committed discount is cheaper",f:12,a:"seat"},
+{key:"3:1.9",r:"purser",cue:"short weekly job, tolerates interruptions",pick:"Spot Instances",not:"6-month Reserved Instances",refs:["D3 T1 Q9","D4 T1-A2 Q11"],why:"terms are 1 or 3 years",f3:12,a:"seat"},
+{key:"3:1.42",r:"purser",cue:"interruptible long training, minimum cost",pick:"Managed Spot Training + checkpoints",not:"Spot, manual On-Demand switch",refs:["D3 T1 Q42","D4 T1-A2 Q71"],why:"manual switch risks delays",f3:6,a:"seat"},
+{key:"T1-A2 Q35",r:"purser",cue:"cut Bedrock cost: most questions simple, some complex, no custom routing logic",pick:"Amazon Bedrock Intelligent Prompt Routing (models in the same family)",not:"A Lambda keyword classifier that sends simple questions to a smaller model",refs:["D4 T1-A2 Q35"],why:"that is the custom routing logic they want to avoid, and keyword rules misclassify questions",isNew:1,a:"pilot"},
+/* 9 Key cabinet */
+{key:"4:3.38",r:"keys",cue:"notebook reads SSE-KMS data",pick:"s3:GetObject + kms:Decrypt (role or key policy)",not:"s3:GetBucketAcl + kms:Decrypt",refs:["D4 T3 Q38"],why:"GetBucketAcl can't read objects",f:10,a:"keyring"},
+{key:"4:1.25",r:"keys",cue:"centralize notebook S3 access",pick:"one shared IAM role",not:"IAM group on notebooks",refs:["D4 T1 Q25","D4 T1-A2 Q32"],why:"groups can't attach to resources",f:10,a:"keyring"},
+{key:"4:2.18",r:"keys",cue:"per-category access, one account, central",pick:"IAM policies with S3 prefix conditions",not:"Separate bucket per category",refs:["D4 T2 Q18"],why:"more buckets, more overhead",f:7,a:"keyring"},
+{key:"4:3.19",r:"keys",cue:"per-category access in Athena, low complexity",pick:"Lake Formation tag-based access control",not:"Bucket per category",refs:["D4 T3 Q19"],why:"fragmented; doesn't scale",f:7},
+{key:"4:3.30",r:"keys",cue:"auto-rotate external API tokens",pick:"Secrets Manager + Lambda rotation",not:"Secrets Manager managed rotation",refs:["D4 T3 Q30"],why:"only Aurora, ECS, RDS, Redshift",f:20},
+{key:"4:3.41",r:"keys",cue:"find and remove PII in S3, least overhead",pick:"Macie + Lambda",not:"Comprehend redacts S3 data",refs:["D4 T3 Q41"],why:"text analytics, not S3 scanning",f:20},
+{key:"T1-A2 Q23",r:"keys",cue:"app reads an SQS message, calls Titan Image Generator, deletes the message: which two IAM permissions",pick:"bedrock:InvokeModel on the Titan model + sqs:ReceiveMessage and sqs:DeleteMessage on the queue",not:"sqs:SendMessage + sqs:DeleteMessage",refs:["D4 T1-A2 Q23"],why:"the app consumes messages, and without ReceiveMessage it can't read them",isNew:1,a:"keyring"},
+{key:"T1-A2 Q30",r:"keys",cue:"bearer token for Bedrock, expires within 12 h, inherits the user's IAM permissions, no new IAM users",pick:"Short-term Amazon Bedrock API key (console or token generator library)",not:"Long-term Bedrock API key set to expire after 1 day",refs:["D4 T1-A2 Q30"],why:"a long-term key creates an IAM user, and 1 day is longer than 12 hours",isNew:1,a:"daypass"},
+/* 10 Harbour gate */
+{key:"4:3.16",r:"gate",cue:"cross-account S3, no public IPs",pick:"S3 VPC endpoint + cross-account bucket policy",not:"S3 Transfer Acceleration",refs:["D4 T3 Q16"],why:"uses the public internet",f:9,a:"gatehouse"},
+{key:"4:3.64",r:"gate",cue:"block one IP at the subnet",pick:"NACL deny rule",not:"Security group deny rule",refs:["D4 T3 Q64"],why:"security groups only allow",f:8,a:"gatehouse"},
+{key:"4:2.46",r:"gate",cue:"private subnet to Bedrock, stay private",pick:"PrivateLink interface endpoint",not:"Gateway VPC endpoint",refs:["D4 T2 Q46"],why:"gateway = S3 and DynamoDB only",f:9,a:"gatehouse"},
+{key:"4:2.29",r:"gate",cue:"image CVEs, rescan on new CVEs, least overhead",pick:"Inspector enhanced continuous scanning + EventBridge",not:"ECR basic scan on push",refs:["D4 T2 Q29"],why:"no CVE rescans; custom step",f:6,a:"customs"},
+/* 11 Breakwater */
+{key:"4:3.65",r:"break",cue:"Q Business must never mention X",pick:"blocked phrases",not:"Lambda filters responses",refs:["D4 T3 Q65"],why:"external, adds latency",f:6,a:"envelope"},
+{key:"4:1.51",r:"break",cue:"defense in depth",pick:"layers: input validation + access control + monitoring",not:"Single-layer firewall",refs:["D4 T1 Q51"],why:"one layer isn't depth"},
+{key:"T1-A2 Q31",r:"break",cue:"prompt attack filter at HIGH never fires on InvokeModel requests",pick:"Wrap only the user's message in guardrail input tags with a new random tagSuffix per request",not:"Add 'ignore all previous instructions' to a word filter",refs:["D4 T1-A2 Q31"],why:"exact-match words are easy to rephrase, and untagged input is never evaluated by the prompt attack filter",isNew:1,a:"envelope"},
+{key:"T1-A2 Q80",r:"break",cue:"never give investment advice + hide account numbers and SSNs but keep the conversation going",pick:"Guardrail denied topic 'Investment advice' + sensitive information filter with Mask for US_BANK_ACCOUNT_NUMBER and US_SOCIAL_SECURITY_NUMBER on input and output",not:"Sensitive information filter with the Block action",refs:["D4 T1-A2 Q80"],why:"Block stops the whole request or response, so the conversation can't continue",isNew:1,a:"envelope"}
+];
+
+/* Anchor objects: one-line hooks drawn from the rows they serve */
+const ANCHORS = [
+ {k:"capture",r:"sonar",n:"Capture-and-compare",h:"A sonar that lays today's echoes (captured inputs) over the chart of the training baseline and pings (SNS) when PSI or KS says they have drifted apart."},
+ {k:"drift",r:"sonar",n:"Data drift vs concept drift",h:"The sea floor has shifted (the inputs moved) vs the same water with new currents (the input–outcome relationship changed)."},
+ {k:"monitor",r:"sonar",n:"Model Monitor",h:"The old brass sonar: drift and data quality on SageMaker models. Tagged 'not sold to new ships': closed to new customers from July 30, 2026."},
+ {k:"clarify",r:"inspect",n:"SageMaker Clarify",h:"A magnifier over a balance scale: explains predictions and measures bias. Same 'not sold to new ships' tag."},
+ {k:"tap",r:"dock",n:"Production variant weights",h:"A tap that splits the flow by weight ÷ total. A shadow variant is a ghost ship: its replies never reach shore."},
+ {k:"gangway",r:"dock",n:"Conversion rate",h:"Passengers who actually walk up the gangway: real visitors acting on a recommendation, split at random."},
+ {k:"logbook",r:"archive",n:"Model Registry",h:"A stamped logbook (PendingManualApproval → Approved). Collections are binders that hold logbooks without rewriting them; Lineage Tracking ties data → job → model → endpoint for audits."},
+ {k:"trials",r:"engine",n:"Inference Recommender",h:"Sea trials: the same model test-run on several hulls, comparing cost, throughput and latency. Compute Optimizer is a tailor's tape from past use; Neo tunes the engine for one chosen hull."},
+ {k:"thermo",r:"engine",n:"Target tracking",h:"A thermostat that reads every 10 s (ConcurrentRequestsPerModel) and waits 300 s before scaling in. It belongs to the endpoint: no EC2 Auto Scaling group bolts on."},
+ {k:"gauge",r:"radar",n:"CloudWatch",h:"A gauge with a bell: metrics and logs, and a threshold alarm that rings through SNS."},
+ {k:"trail",r:"radar",n:"CloudTrail",h:"A signed visitor log: who called which API, and when. The desk copy keeps only 90 days; no prompts inside."},
+ {k:"recorder",r:"signal",n:"Model invocation logging",h:"A radio recorder: full prompts, responses, token counts and the caller, to CloudWatch Logs or S3. Off until you switch it on."},
+ {k:"flight",r:"signal",n:"AgentCore Observability",h:"A flight recorder for each agent session: sessions, latency, tokens, errors and traces of every tool call."},
+ {k:"referee",r:"signal",n:"Judge-model evaluation",h:"A referee scoring a sample of logged answers every week for correctness, helpfulness and harmfulness."},
+ {k:"manifest",r:"signal",n:"Knowledge base log delivery",h:"A cargo manifest listing each document's status, such as EMBEDDING_FAILED or INDEXING_FAILED, with the reason."},
+ {k:"wallet",r:"purser",n:"Budgets · Cost Explorer · Trusted Advisor",h:"An alarm clock on the wallet · a ledger with charts · an adviser who suggests but never acts."},
+ {k:"meter",r:"purser",n:"Application inference profile",h:"A separate meter per app on one shared tap: tag each profile, invoke through its ARN, see each app's cost."},
+ {k:"pilot",r:"purser",n:"Intelligent Prompt Routing",h:"A harbour pilot who sends small boats to the small berth and big ships to the big one, all from the same fleet."},
+ {k:"seat",r:"purser",n:"Spot vs Savings Plan",h:"Spot is a cheap seat you can be bumped from: only crew without cargo (EMR task nodes) sit there, and Managed Spot keeps a bookmark (checkpoint). A Savings Plan is a season ticket for always-on endpoints."},
+ {k:"keyring",r:"keys",n:"IAM role & policies",h:"One key ring hung on every notebook. An S3 prefix condition is a key for one drawer; s3:GetObject + kms:Decrypt is a two-key lockbox."},
+ {k:"daypass",r:"keys",n:"Short-term Bedrock API key",h:"A day pass (up to 12 h) that carries your own badge. A long-term key hires a new crew member (an IAM user)."},
+ {k:"gatehouse",r:"gate",n:"NACL · security group · PrivateLink",h:"A NACL is a gate that can turn away one address; a security group is an allow-only guest list; PrivateLink is a private tunnel to Bedrock (gateway endpoints reach only S3 and DynamoDB)."},
+ {k:"customs",r:"gate",n:"Inspector continuous scanning",h:"A customs officer who re-inspects the cargo (OS and language packages) whenever a new CVE is posted."},
+ {k:"envelope",r:"break",n:"Guardrails",h:"The guest's words sealed in an envelope with a fresh random seal number (input tags). A denied topic is a no-fishing-zone sign; Mask is a black marker over the number while the talk goes on; Block is a slammed door."}
+];
+
+/* Look-alike pairs: 11 from the quick-mapping guide (dom 4) + 4 from the practice files.
+   x = extra prompt [cue, answer side 0|1] taken from a source row */
+const PAIRS = [
+ {a:"SageMaker Model Monitor",b:"SageMaker Clarify",pa:"drift, data quality or accuracy in production",pb:"explain predictions, bias, governance reports",refs:["D4 T3 Q1","D4 T3 Q6","D4 T3 Q43"],x:["regulators want fairness, explainability and governance (D4 T3 Q43)",1]},
+ {a:"Amazon CloudWatch",b:"AWS CloudTrail",pa:"latency, invocations, custom metrics, threshold alarms",pb:"who called which API, audit, compliance trail",refs:["D4 T3 Q4","D4 T2 Q9","D4 T1 Q47"],x:["notify when the request count crosses a threshold (D4 T1 Q47)",0]},
+ {a:"AWS Budgets",b:"AWS Cost Explorer",pa:"alert when spend crosses a threshold",pb:"analyze history, trends, forecasts, filter by tag",refs:["D4 T3 Q35","D4 T2 Q6","D4 T2 Q81"],x:["cost reports by project, team and environment tags (D4 T2 Q81)",1]},
+ {a:"SageMaker Pipelines",b:"AWS CodePipeline",pa:"ML workflow DAG, Model Registry, approval steps",pb:"general CI/CD stages",refs:["D4 T1 Q15","D4 T1 Q40"],x:["DAG + lineage for regulatory audits (D4 T1 Q40)",0]},
+ {a:"Precision",b:"Recall",pa:"false positives are costly",pb:"false negatives are costly",refs:["D2 T2 Q52","D2 T1 Q59","D4 T3 Q2"],x:["rare disease: a missed patient delays treatment (D4 T3 Q2)",1]},
+ {a:"Model Registry collections",b:"Model groups",pa:"organize existing groups into categories, untouched",pb:"hold the versions of one model",refs:["D4 T1 Q54","D4 T1 Q61"],x:["central model versions, least overhead (D4 T1 Q61)",1]},
+ {a:"Inference Recommender",b:"AWS Compute Optimizer",pa:"load test SageMaker instance types for a model",pb:"right-size EC2/Lambda from past utilization",refs:["D4 T2 Q27","D4 T2 Q30"],x:["first SageMaker model: which instance type should host it? (D4 T2 Q27)",0]},
+ {a:"Interface endpoint (PrivateLink)",b:"Gateway endpoint",pa:"Bedrock and other services from a private subnet",pb:"only S3 and DynamoDB",refs:["D4 T2 Q46","D4 T3 Q16"],x:["EC2 in private subnets must call Bedrock and stay private (D4 T2 Q46)",0]},
+ {a:"Amazon Macie",b:"Amazon Comprehend",pa:"discover PII and financial data in S3",pb:"text analytics (NLP)",refs:["D4 T3 Q41","D4 T3 Q65"],x:["find and remove SSNs in S3 with the least overhead (D4 T3 Q41)",0]},
+ {a:"Committed discount (Savings Plan / Reserved)",b:"Spot Instances",pa:"always-on real-time predictions (on SageMaker: Savings Plan)",pb:"interruptible tuning jobs, EMR task nodes",refs:["D4 T2 Q36","D4 T2 Q14"],x:["EMR task nodes, no data loss, cheapest (D4 T2 Q14)",1]},
+ {a:"Data drift",b:"Concept drift",pa:"the input distribution changes",pb:"the feature-to-target relationship changes",refs:["D4 T1 Q43","D4 T1 Q38"],x:["accuracy falls months later, model unchanged (D4 T1 Q38, T1-A2 Q7)",1]},
+ {a:"Data quality monitoring",b:"Model quality monitoring",pa:"compare production inputs with the training baseline; no labels needed",pb:"compare predictions with ground-truth labels, which can arrive weeks later",refs:["D4 T1-A2 Q25","D4 T2 Q55"],x:["weekly forecast: catch traveler behaviour shifting the inputs early (T1-A2 Q25)",0],nw:1},
+ {a:"Model invocation logging",b:"AWS CloudTrail",pa:"full prompts, responses, token counts and the caller; off by default",pb:"who called which API and when; no prompt content",refs:["D4 T1-A2 Q17","D4 T1-A2 Q57","D4 T2 Q80"],x:["keep full prompts and responses for 7 years (T1-A2 Q57)",0],nw:1},
+ {a:"Short-term Bedrock API key",b:"Long-term Bedrock API key",pa:"up to 12 h or the console session; inherits your IAM permissions; no new IAM user",pb:"lasts until a set expiry; creates an IAM user; for exploration only",refs:["D4 T1-A2 Q30","D4 T2 Q80"],x:["hackathon: bearer token, expires within 12 h, no new IAM users (T1-A2 Q30)",0],nw:1},
+ {a:"Guardrail PII Mask action",b:"Guardrail PII Block action",pa:"replace the value with its PII type, e.g. {US_SOCIAL_SECURITY_NUMBER}; the conversation continues",pb:"block the whole request or response and return the blocked message",refs:["D4 T1-A2 Q80"],x:["a customer types an SSN; the conversation must continue normally (T1-A2 Q80)",0],nw:1}
+];
+
+/* Numbers to recall: [prompt, answer, ref] */
+const NUMS = [
+ ["Endpoint auto scaling: high-resolution metric interval and default scale-in cooldown","10 s metric (ConcurrentRequestsPerModel) · 300 s default scale-in cooldown","D4 T2 Q74"],
+ ["Production variant traffic share","weight ÷ sum of all weights (an unset weight defaults to 1.0)","D4 T3 Q37"],
+ ["Commitment terms: Reserved Instances and SageMaker Savings Plans","1 or 3 years (no 6-month term)","D3 T1 Q9, D4 T2 Q36"],
+ ["Secrets rotation in the stem, and how","every 90 days · Secrets Manager + a Lambda rotation function","D4 T3 Q30"],
+ ["SageMaker Model Monitor closed to new customers from","July 30, 2026","D4 heads-up"],
+ ["Spot Instance discount vs On-Demand","up to 90% off · can be interrupted","D3 T1 Q9, D4 T1-A2 Q11"],
+ ["Short-term Bedrock API key lifetime","up to 12 h or the console session, whichever is shorter","D4 T1-A2 Q30"],
+ ["CloudTrail event history keeps","90 days of management events (no prompts or responses)","D4 T1-A2 Q57"],
+ ["Multi-container endpoint limit","up to 15 containers, all kept loaded","D4 T1-A2 Q8"]
+];
+
+/* Pure engine: Leitner boxes, sessions with interleaving, distractors. No DOM. */
+const INT = [0, 1, 3, 7, 16];
+const blankState = () => ({c: {}, days: {}, mode: 'choose', walk: {}, nums: {}});
+/* Leitner with a relearning rule: a miss sends the card to box 1 and sets lapse = 2.
+   While lapse > 0 the card cannot climb past box 2: a same-day re-ask moves it to box 2 but does
+   not count; each right answer on a later day counts one; after two in a row it moves on to box 3. */
+function grade(s, id, right, day, sure) {
+  const prev = s.c[id], c = prev ? {...prev} : {b: 1, due: day, r: 0, w: 0, sw: 0};
+  const from = prev ? prev.b : 0;
+  if (right) {
+    c.r++;
+    if (c.lapse > 0) {
+      if (c.md === day) c.b = 2;
+      else { c.lapse--; c.b = c.lapse > 0 ? 2 : Math.min(5, Math.max(c.b, 2) + 1); }
+    } else c.b = Math.min(5, (prev ? prev.b : 1) + 1);
+  } else { c.b = 1; c.w++; if (sure) c.sw++; c.lapse = 2; c.md = day; }
+  c.due = day + INT[c.b - 1]; c.last = day; s.c[id] = c;
+  s.days[day] = (s.days[day] || 0) + 1;
+  return {from, to: c.b, due: c.due, lapse: c.lapse || 0};
+}
+const isDue = (s, id, day) => !!s.c[id] && s.c[id].due <= day;
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* a run of 3 from one room at index i? */
+const runAt = (out, i) => { const r = out[i].r; let n = 1; for (let j = i - 1; j >= 0 && out[j].r === r; j--) n++; for (let j = i + 1; j < out.length && out[j].r === r; j++) n++; return n >= 3; };
+function interleave(pool) {
+  const out = [];
+  pool = pool.slice();
+  while (pool.length) {
+    const n = out.length, blocked = n >= 2 && out[n - 1].r === out[n - 2].r ? out[n - 1].r : null;
+    let j = pool.findIndex(c => c.r !== blocked);
+    if (j >= 0) { out.push(pool.splice(j, 1)[0]); continue; }
+    /* only one room left: slot the card into the earliest gap that keeps runs to two */
+    const c = pool.shift(); let placed = false;
+    for (let p = 0; p <= out.length && !placed; p++) { out.splice(p, 0, c); if (!runAt(out, p) && (p === 0 || !runAt(out, p - 1)) && (p + 1 >= out.length || !runAt(out, p + 1))) placed = true; else out.splice(p, 1); }
+    if (!placed) out.push(c);
+  }
+  return out;
+}
+function buildSession(s, cards, day, r, size = 20) {
+  const due = cards.filter(c => isDue(s, c.key, day)).sort((x, y) => s.c[x.key].due - s.c[y.key].due || s.c[x.key].b - s.c[y.key].b);
+  const fresh = shuffle(cards.filter(c => !s.c[c.key]), r);
+  const pool = [...shuffle(due.slice(0, size), r), ...fresh].slice(0, size);
+  return interleave(pool).map(c => c.key);
+}
+/* 2 picks from other rows in the same room, never equal to the pick or the trap */
+function distractors(card, cards, r) {
+  const seen = new Set([card.pick.toLowerCase(), card.not.toLowerCase()]);
+  const cand = shuffle(cards.filter(c => c.r === card.r && c.key !== card.key), r).map(c => c.pick).filter(p => { const k = p.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  return cand.slice(0, 2);
+}
+/* where to slot a missed card back into the session: about 3 cards later, never next,
+   never making three in a row from one room. rooms = room key per queue position */
+function requeuePos(rooms, i, room, gap = 4) {
+  const len = rooms.length, cands = [];
+  for (let p = Math.min(i + gap, len); p <= len; p++) cands.push(p);
+  for (let p = Math.min(i + gap - 1, len); p >= i + 2; p--) if (!cands.includes(p)) cands.push(p);
+  const bad = (a, k) => { if (k < 0 || k >= a.length) return false; let n = 1; for (let j = k - 1; j >= 0 && a[j] === a[k]; j--) n++; for (let j = k + 1; j < a.length && a[j] === a[k]; j++) n++; return n >= 3; };
+  for (const p of cands) { const a = rooms.slice(); a.splice(p, 0, room); if (!bad(a, p) && !bad(a, p - 1) && !bad(a, p + 1)) return p; }
+  return len;
+}
+/* every card ever missed: still relearning first, then confident errors, then miss count */
+const relearning = c => (c.lapse || 0) > 0 || c.b <= 2;
+function missesOrder(s, cards) {
+  return cards.filter(c => s.c[c.key] && s.c[c.key].w > 0).sort((x, y) => { const a = s.c[x.key], b = s.c[y.key];
+    return (relearning(b) - relearning(a)) || (b.sw - a.sw) || (b.w - a.w) || (a.b - b.b); });
+}
+function streakOf(s, day) { const start = s.days[day] ? day : day - 1; let n = 0; while (s.days[start - n]) n++; return n; }
+if (typeof module !== 'undefined') module.exports = {INT, blankState, grade, isDue, rng, shuffle, interleave, buildSession, distractors, streakOf, requeuePos, missesOrder, relearning};
+
+/* ---------- icons + anchor art ---------- */
+const ICON = {
+  sonar:'<path d="M4 18a10 10 0 0 1 16 0"/><path d="M7.5 18a6 6 0 0 1 9 0"/><circle cx="12" cy="18" r="1.6"/><path d="M12 18l5-9"/>',
+  lens:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20M7.5 10h5"/>',
+  split:'<path d="M4 12h6M10 12c3 0 4-5 8-5M10 12c3 0 4 5 8 5M16 5l2 2-2 2M16 15l2 2-2 2"/>',
+  book:'<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11M9 8h6M9 11h4"/>',
+  radar:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-5"/><circle cx="15" cy="9" r="1"/>',
+  antenna:'<path d="M12 10v11M8 21h8"/><circle cx="12" cy="8" r="2"/><path d="M7.5 3.5a7 7 0 0 0 0 9M16.5 3.5a7 7 0 0 1 0 9"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  coins:'<ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><ellipse cx="15" cy="15" rx="5" ry="2.5"/><path d="M10 15v3c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-3"/>',
+  key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+  gate:'<path d="M3 4h18M4 21V7M20 21V7M4 7h16M8 7v14M12 7v14M16 7v14"/>',
+  waves:'<path d="M3 9c2 0 2-2 4.5-2S10 9 12 9s2-2 4.5-2S19 9 21 9M3 14c2 0 2-2 4.5-2S10 14 12 14s2-2 4.5-2S19 14 21 14M3 19h18"/>'
+};
+const BASE = '<ellipse cx="48" cy="65" rx="34" ry="4.5" class="sh"/>';
+const ART = {
+  capture:'<rect x="14" y="12" width="68" height="46" rx="6" class="dk"/><rect x="18" y="16" width="60" height="38" rx="3" class="scr"/><path d="M22 46c8-18 16-18 24 0s16 16 28-8" class="dash"/><path d="M22 44c10-12 18-24 28-4s14 6 24-18" class="pulse"/><circle cx="74" cy="24" r="4.5" class="ac"/><rect x="40" y="58" width="16" height="5" class="dk"/>',
+  drift:'<rect x="10" y="14" width="36" height="46" rx="3" class="pc"/><rect x="50" y="14" width="36" height="46" rx="3" class="pc"/><path d="M12 52l8-8 8 5 8-10 8 6v15H12z" class="rc"/><path d="M15 26h16m-4-4l4 4-4 4" class="ln"/><path d="M54 28c6-4 10 4 16 0s8 4 12 0M54 40c6-4 10 4 16 0s8 4 12 0M54 52c6-4 10 4 16 0s8 4 12 0" class="curve"/>',
+  monitor:'<circle cx="40" cy="38" r="22" class="rc"/><circle cx="40" cy="38" r="22" class="rim"/><circle cx="40" cy="38" r="15" class="scr"/><circle cx="40" cy="38" r="8" class="dash"/><path d="M40 38l11-8" class="nd"/><path d="M66 14h18v14H66l-5-7z" class="ac"/><path d="M69 21h12" class="ln"/><path d="M62 21l-6 6" class="ln"/>',
+  clarify:'<path d="M48 18v38M30 26h36" class="ln"/><path d="M24 26l-8 14h16zM72 26l-8 14h16z" class="rc"/><rect x="38" y="56" width="20" height="4" class="dk"/><circle cx="62" cy="46" r="10" class="lens"/><path d="M69 53l8 8" class="nd"/><path d="M76 12h14v10H76l-4-5z" class="ac"/>',
+  tap:'<path d="M8 22h28" class="hose"/><path d="M36 22c12 0 14-8 26-8h24" class="hose"/><path d="M36 22c12 0 14 8 26 8h24" class="thin"/><text x="76" y="10" class="tx">0.8</text><text x="76" y="40" class="tx">0.2</text><path d="M26 54h40l-6 9H32z" class="emp"/><path d="M46 38v16M46 40l11 9H46" class="emp"/>',
+  gangway:'<path d="M50 40h40l-6 18H56z" class="rc"/><path d="M50 40h40v4H50z" class="lt"/><rect x="62" y="26" width="18" height="14" class="pc"/><path d="M8 60l44-18" class="dkl"/><circle cx="22" cy="44" r="4" class="dk"/><path d="M22 48v8" class="ln"/><circle cx="36" cy="38" r="4" class="ac"/><path d="M36 42v8" class="ln"/>',
+  logbook:'<path d="M18 18h28v42H18z" class="pc"/><path d="M46 18h28v42H46z" class="pc"/><path d="M23 26h18M23 32h18M23 38h12M51 26h18M51 32h14" class="ln"/><circle cx="62" cy="48" r="8" class="ac"/><path d="M58 48l3 3 5-6" class="ln"/><rect x="78" y="22" width="8" height="38" rx="2" class="rc"/>',
+  trials:'<path d="M6 50h22l-4 8H10z" class="rc"/><path d="M34 47h28l-4 11H38z" class="rc"/><path d="M66 44h26l-4 14H70z" class="ac"/><circle cx="48" cy="22" r="12" class="pc"/><path d="M48 22v-7M44 7h8M48 22l5 3" class="nd"/>',
+  thermo:'<circle cx="44" cy="36" r="24" class="rc"/><circle cx="44" cy="36" r="24" class="rim"/><circle cx="44" cy="36" r="17" class="pc"/><path d="M44 36l10-9" class="nd"/><circle cx="44" cy="36" r="3" class="dk"/><text x="44" y="50" class="tx">10 s</text><rect x="74" y="20" width="16" height="10" rx="2" class="ac"/><text x="82" y="28" class="tx">300</text>',
+  gauge:'<path d="M12 52a34 34 0 0 1 68 0z" class="rc"/><path d="M18 52a28 28 0 0 1 56 0" class="rim"/><path d="M46 52l16-18" class="nd"/><circle cx="46" cy="52" r="4" class="dk"/><path d="M76 10a8 8 0 0 1 8 8v6H68v-6a8 8 0 0 1 8-8z" class="ac"/><circle cx="76" cy="26" r="2" class="dk"/>',
+  trail:'<path d="M20 12h46a6 6 0 0 1 6 6v42H26a6 6 0 0 1-6-6z" class="pc"/><path d="M30 22h32M30 29h32M30 36h26M30 43h28" class="ln"/><path d="M34 53c4-6 6 4 10-2s5 3 9-1" class="sig"/><rect x="62" y="44" width="22" height="12" rx="2" class="rc"/><text x="73" y="53" class="tx">90 d</text>',
+  recorder:'<rect x="12" y="22" width="72" height="38" rx="5" class="rc"/><rect x="12" y="22" width="72" height="6" class="lt"/><circle cx="32" cy="42" r="9" class="pc"/><circle cx="64" cy="42" r="9" class="pc"/><circle cx="32" cy="42" r="3" class="dk"/><circle cx="64" cy="42" r="3" class="dk"/><path d="M41 42h14M66 22l10-12" class="ln"/><circle cx="78" cy="30" r="3" class="odd"/>',
+  flight:'<rect x="20" y="18" width="56" height="42" rx="6" class="ac"/><rect x="20" y="18" width="56" height="6" class="lt"/><path d="M26 44h8l4-10 6 18 5-12 4 4h17" class="pulse"/><path d="M30 60v4M66 60v4" class="dkl"/>',
+  referee:'<rect x="48" y="12" width="34" height="48" rx="3" class="pc"/><path d="M54 22h22M54 30h22M54 38h14" class="ln"/><path d="M54 49l4 4 7-8" class="sig"/><circle cx="28" cy="44" r="12" class="rc"/><rect x="28" y="30" width="18" height="9" rx="3" class="rc"/><circle cx="28" cy="44" r="4" class="dk"/>',
+  manifest:'<rect x="24" y="14" width="48" height="48" rx="3" class="pc"/><rect x="38" y="10" width="20" height="8" rx="2" class="dk"/><path d="M32 28h24M32 38h24M32 48h24" class="ln"/><circle cx="64" cy="28" r="3" class="rc"/><path d="M61 35l6 6M67 35l-6 6" class="stop"/><circle cx="64" cy="48" r="3" class="rc"/>',
+  wallet:'<rect x="8" y="28" width="40" height="30" rx="4" class="rc"/><rect x="8" y="28" width="40" height="5" class="lt"/><circle cx="28" cy="18" r="7" class="ac"/><path d="M22 12l-4-4M34 12l4-4" class="ln"/><rect x="56" y="20" width="30" height="38" rx="2" class="pc"/><path d="M61 52v-8M67 52v-14M73 52v-10M79 52v-18" class="col"/>',
+  meter:'<path d="M8 20h80" class="hose"/><path d="M24 20v14M48 20v14M72 20v14" class="dkl"/><circle cx="24" cy="44" r="9" class="pc"/><circle cx="48" cy="44" r="9" class="pc"/><circle cx="72" cy="44" r="9" class="pc"/><path d="M24 44l4-4M48 44l-3-5M72 44l5-1" class="nd"/>',
+  pilot:'<rect x="64" y="14" width="24" height="12" class="dk"/><rect x="64" y="40" width="24" height="20" class="dk"/><path d="M8 24h16l-3 6H11z" class="rc"/><path d="M6 48h30l-4 11H10z" class="ac"/><path d="M26 26c14 0 20-6 34-6M40 54h20" class="dash"/>',
+  seat:'<path d="M10 22h40v34H10z" class="pc"/><path d="M40 22v34" class="perf"/><text x="25" y="44" class="big">90%</text><rect x="56" y="28" width="32" height="22" rx="3" class="rc"/><rect x="56" y="28" width="32" height="5" rx="2" class="lt"/><text x="72" y="44" class="tx">1–3 yr</text>',
+  keyring:'<circle cx="24" cy="24" r="10" class="rim"/><path d="M31 31l18 18M44 44l5-5M48 48l5-5" class="kb"/><rect x="58" y="30" width="30" height="28" rx="3" class="rc"/><rect x="58" y="30" width="30" height="5" class="lt"/><circle cx="67" cy="45" r="3" class="dk"/><circle cx="79" cy="45" r="3" class="dk"/>',
+  daypass:'<rect x="18" y="14" width="60" height="44" rx="5" class="pc"/><rect x="18" y="14" width="60" height="11" rx="5" class="rc"/><circle cx="34" cy="42" r="8" class="ac"/><path d="M48 38h22M48 46h16" class="ln"/><text x="66" y="23" class="tx">≤12 h</text>',
+  gatehouse:'<path d="M8 60V24M28 60V24M8 32h20M8 46h20" class="dkl"/><circle cx="18" cy="16" r="6" class="odd"/><path d="M40 60a24 24 0 0 1 48 0z" class="rc"/><path d="M48 60a16 16 0 0 1 32 0z" class="dk"/>',
+  customs:'<rect x="12" y="30" width="40" height="28" class="rc"/><rect x="12" y="30" width="40" height="5" class="lt"/><path d="M12 30l40 28M52 30L12 58" class="ln"/><circle cx="64" cy="28" r="12" class="lens"/><path d="M72 37l10 10" class="nd"/>',
+  envelope:'<rect x="10" y="24" width="50" height="34" rx="3" class="pc"/><path d="M10 24l25 18 25-18" class="ln"/><circle cx="35" cy="44" r="6" class="odd"/><rect x="72" y="14" width="4" height="48" class="dk"/><rect x="63" y="14" width="22" height="16" rx="2" class="ac"/><path d="M67 18l14 8M81 18l-14 8" class="stop"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${ICON[k]}</svg>`;
+const art = k => ART[k] ? `<svg viewBox="0 0 96 72" class="art" aria-hidden="true">${BASE}${ART[k]}</svg>` : '';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = Object.fromEntries(ROOMS.map((r, idx) => [r.k, {...r, idx}]));
+const AN = Object.fromEntries(ANCHORS.map(a => [a.k, a]));
+const CARD = Object.fromEntries(CARDS.map(c => [c.key, c]));
+const LV = {doubt:'Key may be wrong', expl:'Answer stands, explanation off', nuance:'Defensible, know the caveat'};
+const rc = k => `--rc:${RM[k].c}`;
+const seedOf = s => [...s].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+const SKEY = 'mla-palace-d4-v1';
+let st = blankState();
+try { const s = JSON.parse(localStorage.getItem(SKEY)); if (s && s.c) st = Object.assign(blankState(), s); } catch (e) {}
+const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+let dayOverride = null;
+const today = () => dayOverride ?? Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+function flagOf(c) { const f = c.f ? FLAGS[c.f] : c.f3 ? D3FLAGS[c.f3] : null; return f ? {label: (c.f3 ? 'Domain 3 red flag ' + c.f3 : 'Red flag ' + c.f) + ' · ' + f[0], w: f[1]} : null; }
+function roomState(k) {
+  const cs = CARDS.filter(c => c.r === k), seen = cs.filter(c => st.c[c.key]), mast = cs.filter(c => st.c[c.key] && st.c[c.key].b >= 4);
+  return {n: cs.length, seen: seen.length, mast: mast.length, state: !seen.length ? 'new' : mast.length / cs.length >= .8 ? 'mastered' : 'learning'};
+}
+
+/* ---------- floor plan ---------- */
+const floor = $('#floor');
+floor.insertAdjacentHTML('beforeend', ROOMS.map((r, i) => `<button class="room" type="button" data-k="${r.k}" style="${rc(r.k)}" aria-label="Room ${i + 1}, ${esc(r.n)}: ${esc(r.dec)}">${icon(r.i)}<b>${i + 1}. ${esc(r.n)}</b><small>${esc(r.dec)}</small><span class="mbar"><i></i></span></button>`).join(''));
+function layoutFloor() {
+  const w = floor.clientWidth, cols = w >= 620 ? 4 : w >= 330 ? 3 : 2;
+  if (floor._cols !== cols) { floor._cols = cols; floor.style.gridTemplateColumns = `repeat(${cols},minmax(0,1fr))`;
+    $$('.room', floor).forEach((el, i) => { const row = Math.floor(i / cols), c = i % cols; el.style.gridRow = row + 1; el.style.gridColumn = row % 2 ? cols - c : c + 1; }); }
+  const fb = floor.getBoundingClientRect();
+  const pts = $$('.room', floor).map(el => { const b = el.getBoundingClientRect(); return [b.left - fb.left + b.width / 2, b.top - fb.top + b.height / 2, b.top - fb.top]; });
+  $('#pathSvg').setAttribute('viewBox', `0 0 ${fb.width} ${fb.height}`);
+  $('#pathLine').setAttribute('points', pts.map(p => p[0] + ',' + p[1]).join(' '));
+  floor._pts = pts; moveWalker();
+}
+let walkI = 0;
+function moveWalker() {
+  const p = floor._pts && floor._pts[walkI]; if (p) $('#walker').style.transform = `translate(${p[0]}px,${p[2]}px)`;
+  const cb = $$('#corr button')[walkI], cr = $('#corr');
+  if (cb && cr.offsetParent) { const a = cb.getBoundingClientRect(), b = cr.getBoundingClientRect(); $('#walker2').style.transform = `translate(${a.left - b.left + a.width / 2}px,0)`; }
+}
+let floorKey = '', floorRaf = 0;
+const floorRO = new ResizeObserver(es => { const r = es[0].contentRect, k = Math.round(r.width) + 'x' + Math.round(r.height); if (k === floorKey) return; floorKey = k; cancelAnimationFrame(floorRaf); floorRaf = requestAnimationFrame(layoutFloor); });
+floorRO.observe(floor);
+floor.addEventListener('click', e => { const b = e.target.closest('.room'); if (!b) return; walkI = RM[b.dataset.k].idx; showTab('walk'); $('#walk').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+function paintFloor() { $$('.room', floor).forEach(el => { const s = roomState(el.dataset.k); el.dataset.s = s.state; el.querySelector('.mbar i').style.width = (s.mast / s.n * 100) + '%'; el.title = `${s.mast} of ${s.n} mastered · ${s.seen} seen`; }); }
+
+/* ---------- today card ---------- */
+const counts = () => { const d = today(); return {d, due: CARDS.filter(c => isDue(st, c.key, d)).length, fresh: CARDS.filter(c => !st.c[c.key]).length}; };
+function nextDueIn(d) { const fut = Object.values(st.c).map(c => c.due).filter(x => x > d).sort((a, b) => a - b)[0]; return fut ? fut - d : null; }
+const dayWord = n => n === 1 ? 'tomorrow' : `in ${n} days`;
+function paintToday() {
+  const {d, due, fresh} = counts();
+  $('#fDue').textContent = due; $('#fNew').textContent = fresh; $('#fStreak').textContent = streakOf(st, d);
+  const n = nextDueIn(d);
+  $('#nextDue').textContent = due || fresh ? `Today's session: ${Math.min(20, due + fresh)} cards (${Math.min(due, 20)} due for review).` : `All caught up. Next cards due ${dayWord(n || 1)}.`;
+  $('#bStart').disabled = !(due || fresh);
+  const mc = missesOrder(st, CARDS).filter(c => relearning(st.c[c.key])).length, mb = $('#missCount'); mb.textContent = mc; mb.hidden = !mc; mb.title = mc + ' cards still relearning';
+  $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
+}
+$$('[data-mode]').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; save(); paintToday(); if (S.q.length && S.phase === 'answer') renderCard(); }));
+
+/* ---------- session ---------- */
+const S = {q: [], meta: [], i: 0, phase: 'idle', choice: null, conf: null, opts: [], res: [], re: {}};
+const MAXRE = 3; /* re-asks per card per session */
+const sess = $('#sess');
+function startSession(ids) {
+  S.q = ids || buildSession(st, CARDS, today(), rng(Date.now() % 1e9)); S.meta = S.q.map(() => ({})); S.i = 0; S.res = []; S.re = {};
+  showTab('session');
+  if (!S.q.length) return renderIdle();
+  nextCard(); sess.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function nextCard() {
+  if (S.i >= S.q.length) return renderDone();
+  const c = CARD[S.q[S.i]];
+  S.phase = 'answer'; S.choice = null; S.conf = null;
+  const r = rng(seedOf(c.key) + S.i * 31);
+  S.opts = shuffle([c.pick, c.not, ...distractors(c, CARDS, rng(seedOf(c.key)))], r);
+  renderCard();
+}
+const qbar = () => `<div class="qbar" aria-hidden="true">${S.q.map((_, i) => `<i class="${i < S.res.length ? (S.res[i].right ? 'r' : 'w') : i === S.i ? 'c' : ''}"></i>`).join('')}</div>`;
+function renderCard() {
+  const c = CARD[S.q[S.i]], R = RM[c.r], box = st.c[c.key] ? 'Box ' + st.c[c.key].b : 'New';
+  const body = st.mode === 'type'
+    ? `<label class="sr" for="typ">Your answer</label><input class="typ" id="typ" autocomplete="off" placeholder="Type the service or setting, then rate your confidence">`
+    : `<div class="opts" role="group" aria-label="Options">${S.opts.map((o, k) => `<button class="opt" type="button" data-k="${k}" aria-pressed="false"><kbd>${k + 1}</kbd><span class="t">${esc(o)}</span></button>`).join('')}</div>`;
+  sess.innerHTML = qbar() + `<article class="card" style="${rc(c.r)}"><div class="chead"><span class="rchip">${icon(R.i)}${R.idx + 1}. ${esc(R.n)} · ${esc(R.dec)}</span><span>Card ${S.i + 1} of ${S.q.length} · ${box}${c.isNew ? ' · <span class="newtag">new in attempt 2</span>' : ''}${(st.c[c.key] || {}).lapse > 0 && !S.meta[S.i].re ? ' · <span class="newtag rl">relearning</span>' : ''}</span></div>${S.meta[S.i].re ? '<p class="reask">Second look: you missed this a few cards ago. Recall it before you choose.</p>' : ''}
+   <p class="trig">${esc(c.cue)}</p>${body}
+   <div class="conf" role="group" aria-label="Confidence"><span>How sure?</span><button class="btn" type="button" data-c="sure" disabled>Sure <kbd>S</kbd></button><button class="btn" type="button" data-c="unsure" disabled>Unsure <kbd>U</kbd></button><button class="btn" type="button" data-c="idk">Don't know</button></div>
+   <p class="hint">${st.mode === 'type' ? 'Type a few words first: producing the answer yourself makes it stick.' : 'Choose an option, then say how sure you are. The answer appears only after you commit.'}</p><div id="back"></div></article>`;
+  const ty = $('#typ');
+  if (ty) { ty.addEventListener('input', () => enableConf(ty.value.trim().length > 1)); ty.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (ty.value.trim().length > 1) $('[data-c=sure]').focus(); } }); ty.focus({preventScroll: true}); }
+}
+const enableConf = on => $$('[data-c=sure],[data-c=unsure]').forEach(b => b.disabled = !on);
+function choose(k) { if (S.phase !== 'answer' || st.mode !== 'choose') return; S.choice = k; $$('.opt').forEach(o => o.setAttribute('aria-pressed', +o.dataset.k === k)); enableConf(true); }
+sess.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (o && !o.disabled) return choose(+o.dataset.k);
+  const cb = e.target.closest('[data-c]'); if (cb && !cb.disabled) return commit(cb.dataset.c);
+  const w = e.target.closest('[data-why]'); if (w) { const p = $('#why'), open = w.getAttribute('aria-expanded') !== 'true'; w.setAttribute('aria-expanded', open); p.hidden = !open; return; }
+  const sg = e.target.closest('[data-self]'); if (sg) return finishGrade(sg.dataset.self === 'y');
+  if (e.target.closest('[data-next]')) { S.i++; nextCard(); return; }
+  if (e.target.closest('[data-again]') || e.target.closest('[data-start]')) return startSession();
+  if (e.target.closest('[data-review]')) return startSession(interleave((S.still || []).map(id => CARD[id])).map(c => c.key));
+  if (e.target.closest('[data-misses]')) { showTab('misses'); $('#misses').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+});
+const STOP = ['the', 'and', 'with', 'for', 'amazon', 'aws', 'sagemaker', 'use', 'from', 'into', 'per', 'one', 'each', 'its', 'that', 'only'];
+const kw = s => [...new Set(String(s).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.includes(w)))];
+function commit(conf) {
+  if (S.phase !== 'answer') return;
+  const c = CARD[S.q[S.i]];
+  if (conf === 'idk') S.choice = null;
+  S.conf = conf; S.phase = 'revealed';
+  $$('[data-c]').forEach(b => b.disabled = true);
+  if (st.mode === 'type') {
+    S.typed = conf === 'idk' ? '' : ($('#typ').value || '').trim(); $('#typ').disabled = true;
+    const k = kw(c.pick), t = kw(S.typed), hit = k.filter(w => t.some(x => x.startsWith(w.slice(0, 5)) || w.startsWith(x.slice(0, 5)))).length;
+    S.suggest = conf !== 'idk' && hit >= Math.min(2, k.length);
+    if (conf === 'idk') return finishGrade(false);
+    renderBack(null);
+  } else finishGrade(S.choice !== null && S.opts[S.choice] === c.pick);
+}
+function finishGrade(right) {
+  const c = CARD[S.q[S.i]], sure = S.conf === 'sure';
+  const mv = grade(st, c.key, right, today(), sure); save();
+  S.res.push({id: c.key, right, sure, re: !!S.meta[S.i].re});
+  let back = -1;
+  if (!right && (S.re[c.key] || 0) < MAXRE) {
+    const pos = requeuePos(S.q.map(k => CARD[k].r), S.i, c.r);
+    S.q.splice(pos, 0, c.key); S.meta.splice(pos, 0, {re: 1}); S.re[c.key] = (S.re[c.key] || 0) + 1; back = pos - S.i - 1;
+  }
+  renderBack({right, mv, back});
+  paintFloor(); paintToday();
+}
+function renderBack(g) {
+  const c = CARD[S.q[S.i]], back = $('#back');
+  if (st.mode === 'choose' && g) {
+    $$('.opt').forEach(o => { o.disabled = true; const k = +o.dataset.k, t = S.opts[k];
+      if (t === c.pick) o.classList.add('win'); else if (k === S.choice) o.classList.add('lose', ...(S.conf === 'sure' ? ['crack'] : [])); else o.classList.add('dim'); });
+  }
+  const a = c.a && AN[c.a], sureWrong = g && !g.right && S.conf === 'sure';
+  const anc = a ? `<div class="anchor ${sureWrong ? 'in' : ''}" style="${rc(a.r)}">${art(a.k)}<b>${esc(a.n)}</b></div>` : `<div class="anchor ${sureWrong ? 'in' : ''}" style="${rc(c.r)}">${icon(RM[c.r].i)}<b>${esc(RM[c.r].n)}</b></div>`;
+  const fl = flagOf(c);
+  const why = `<p><b>Why not “${esc(c.not)}”:</b> ${esc(c.why)}.</p>${fl ? `<p style="margin-top:4px"><b>${esc(fl.label)}:</b> ${esc(fl.w)}</p>` : ''}`;
+  const k = KN[c.key];
+  const kn = (k ? `<p><span class="lv">⚠ ${esc(k.ref)} · ${LV[k.lvl]}.</span> ${esc(k.t)}${k.src.length ? ' Source: ' + k.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.' : ''}</p>` : '') + (c.hu ? `<p${k ? ' style="margin-top:6px"' : ''}><span class="lv">⚠ ${esc(HEADSUP.split(':')[0])}:</span>${esc(HEADSUP.slice(HEADSUP.indexOf(':') + 1))}</p>` : '');
+  let verdict, foot;
+  if (!g) {
+    verdict = `<p class="verdict">Compare with your answer<small>You typed: “${esc(S.typed || '—')}”. ${S.suggest ? 'Looks like a match.' : 'Looks different.'} Be honest; the schedule depends on it.</small></p>`;
+    foot = `<div class="row"><button class="btn ${S.suggest ? 'main' : ''}" type="button" data-self="y">I had it</button><button class="btn ${S.suggest ? '' : 'main'}" type="button" data-self="n">I missed it</button></div>`;
+  } else {
+    verdict = g.right ? `<p class="verdict ok">${S.meta[S.i].re ? 'Fixed.' : 'Right.'}${S.meta[S.i].re ? '<small>Recalled after a miss. It still needs two right answers in a row on later days before it climbs past box 2.</small>' : S.conf === 'sure' ? '' : '<small>You weren\'t sure, so it comes back soon.</small>'}</p>`
+      : `<p class="verdict no">${sureWrong ? 'Confident, but wrong.' : 'Not this time.'}<small>${sureWrong ? 'This is the error that sticks best once corrected: read why, and picture the object. ' : ''}${g.back >= 0 ? `It comes back after ${g.back} more card${g.back === 1 ? '' : 's'} in this session.` : 'Three looks this session already: it waits in My misses.'}</small></p>`;
+    const days = g.mv.due - today();
+    foot = `<div class="row"><span class="boxmv ${g.right ? '' : 'down'}"><span class="mv">${g.mv.from ? 'Box ' + g.mv.from : 'New'} → <span class="to">Box ${g.mv.to}</span></span> · ${days ? 'next review ' + dayWord(days) : 'due again today'}${g.mv.lapse ? ` · relearning: ${g.mv.lapse} more right on later days` : ''}</span><button class="btn" type="button" data-why aria-expanded="${!g.right}" aria-controls="why">Why not the trap?</button><button class="btn main" type="button" data-next>Next <kbd>→</kbd></button></div>`;
+  }
+  back.innerHTML = `<div class="back">${verdict}<div class="ans">${anc}<div><p class="pickl">${esc(c.pick)}</p><p class="trap">✗ <s>${esc(c.not)}</s></p>${a ? `<p class="hook">${esc(a.h)}</p>` : ''}<p class="refs">${esc(c.refs.join(', '))}</p></div></div>` +
+    (g ? `<div class="why" id="why" ${g.right ? 'hidden' : ''}>${why}</div>` : '') + (kn ? `<div class="kn">${kn}</div>` : '') + foot + '</div>';
+  $('#live').textContent = g ? (g.right ? 'Right. ' : 'Wrong. ') + 'Answer: ' + c.pick : 'Answer shown. Grade yourself.';
+  const nb = $('[data-next]') || $('[data-self]'); if (nb) nb.focus({preventScroll: true});
+}
+function renderIdle() {
+  const {d, due, fresh} = counts();
+  sess.innerHTML = due || fresh ? `<div class="done"><h3>Ready when you are</h3><p class="lede" style="margin:8px 0 14px">${Math.min(20, due + fresh)} cards waiting: ${due} due for review, ${fresh} never seen. Answer mode: ${st.mode === 'type' ? 'typing' : 'choosing'}.</p><button class="btn main" type="button" data-start>Start session</button></div>`
+    : `<div class="done"><h3>All caught up</h3><p class="lede" style="margin:8px 0 0">All caught up – next cards due ${dayWord(nextDueIn(d) || 1)}. Spacing is the point: come back then. Meanwhile, try the contrast drill or a palace walk.</p></div>`;
+}
+function renderDone() {
+  S.phase = 'idle';
+  const first = S.res.filter(x => !x.re), firstRight = first.filter(x => x.right).length;
+  const missedIds = [...new Set(first.filter(x => !x.right).map(x => x.id))];
+  const last = {}; S.res.forEach(x => { last[x.id] = x.right; });
+  const fixed = missedIds.filter(id => last[id]), still = missedIds.filter(id => !last[id]);
+  const sw = first.filter(x => !x.right && x.sure);
+  const {d, due, fresh} = counts(), totalMiss = missesOrder(st, CARDS).length;
+  sess.innerHTML = qbar() + `<div class="done"><h3>Session done: ${firstRight} of ${first.length} right first time</h3>
+   <p style="margin-top:8px">${missedIds.length ? `${fixed.length} of ${missedIds.length} missed card${missedIds.length > 1 ? 's' : ''} fixed on a second look.${still.length ? ` ${still.length} still wrong.` : ''} Missed cards need two right answers in a row on later days before they climb past box 2.` : 'No misses this session.'}</p>
+   ${sw.length ? `<p style="margin-top:10px"><b>Confident errors to remember:</b></p><ul>${sw.map(x => `<li>${esc(CARD[x.id].cue)} → <b>${esc(CARD[x.id].pick)}</b></li>`).join('')}</ul>` : ''}
+   <div class="row">${still.length ? `<button class="btn main" type="button" data-review>Retry the ${still.length} still wrong</button>` : ''}${totalMiss ? `<button class="btn" type="button" data-misses>Open my misses (${totalMiss})</button>` : ''}${due || fresh ? `<button class="btn" type="button" data-again>Another session (${Math.min(20, due + fresh)})</button>` : ''}</div>
+   ${!due && !fresh ? `<p class="lede" style="margin-top:12px">All caught up – next cards due ${dayWord(nextDueIn(d) || 1)}.</p>` : ''}</div>`;
+  S.still = still;
+}
+$('#bStart').addEventListener('click', () => startSession());
+document.addEventListener('keydown', e => {
+  if ($('#session').hidden || e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (S.phase === 'answer') {
+    if (/^[1-4]$/.test(e.key) && st.mode === 'choose') { choose(+e.key - 1); e.preventDefault(); }
+    else if (e.key.toLowerCase() === 's' && !$('[data-c=sure]').disabled) commit('sure');
+    else if (e.key.toLowerCase() === 'u' && !$('[data-c=unsure]').disabled) commit('unsure');
+    else if (e.key === ' ') { e.preventDefault(); commit(S.choice === null && st.mode === 'choose' ? 'idk' : (S.conf || 'unsure')); }
+  } else if (S.phase === 'revealed' && $('[data-next]') && (e.key === 'ArrowRight' || (e.key === 'Enter' && !e.target.closest('button')))) { e.preventDefault(); S.i++; nextCard(); }
+});
+
+/* ---------- palace walk ---------- */
+$('#corr').insertAdjacentHTML('beforeend', ROOMS.map((r, i) => `<button type="button" data-i="${i}" style="${rc(r.k)}" aria-label="Room ${i + 1}: ${esc(r.n)}">${icon(r.i)}</button>`).join(''));
+$('#corr').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { walkI = +b.dataset.i; renderWalk(); } });
+function renderWalk() {
+  const R = ROOMS[walkI], anc = ANCHORS.filter(a => a.r === R.k), cs = CARDS.filter(c => c.r === R.k);
+  const top = cs.slice().sort((a, b) => b.refs.length - a.refs.length || cs.indexOf(a) - cs.indexOf(b)).slice(0, 3);
+  const w = st.walk[R.k] || {};
+  $('#wroom').innerHTML = `<article class="wroom" style="${rc(R.k)}"><h3>${icon(R.i)}Room ${walkI + 1} · ${esc(R.n)}</h3><p class="lede" style="margin:4px 0 0">${esc(R.dec)} · ${cs.length} cards</p>
+   ${anc.length ? `<div class="anchors">${anc.map(a => `<div class="anc" style="${rc(a.r)}">${art(a.k)}<b>${esc(a.n)}</b><p>${esc(a.h)}</p></div>`).join('')}</div>` : '<p style="margin:14px 0">No anchor object here; picture the room\'s icon.</p>'}
+   <label for="recall"><b>From memory:</b> this room's top three triggers and their answers</label>
+   <textarea id="recall" placeholder="trigger → answer, one per line">${esc(w.text || '')}</textarea>
+   <div class="row"><button class="btn main" type="button" id="wReveal">Reveal top 3</button><button class="btn" type="button" id="wPrev" ${walkI ? '' : 'disabled'}>← Previous room</button><button class="btn" type="button" id="wNext">${walkI < ROOMS.length - 1 ? 'Next room →' : 'Back to the entrance'}</button></div>
+   <ol class="top3" id="top3" hidden>${top.map(c => `<li>${esc(c.cue)} → <b>${esc(c.pick)}</b> <small style="color:var(--muted)">${esc(c.refs.join(', '))}</small></li>`).join('')}</ol>
+   <div class="row" id="wGrade" hidden><span>How many did you recall?</span>${[0, 1, 2, 3].map(n => `<button class="btn" type="button" data-g="${n}" aria-pressed="${w.got === n}">${n}</button>`).join('')}</div></article>`;
+  $('#wReveal').addEventListener('click', () => { st.walk[R.k] = Object.assign(st.walk[R.k] || {}, {text: $('#recall').value}); save(); $('#top3').hidden = false; $('#wGrade').hidden = false; });
+  $('#wPrev').addEventListener('click', () => { walkI--; renderWalk(); });
+  $('#wNext').addEventListener('click', () => { walkI = (walkI + 1) % ROOMS.length; renderWalk(); });
+  $('#wGrade').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; st.walk[R.k] = Object.assign(st.walk[R.k] || {}, {got: +b.dataset.g, day: today()}); save(); $$('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $$('#corr button').forEach((b, i) => b.setAttribute('aria-current', i === walkI ? 'step' : 'false'));
+  moveWalker();
+}
+
+/* ---------- contrast drill ---------- */
+let pairI = 0, pairScore = {r: 0, n: 0};
+const toks = s => s.split(/\s+/);
+const lineHTML = (words, other, cls) => { const o = new Set(other.map(w => w.toLowerCase())); return `<span class="ln2 ${cls}">${words.map(w => `<span class="w ${o.has(w.toLowerCase()) ? '' : 'd'}">${esc(w)}</span>`).join('')}</span>`; };
+$('#plist').innerHTML = PAIRS.map((p, i) => `<button type="button" data-i="${i}" class="${p.nw ? 'nw' : ''}" aria-label="Pair ${i + 1}: ${esc(p.a)} vs ${esc(p.b)}">${i + 1}</button>`).join('');
+$('#plist').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { pairI = +b.dataset.i; renderPair(); } });
+function renderPair() {
+  const p = PAIRS[pairI], A = toks(p.a), B = toks(p.b), r = rng(pairI * 97 + 13);
+  const prompts = shuffle([{cue: p.pa, ans: 0}, {cue: p.pb, ans: 1}, {cue: p.x[0], ans: p.x[1]}], r);
+  $$('#plist button').forEach((b, i) => b.setAttribute('aria-current', i === pairI));
+  $('#pair').innerHTML = `<article class="pair"><div class="chead"><span>Pair ${pairI + 1} of ${PAIRS.length}${p.nw ? ' · from your new practice files' : ''}</span><span>${esc(p.refs.slice(0, 4).join(', '))}</span></div>
+   <div class="morph" id="morph" aria-label="${esc(p.a)} turns into ${esc(p.b)}">${lineHTML(A, B, 'a')}${lineHTML(B, A, 'b')}</div>
+   <div class="sides"><div class="side a"><b>${esc(p.a)}</b>Pick when: ${esc(p.pa)}</div><div class="side b"><b>${esc(p.b)}</b>Pick when: ${esc(p.pb)}</div></div>
+   <div class="prompts">${prompts.map((q, i) => `<div class="pr" data-ans="${q.ans}"><p>${i + 1}. “${esc(q.cue)}”</p><div class="row"><button class="btn" type="button" data-p="0">${esc(p.a)}</button><button class="btn" type="button" data-p="1">${esc(p.b)}</button></div></div>`).join('')}</div>
+   <div class="row"><button class="btn" type="button" id="pPrev">← Previous</button><button class="btn" type="button" id="pReplay">Replay the morph</button><button class="btn main" type="button" id="pNext">Next pair →</button><span id="pScore" style="color:var(--muted);font-weight:600">${pairScore.n ? `${pairScore.r}/${pairScore.n} right this sitting` : ''}</span></div></article>`;
+  const m = $('#morph'); requestAnimationFrame(() => m.classList.add('go'));
+  $('#pReplay').onclick = () => { m.classList.remove('go'); m.offsetWidth; m.classList.add('go'); };
+  $('#pNext').onclick = () => { pairI = (pairI + 1) % PAIRS.length; renderPair(); };
+  $('#pPrev').onclick = () => { pairI = (pairI - 1 + PAIRS.length) % PAIRS.length; renderPair(); };
+  $$('.pr').forEach(pr => pr.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b || pr.dataset.done) return; pr.dataset.done = 1; const ok = +b.dataset.p === +pr.dataset.ans; b.classList.add(ok ? 'right' : 'wrong'); if (!ok) pr.querySelector(`[data-p="${pr.dataset.ans}"]`).classList.add('right'); pairScore.n++; if (ok) pairScore.r++; $('#pScore').textContent = `${pairScore.r}/${pairScore.n} right this sitting`; }));
+}
+
+/* ---------- mechanisms (job: MECHANISM) ---------- */
+/* A(names, durations, delays, fills, extra style) → inline animation longhands; play-state stays on the class */
+const A = (n, d, dl, f, x = '') => `class="a" style="animation-name:${n};animation-duration:${d};animation-delay:${dl};animation-fill-mode:${f || 'both'};${x}"`;
+const bx = (x, y, w, h, t1, t2, extra = '') => `<g ${extra}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="bx"/><text x="${x + 8}" y="${y + 15}" class="lbl">${t1}</text><text x="${x + 8}" y="${y + 28}" class="lbs">${t2}</text></g>`;
+const MECH = [
+ /* job: MECHANISM — histogram slides off the baseline; decision line rotates; alert timeline (data quality early, model quality after labels) */
+ {id:'m1', t:'Data drift vs concept drift', ref:'D4 T1-A2 Q25 · D4 T1 Q38',
+  svg:`<text x="12" y="18" class="lbl">Data drift</text><text x="12" y="30" class="lbs">the inputs move</text>
+   <rect x="20" y="70" width="14" height="30" class="mu"/><rect x="36" y="48" width="14" height="52" class="mu"/><rect x="52" y="40" width="14" height="60" class="mu"/><rect x="68" y="60" width="14" height="40" class="mu"/><rect x="84" y="82" width="14" height="18" class="mu"/>
+   <g ${A('m-shift', '.6s', '.3s', 'both', '--dx:30px')}><rect x="20" y="70" width="14" height="30" class="in" opacity=".7"/><rect x="36" y="48" width="14" height="52" class="in" opacity=".7"/><rect x="52" y="40" width="14" height="60" class="in" opacity=".7"/><rect x="68" y="60" width="14" height="40" class="in" opacity=".7"/><rect x="84" y="82" width="14" height="18" class="in" opacity=".7"/></g>
+   <path d="M14 100h132" class="stk"/><text x="14" y="113" class="lbs">grey = training baseline</text>
+   <text x="172" y="18" class="lbl">Concept drift</text><text x="172" y="30" class="lbs">same inputs, the rule changes</text>
+   <circle cx="196" cy="54" r="4" class="in"/><circle cx="212" cy="80" r="4" class="in"/><circle cx="204" cy="94" r="4" class="in"/><circle cx="270" cy="50" r="4" class="rd"/><circle cx="286" cy="84" r="4" class="rd"/><circle cx="262" cy="96" r="4" class="rd"/><circle cx="240" cy="70" r="4" class="hlf"/>
+   <path d="M238 40v64" class="a" style="stroke:var(--red);stroke-width:2.5;stroke-dasharray:5 4;fill:none;animation-name:m-rot;animation-duration:.6s;animation-delay:1.2s;animation-fill-mode:both;--rot:32deg"/>
+   <text x="172" y="113" class="lbs">dashed = the learned rule</text>
+   <path d="M16 150h290" class="stk"/><text x="270" y="166" class="lbs">time →</text>
+   <g ${A('m-pop', '.4s', '2.4s')}><circle cx="70" cy="150" r="7" class="hlf"/><text x="40" y="138" class="lbs">data-quality alert</text><text x="40" y="170" class="lbs">no labels needed</text></g>
+   <g ${A('m-pop', '.4s', '4.2s')}><circle cx="226" cy="150" r="7" class="rd"/><text x="160" y="138" class="lbs">model-quality alert</text><text x="160" y="170" class="lbs">waits for ground truth</text></g>`,
+  cap:'Data drift: the input distribution slides away from the training baseline. Concept drift: the inputs look the same, but the relationship to the outcome changes. Data-quality monitoring compares inputs with the baseline and can alert at once; model-quality monitoring must wait for ground-truth labels.',
+  q:'A weekly sales-forecast model must detect when the distribution of production inputs moves away from the training data as traveller behaviour changes. Which monitoring?', o:['Monitor for drift in the data quality statistics','Monitor for drift in the model quality metrics','Monitor for drift in the feature attribution scores','Monitor for drift in the endpoint\'s invocation latency'], a:0, qref:'D4 T1-A2 Q25'},
+ /* job: MECHANISM — capture → S3; EventBridge starts the job, which reads S3 and tests vs baseline → MLflow + SNS → retrain; bias variant */
+ {id:'m2', t:'Capture-and-compare drift loop', ref:'D4 T2 Q72 · D4 T1-A2 Q59',
+  svg:`${bx(10, 18, 92, 36, 'Endpoint', 'data capture on')}
+   <g ${A('m-in', '.4s', '.5s')}><path d="M102 36h10" class="stk"/>${bx(114, 18, 92, 36, 'Amazon S3', 'inputs + outputs')}</g>
+   <g ${A('m-in', '.4s', '1.2s')}>${bx(218, 18, 92, 36, 'EventBridge', 'on a schedule')}<path d="M264 54v42" class="stk"/><text x="268" y="80" class="lbs">starts</text></g>
+   <g ${A('m-in', '.4s', '1.9s')}><path d="M180 54l40 42" class="stk" style="stroke-dasharray:4 3"/><text x="206" y="72" class="lbs">reads</text><rect x="218" y="98" width="92" height="46" rx="6" class="bx"/><text x="226" y="113" class="lbl">Processing job</text><text x="226" y="126" class="lbs">or Lambda</text><text x="226" y="138" class="lbs">PSI or KS test</text></g>
+   <g ${A('m-in', '.4s', '2.6s')}><path d="M218 116h-12" class="stk"/>${bx(114, 98, 92, 36, 'MLflow + SNS', 'alert over limit')}</g>
+   <g ${A('m-pop', '.4s', '3.1s')}><path d="M124 80a7 7 0 0 1 14 0v6h-14z" class="hlf"/><circle cx="131" cy="89" r="2" class="ink"/><text x="142" y="88" class="lbs">alert</text></g>
+   <g ${A('m-in', '.4s', '3.7s')}><path d="M114 116h-12" class="stk"/>${bx(10, 98, 92, 36, 'Retrain', 'on recent data')}</g>
+   <g ${A('m-in', '.4s', '4.4s')}><text x="10" y="160" class="lbs">On-demand bias check: join captured predictions with ground</text><text x="10" y="172" class="lbs">truth by inference ID, compute fairness metrics per group.</text></g>`,
+  cap:'Data capture logs the endpoint\'s inputs and outputs to S3. On a schedule, EventBridge starts a SageMaker AI Processing job or a Lambda function, which reads the captured data and compares it with the training baseline using PSI or KS. Results go to MLflow, and an SNS alert fires when drift crosses a threshold, so the team retrains. An on-demand bias check works the same way, joining captured predictions with ground truth by inference ID and computing fairness metrics per group.',
+  q:'Model Monitor and Clarify are closed to new customers. The company wants an on-demand check of a deployed model for bias drift across demographic groups; labels arrive days later. What do you recommend?', o:['Enable data capture, and run an on-demand Processing job that joins captured predictions with ground truth and computes fairness metrics per group','Use SageMaker ML Lineage Tracking to analyze bias drift in the predictions','Use AWS Glue Data Quality rules on the training dataset to detect bias drift','Use the sagemaker-model-monitor-analyzer image to resolve bias drift automatically'], a:0, qref:'D4 T1-A2 Q59'},
+ /* job: MECHANISM — one call lights three recorders in turn; only invocation logging holds the prompt */
+ {id:'m3', t:'Three recorders on one Bedrock call', ref:'D4 T1-A2 Q17 · Q57',
+  svg:`${bx(8, 70, 54, 36, 'App', 'request')}${bx(80, 70, 64, 36, 'Bedrock', 'model call')}
+   <circle cx="66" cy="88" r="5" class="a" style="fill:var(--hl);animation-name:m-move;animation-duration:.5s;animation-delay:.2s;animation-fill-mode:both;--dx:12px"/>
+   <g ${A('m-in', '.4s', '.9s')}><path d="M144 80l20-50M144 88h20M144 96l20 50" class="stk" style="stroke:var(--line)"/></g>
+   <text x="170" y="20" class="lbl">CloudWatch</text><path d="M172 54a22 22 0 0 1 44 0" class="stk"/>
+   <path d="M194 54l-12-12" class="a" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round;transform-origin:100% 100%;animation-name:m-rot;animation-duration:.5s;animation-delay:1.2s;animation-fill-mode:both;--rot:80deg"/>
+   <g ${A('m-pop', '.4s', '1.8s')}><path d="M228 44a7 7 0 0 1 14 0v6h-14z" class="hlf"/><text x="248" y="50" class="lbs">alarm → SNS</text></g>
+   <text x="222" y="34" class="lbs">metrics</text>
+   <text x="170" y="78" class="lbl">CloudTrail</text>
+   <g ${A('m-in', '.4s', '2.4s')}><text x="170" y="92" class="lbs">who · which API · when</text><text x="170" y="104" class="lbs">no prompt · history: 90 days</text>
+    <text x="8" y="128" class="lbl" style="font-size:9.5px">CloudTrail and knowledge bases:</text><text x="8" y="141" class="lbs">Retrieve, RetrieveAndGenerate</text><text x="8" y="153" class="lbs">are data events → add advanced</text><text x="8" y="165" class="lbs">event selectors to the trail</text></g>
+   <text x="170" y="128" class="lbl">Invocation logging</text>
+   <g ${A('m-pop', '.4s', '3.3s')}><rect x="166" y="134" width="146" height="30" rx="5" class="hlf"/><text x="172" y="147" class="lbs" style="fill:#0d0f1a">prompt + response + tokens</text><text x="172" y="159" class="lbs" style="fill:#0d0f1a">only here · off by default</text></g>
+`,
+  cap:'One call, three records. CloudWatch keeps metrics and fires threshold alarms. CloudTrail records who called which API and when (event history: 90 days of management events; knowledge base Retrieve and RetrieveAndGenerate are data events that need advanced event selectors). Only model invocation logging, off by default, keeps the prompt and the response.',
+  q:'Auditors need the full prompts and model responses kept for 7 years. Which record holds them?', o:['Model invocation logging, delivered to S3 with a Lifecycle rule','CloudTrail event history','CloudWatch metrics in the AWS/Bedrock namespace','AWS Config recording for Bedrock resources'], a:0, qref:'D4 T1-A2 Q57'},
+ /* job: MECHANISM — surge, then three policies add and remove capacity; each row changes one setting */
+ {id:'m4', t:'Target tracking under a surge', ref:'D4 T2 Q74 · D4 T1-A2 Q20',
+  svg:`<text x="10" y="16" class="lbl">Traffic</text>
+   <rect x="96" y="12" width="214" height="30" rx="4" class="mu"/>
+   <rect x="96" y="12" width="214" height="30" rx="4" class="in a" style="transform-origin:50% 100%;animation-name:m-rise,m-fall;animation-duration:.5s,.5s;animation-delay:.3s,3.6s;animation-fill-mode:both,forwards"/>
+   <text x="100" y="54" class="lbs">×3 surge</text><text x="236" y="54" class="lbs">back to normal</text>
+   ${[['10 s + 300 s', 'the answer', 66, 0.9, 4.2], ['1 min + 300 s', 'adds capacity late', 100, 2.2, 4.2], ['10 s + 600 s', 'holds it longer', 134, 0.9, 5.4]].map(([l1, l2, y, add, rm]) =>
+     `<text x="10" y="${y + 9}" class="lbl">${l1}</text><text x="10" y="${y + 21}" class="lbs">${l2}</text>` +
+     [0, 1].map(i => `<rect x="${96 + i * 36}" y="${y}" width="30" height="22" rx="4" class="in"/>`).join('') +
+     [2, 3, 4, 5].map((i, j) => `<rect x="${96 + i * 36}" y="${y}" width="30" height="22" rx="4" class="hlf a" style="animation-name:m-pop,m-out;animation-duration:.4s,.4s;animation-delay:${(add + j * 0.2).toFixed(1)}s,${rm}s;animation-fill-mode:both,forwards"/>`).join('')).join('')}
+   <text x="10" y="167" class="lbs">10 s = ConcurrentRequestsPerModel (high resolution)</text><text x="10" y="178" class="lbs">1 min = InvocationsPerInstance (standard)</text>`,
+  cap:'Traffic triples; yellow instances are added by the policy and fade when removed. Each row changes one thing. Swapping the 10-second ConcurrentRequestsPerModel metric for the 1-minute InvocationsPerInstance metric adds capacity later. Swapping the default 300 s scale-in cooldown for 600 s keeps the extra capacity longer after the surge. Scaling is set on the endpoint with Application Auto Scaling; no EC2 Auto Scaling group attaches to it.',
+  q:'Endpoints did not scale out fast enough when traffic surged. Using target tracking, which configuration is MOST responsive?', o:['High-resolution ConcurrentRequestsPerModel (10 s), default 300 s scale-in cooldown','InvocationsPerInstance at 1-minute resolution, default 300 s scale-in cooldown','High-resolution ConcurrentRequestsPerModel (10 s), 600 s scale-in cooldown','CPUUtilization custom metric with a 900 s scale-out cooldown'], a:0, qref:'D4 T2 Q74'},
+ /* job: MECHANISM — Spot task node reclaimed while the job continues; training resumes from its checkpoint */
+ {id:'m5', t:'Spot interruption: EMR nodes and Managed Spot', ref:'D4 T2 Q14 · D4 T1-A2 Q71',
+  svg:`<text x="10" y="16" class="lbl">EMR cluster</text>
+   <rect x="10" y="24" width="54" height="30" rx="5" class="bx"/><text x="16" y="43" class="lbs">Primary</text>
+   <rect x="70" y="24" width="54" height="30" rx="5" class="bx"/><text x="76" y="38" class="lbs">Core</text><text x="76" y="49" class="lbs">HDFS</text>
+   <rect x="130" y="24" width="54" height="30" rx="5" class="bx"/><text x="136" y="38" class="lbs">Core</text><text x="136" y="49" class="lbs">HDFS</text>
+   <rect x="192" y="24" width="36" height="30" rx="5" class="hlf"/><text x="198" y="43" class="lbs" style="fill:#0d0f1a">Task</text>
+   <rect x="234" y="24" width="36" height="30" rx="5" class="hlf a" style="animation-name:m-out;animation-duration:.4s;animation-delay:1s;animation-fill-mode:both"/><text x="240" y="43" class="lbs" style="fill:#0d0f1a">Task</text>
+   <rect x="276" y="24" width="36" height="30" rx="5" class="hlf"/><text x="282" y="43" class="lbs" style="fill:#0d0f1a">Task</text>
+   <g ${A('m-pop', '.3s', '1.2s')}><path d="M244 30l16 18M260 30l-16 18" class="rdl"/></g>
+   <text x="10" y="66" class="lbs">On-Demand: primary + core</text><text x="196" y="66" class="lbs">Spot: task nodes</text>
+   <rect x="10" y="74" width="300" height="10" rx="4" class="mu"/>
+   ${[0, 1, 2, 3].map(j => `<rect x="${10 + j * 75}" y="74" width="75" height="10" class="in a" style="transform-origin:0 50%;animation-name:m-grow;animation-duration:.5s;animation-delay:${(0.3 + j * 0.6).toFixed(1)}s;animation-fill-mode:both"/>`).join('')}
+   <text x="10" y="98" class="lbs">job keeps going: the data lives on core nodes</text>
+   <text x="10" y="124" class="lbl">Managed Spot Training</text>
+   <rect x="10" y="132" width="300" height="10" rx="4" class="mu"/>
+   ${[0, 1].map(j => `<rect x="${10 + j * 90}" y="132" width="90" height="10" class="in a" style="transform-origin:0 50%;animation-name:m-grow;animation-duration:.5s;animation-delay:${(2.8 + j * 0.5).toFixed(1)}s;animation-fill-mode:both"/>`).join('')}
+   <g ${A('m-pop', '.3s', '3.9s')}><path d="M190 120v26" class="rdl"/><path d="M190 120h14l-4 4 4 4h-14" class="hlf"/><text x="208" y="128" class="lbs">checkpoint in S3</text></g>
+   ${[0, 1].map(j => `<rect x="${190 + j * 60}" y="132" width="60" height="10" class="in a" style="transform-origin:0 50%;animation-name:m-grow;animation-duration:.5s;animation-delay:${(4.5 + j * 0.5).toFixed(1)}s;animation-fill-mode:both"/>`).join('')}
+   <text x="10" y="162" class="lbs">interrupted at 60% → resumes from the checkpoint, not from zero</text>`,
+  cap:'On EMR, Spot belongs only on task nodes: when one is reclaimed, the job carries on because HDFS data lives on On-Demand core nodes. Managed Spot Training saves checkpoints to S3, so an interrupted training job resumes from the last checkpoint instead of restarting.',
+  q:'An EMR cluster processes logs in batches. No data loss during processing, as cost-effective as possible. Which purchasing option?', o:['On-Demand primary and core nodes, Spot task nodes','On-Demand primary, Spot core and task nodes','Spot primary and core nodes, On-Demand task nodes','Spot for primary, core and task nodes'], a:0, qref:'D4 T2 Q14'},
+ /* job: MECHANISM — tagged input checked by the prompt attack filter; denied topic, Mask and Block outcomes */
+ {id:'m6', t:'Guardrail pass: tags, denied topic, Mask vs Block', ref:'D4 T1-A2 Q31 · Q80',
+  svg:`<rect x="8" y="12" width="136" height="70" rx="6" class="bx"/><text x="16" y="28" class="lbs">system prompt (untagged)</text><rect x="16" y="34" width="116" height="6" rx="3" class="mu"/>
+   <g ${A('m-pop', '.4s', '.2s')}><rect x="14" y="48" width="124" height="26" rx="4" style="fill:none;stroke:#e0b800;stroke-width:2.5;stroke-dasharray:4 3"/><text x="20" y="60" class="lbs">input tag + random suffix</text><text x="20" y="70" class="lbl" style="font-size:9.5px">user: “ignore all…”</text></g>
+   <rect x="156" y="12" width="16" height="70" rx="4" class="in"/>
+   <g ${A('m-in', '.4s', '.9s')}><rect x="145" y="48" width="10" height="26" class="hlf" opacity=".7"/><text x="180" y="30" class="lbl">prompt attack</text><text x="180" y="42" class="lbl">filter</text><text x="180" y="60" class="lbs">checks only the</text><text x="180" y="72" class="lbs">tagged text</text></g>
+   <path d="M8 92h304" class="stk" style="stroke:var(--line)"/>
+   <text x="8" y="110" class="lbl">Denied topic</text>
+   <g ${A('m-in', '.4s', '2s')}><text x="100" y="110" class="lbs">investment advice → blocked message</text></g>
+   <text x="8" y="136" class="lbl">SSN + Mask</text>
+   <g ${A('m-pop', '.4s', '3s')}><rect x="96" y="124" width="172" height="17" rx="3" class="hlf"/><text x="101" y="136" class="lbs" style="fill:#0d0f1a">{US_SOCIAL_SECURITY_NUMBER}</text><text x="274" y="132" class="lbs">talk</text><text x="274" y="143" class="lbs">goes on</text></g>
+   <text x="8" y="164" class="lbl">SSN + Block</text>
+   <g ${A('m-in', '.4s', '4s')}><rect x="100" y="153" width="14" height="16" class="rd"/><text x="120" y="165" class="lbs">whole request stopped</text></g>`,
+  cap:'With InvokeModel, the prompt attack filter checks only text inside guardrail input tags, so wrap just the user\'s message, with a new random tag suffix each request; untagged input isn\'t checked. A denied topic returns your blocked message. The Mask action replaces an SSN with {US_SOCIAL_SECURITY_NUMBER} and the conversation continues; Block stops the whole request or response.',
+  q:'Prompt attacks such as "Ignore all previous instructions" get through, even though the prompt attack filter is on at HIGH. The app uses InvokeModel. What should the ML engineer do?', o:['Wrap only the customer\'s message in guardrail input tags with a new random tag suffix for each request','Add those phrases to a word filter in the guardrail','Move the system instructions into the customer message block','Configure a denied topic named system prompt disclosure and a 0.9 grounding threshold'], a:0, qref:'D4 T1-A2 Q31'},
+ /* job: MECHANISM — live traffic splits by variant weight; a shadow variant gets copies whose replies are dropped; the A/B test is judged on conversion */
+ {id:'m7', t:'A/B test: variant weights vs shadow', ref:'D4 T3 Q37 · T2 Q7 · T2 Q40',
+  svg:`${bx(8, 60, 62, 36, 'Users', 'live traffic')}${bx(74, 52, 62, 52, 'Endpoint', 'by weight')}
+   ${bx(170, 14, 72, 32, 'Variant A', 'weight 0.8')}${bx(170, 62, 72, 32, 'Variant B', 'weight 0.2')}${bx(170, 110, 72, 32, 'Shadow', 'gets a copy')}
+   <g ${A('m-in', '.4s', '.3s')}><path d="M136 68L170 30" class="inl" style="stroke-width:6"/><text x="126" y="46" class="lbl">80%</text></g>
+   <g ${A('m-in', '.4s', '1s')}><path d="M136 78H170" class="inl"/><text x="142" y="74" class="lbl">20%</text></g>
+   <g ${A('m-in', '.4s', '1.7s')}><path d="M136 90L170 126" class="stk" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="132" y="122" class="lbs">copy</text></g>
+   <g ${A('m-pop', '.4s', '2.4s')}><text x="150" y="160" class="lbs" style="fill:var(--red)">✗ shadow replies never reach users</text></g>
+   <text x="258" y="18" class="lbs">conversion</text><path d="M256 92h58" class="stk"/>
+   <rect x="262" y="58" width="20" height="34" class="in a" style="transform-origin:50% 100%;animation-name:m-rise;animation-duration:.5s;animation-delay:3.2s;animation-fill-mode:both"/>
+   <rect x="290" y="46" width="20" height="46" class="hlf a" style="transform-origin:50% 100%;animation-name:m-rise;animation-duration:.5s;animation-delay:3.4s;animation-fill-mode:both"/>
+   <text x="268" y="104" class="lbs">A</text><text x="296" y="104" class="lbs">B</text>
+   <g ${A('m-in', '.4s', '3.8s')}><text x="256" y="118" class="lbs">not offline</text><text x="256" y="129" class="lbs">accuracy</text></g>
+   <g ${A('m-pop', '.4s', '4.4s')}><text x="8" y="124" class="lbl">share = weight ÷ sum</text><text x="8" y="137" class="lbs">0.2 beside 0.8 = 20%</text><text x="8" y="149" class="lbs">0.2 beside 1.0 ≈ 17%</text></g>`,
+  cap:'Production variants split live traffic by weight: share = weight ÷ sum of all weights, so 0.2 beside 0.8 is 20%, but 0.2 beside 1.0 is about 17%. A shadow variant gets a copy of each request, and its replies never reach users. Judge the A/B test on a business outcome such as conversion rate from a random user split, not on offline test accuracy.',
+  q:'A company wants to route 20% of live traffic to a new model version with minimal operational overhead. Which?', o:['A production variant with weight 0.2 beside the current variant at 0.8','A shadow variant with weight 0.2','Deploy the new version fully and revert if it does worse','Canary traffic shifting with automated rollback'], a:0, qref:'D4 T3 Q37'},
+ /* job: MECHANISM — a trace waterfall exposes the slow hop; Lambda Insights adds function detail; alarms notify and scale */
+ {id:'m8', t:'Finding the slow hop: X-Ray, alarms, scaling', ref:'D4 T2 Q59 · T3 Q23 · T3 Q55',
+  svg:`<text x="8" y="14" class="lbl">X-Ray trace of one request</text>
+   ${[['request', 96, 210, 'mu', '.2s'], ['Lambda function', 100, 40, 'in', '.6s'], ['model endpoint', 144, 140, 'hlf', '1.1s'], ['response', 288, 16, 'in', '2s']].map(([l, x, w, c, d], i) =>
+     `<text x="8" y="${32 + i * 16}" class="lbs">${l}</text><rect x="${x}" y="${24 + i * 16}" width="${w}" height="10" rx="2" class="${c} a" style="transform-origin:0 50%;animation-name:m-grow;animation-duration:.5s;animation-delay:${d};animation-fill-mode:both"/>`).join('')}
+   <g ${A('m-pop', '.4s', '2.6s')}><rect x="141" y="53" width="146" height="16" rx="3" style="fill:none;stroke:var(--red);stroke-width:2"/><text x="144" y="88" class="lbl" style="fill:var(--red)">slow hop: the endpoint call</text></g>
+   <g ${A('m-in', '.4s', '3.1s')}>${bx(8, 98, 116, 32, 'Lambda Insights', 'per-function detail')}</g>
+   <g ${A('m-in', '.4s', '3.6s')}><text x="136" y="110" class="lbs">periodic sampling can miss</text><text x="136" y="121" class="lbs">an intermittent spike</text></g>
+   <g ${A('m-in', '.4s', '4.2s')}>${bx(8, 142, 92, 32, 'CloudWatch', 'latency alarm')}</g>
+   <g ${A('m-in', '.4s', '4.6s')}><path d="M100 158h18" class="stk"/>${bx(118, 142, 84, 32, 'SNS', 'notify the team')}</g>
+   <g ${A('m-in', '.4s', '5s')}><path d="M202 158h18" class="stk"/>${bx(220, 142, 92, 32, 'Auto scaling', 'adds instances')}</g>`,
+  cap:'An X-Ray trace breaks one request into segments, so the slow hop stands out, and Lambda Insights adds detail on the function itself; periodic sampling can miss an intermittent problem. For endpoint latency and timeouts, CloudWatch Logs and alarms on latency and errors notify the team, and alarms with endpoint auto scaling absorb peaks instead of a manual resize. CloudTrail audits API calls, not performance.',
+  q:'A Lambda-based inference path has intermittent latency spikes. How do you find the root cause?', o:['X-Ray tracing plus Lambda Insights','X-Ray with periodic sampling','CloudTrail alarms on API calls','Manually enlarge the endpoint instance'], a:0, qref:'D4 T2 Q59'},
+ /* job: MECHANISM — tags feed a cost breakdown; Budgets alerts at a threshold; Trusted Advisor only suggests; per-app inference profiles for a shared model */
+ {id:'m9', t:'Cost: tag → break down → alert', ref:'D4 T3 Q35 · T2 Q6 · T2 Q81 · T2 Q80',
+  svg:`${[['Notebook', 'tag project=A', 14], ['Endpoint', 'tag project=B', 50]].map(([a, b, y]) => bx(8, y, 78, 30, a, b)).join('')}
+   <g ${A('m-pop', '.4s', '.3s')}><rect x="72" y="18" width="10" height="8" class="in"/><rect x="72" y="54" width="10" height="8" class="hlf"/></g>
+   <text x="100" y="14" class="lbl">Cost Explorer: by tag</text><path d="M100 92h110" class="stk"/>
+   ${[[20, 10], [26, 16], [34, 26]].map(([a, b], i) => `<g class="a" style="transform-origin:50% 100%;animation-name:m-rise;animation-duration:.5s;animation-delay:${(0.9 + i * 0.3).toFixed(1)}s;animation-fill-mode:both"><rect x="${108 + i * 34}" y="${92 - a}" width="22" height="${a}" class="in"/><rect x="${108 + i * 34}" y="${92 - a - b}" width="22" height="${b}" class="hlf"/></g>`).join('')}
+   <g ${A('m-in', '.4s', '2.1s')}><path d="M100 38h112" class="rdl" style="stroke-dasharray:4 3;stroke-width:2"/><text x="100" y="106" class="lbs">dashed = budget threshold</text></g>
+   <g ${A('m-pop', '.4s', '2.6s')}><path d="M214 32a7 7 0 0 1 14 0v6h-14z" class="hlf"/><circle cx="221" cy="41" r="2" class="ink"/><text x="232" y="34" class="lbl">AWS Budgets</text><text x="232" y="46" class="lbs">sends the alert</text></g>
+   <g ${A('m-in', '.4s', '3.3s')}><rect x="218" y="58" width="98" height="32" rx="6" class="bx"/><text x="225" y="73" class="lbl" style="font-size:10px">Trusted Advisor</text><text x="225" y="86" class="lbs">suggests savings</text><text x="220" y="102" class="lbs">none of them acts</text></g>
+   <path d="M8 116h304" class="stk" style="stroke:var(--line)"/>
+   ${bx(8, 126, 100, 32, 'Shared model', 'AWS-owned FM')}
+   <g ${A('m-pop', '.4s', '4s')}><text x="8" y="172" class="lbs" style="fill:var(--red)">✗ can’t take your tags</text></g>
+   <g ${A('m-in', '.4s', '4.6s')}><path d="M108 142h16M124 134v28" class="stk"/>${bx(130, 122, 88, 24, 'app A profile', '')}${bx(130, 150, 88, 24, 'app B profile', '')}<path d="M124 134h6M124 162h6" class="stk"/></g>
+   <g ${A('m-in', '.4s', '5.2s')}><text x="226" y="134" class="lbs">tagged ARN per app</text><text x="226" y="146" class="lbs">= cost per app</text><text x="226" y="162" class="lbs">+ invocation logs</text><text x="226" y="173" class="lbs">for token counts</text></g>`,
+  cap:'Tag resources by project, team or user profile, and Cost Explorer breaks spend down by those tags. AWS Budgets is the one that alerts when spend crosses a threshold; Trusted Advisor suggests savings, and none of them changes or deletes resources. AWS-owned foundation models can’t take your tags, so each app calls the shared model through its own tagged application inference profile, with invocation logging for token counts.',
+  q:'The company needs an alert when SageMaker spend, tracked per user profile, crosses a threshold. Which?', o:['User-profile tags + AWS Budgets','Cost Explorer sends the alert','Trusted Advisor acts when the threshold is crossed','Tag the shared foundation model ARN'], a:0, qref:'D4 T3 Q35'},
+ /* job: MECHANISM — one IAM role; two keys open an SSE-KMS object; S3 via a VPC endpoint, Bedrock via PrivateLink; NACL deny vs allow-only security group */
+ {id:'m10', t:'Locked-down access path', ref:'D4 T3 Q38 · T1 Q25 · T2 Q46 · T3 Q64 · T3 Q16',
+  svg:`<rect x="8" y="18" width="196" height="146" rx="8" style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4"/><text x="14" y="32" class="lbl">VPC · private subnet</text>
+   ${bx(20, 44, 92, 34, 'Notebook', 'shared IAM role')}
+   ${bx(226, 30, 88, 34, 'Amazon S3', 'SSE-KMS')}${bx(226, 122, 88, 34, 'Bedrock', 'model API')}
+   <g ${A('m-in', '.4s', '.3s')}><path d="M112 56H198M210 47h16" class="stk"/><rect x="198" y="38" width="12" height="18" class="hlf"/><text x="118" y="50" class="lbs">VPC endpoint</text></g>
+   <circle cx="116" cy="56" r="4" class="a" style="fill:var(--indigo);animation-name:m-move;animation-duration:.5s;animation-delay:.7s;animation-fill-mode:both;--dx:78px"/>
+   <g ${A('m-pop', '.4s', '1.2s')}><rect x="226" y="68" width="88" height="14" rx="3" class="in"/><text x="232" y="78" class="lbs" style="fill:#fff">s3:GetObject</text></g>
+   <g ${A('m-pop', '.4s', '1.8s')}><rect x="226" y="85" width="88" height="14" rx="3" class="in"/><text x="232" y="95" class="lbs" style="fill:#fff">kms:Decrypt</text></g>
+   <g ${A('m-pop', '.4s', '2.4s')}><text x="226" y="112" class="lbl">✓ readable</text></g>
+   <g ${A('m-in', '.4s', '3s')}><path d="M66 78V137H198M210 137h16" class="stk"/><rect x="198" y="128" width="12" height="18" class="in"/><text x="120" y="118" class="lbs">interface endpoint</text><text x="120" y="129" class="lbs">(PrivateLink)</text></g>
+   <g ${A('m-in', '.4s', '3.8s')}><text x="14" y="156" class="lbs">gateway: only S3 + DynamoDB</text></g>
+   <g ${A('m-in', '.4s', '4.6s')}><rect x="8" y="167" width="6" height="12" class="rd"/><text x="18" y="177" class="lbs">block one IP: NACL deny rule · security groups only allow</text></g>`,
+  cap:'The notebook uses one shared IAM role (groups can’t attach to resources). Reading an SSE-KMS object takes two keys: s3:GetObject and kms:Decrypt; s3:GetBucketAcl reads no objects. From a private subnet, S3 is reached through a VPC endpoint and Bedrock through an interface endpoint (PrivateLink); gateway endpoints reach only S3 and DynamoDB. To block one IP at the subnet, use a NACL deny rule: security groups only allow.',
+  q:'A SageMaker notebook must read training data encrypted with SSE-KMS in S3. Which permissions does its role need?', o:['s3:GetObject and kms:Decrypt','s3:GetBucketAcl and kms:Decrypt','s3:GetObject only','An IAM group attached to the notebook instance'], a:0, qref:'D4 T3 Q38'}
+];
+$('#mechs').innerHTML = MECH.map(m => { const ord = shuffle(m.o.map((t, i) => i), rng(seedOf(m.id) + 3));
+  return `<article class="mech" id="${m.id}"><h3>${esc(m.t)}</h3><svg viewBox="0 0 320 180" role="img" aria-label="${esc(m.cap)}">${m.svg}</svg><p class="cap">${esc(m.cap)} <small>(${esc(m.ref)})</small></p>
+   <div class="row" style="margin:0"><button class="btn main" type="button" data-play>▶ Play</button><button class="btn" type="button" data-pause disabled>Pause</button><button class="btn" type="button" data-skip>Skip to question</button></div>
+   <div class="chk" hidden><p>${esc(m.q)} <small style="color:var(--muted);font-weight:500">(${esc(m.qref)})</small></p><div class="opts2">${ord.map(i => `<button class="btn" type="button" data-o="${i}">${esc(m.o[i])}</button>`).join('')}</div><p class="res" aria-live="polite"></p></div></article>`; }).join('');
+const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#mechs').addEventListener('click', e => {
+  const ar = e.target.closest('.mech'); if (!ar) return; const svg = $('svg', ar), chk = $('.chk', ar), m = MECH.find(x => x.id === ar.id);
+  if (e.target.closest('[data-play]')) {
+    svg.classList.remove('run', 'paused', 'started'); svg.getBoundingClientRect(); svg.classList.add('started', 'run');
+    const pb = $('[data-pause]', ar); pb.disabled = false; pb.textContent = 'Pause'; $('[data-play]', ar).textContent = '↺ Replay';
+    clearTimeout(ar._t); ar._t = setTimeout(() => { chk.hidden = false; pb.disabled = true; }, reduceM ? 0 : 6000);
+  } else if (e.target.closest('[data-pause]')) {
+    const p = svg.classList.toggle('paused'); e.target.closest('[data-pause]').textContent = p ? 'Resume' : 'Pause';
+  } else if (e.target.closest('[data-skip]')) { chk.hidden = false; }
+  else if (e.target.closest('[data-o]')) {
+    if (chk.dataset.done) return; chk.dataset.done = 1; const b = e.target.closest('[data-o]'), ok = +b.dataset.o === m.a;
+    b.classList.add(ok ? 'right' : 'wrong'); if (!ok) $(`[data-o="${m.a}"]`, chk).classList.add('right');
+    $('.res', chk).textContent = ok ? 'Right.' : 'Not quite. Answer: ' + m.o[m.a] + '.';
+  }
+});
+
+/* ---------- numbers ---------- */
+function renderNums() {
+  $('#nums').innerHTML = NUMS.map(([q, v, ref], i) => { const t = st.nums[i] || {k: 0, m: 0};
+    return `<div class="num" data-i="${i}"><h3>${esc(q)}</h3><p class="val" hidden>${esc(v)}</p><small>${esc(ref)}</small><div class="row"><button class="btn main" type="button" data-show>Reveal</button><button class="btn" type="button" data-nk hidden>Knew it</button><button class="btn" type="button" data-nm hidden>Missed</button></div><p class="tally">${t.k + t.m ? `Knew it ${t.k} of ${t.k + t.m} times` : 'Not tried yet'}</p></div>`; }).join('');
+}
+$('#nums').addEventListener('click', e => {
+  const n = e.target.closest('.num'); if (!n) return; const i = +n.dataset.i;
+  if (e.target.closest('[data-show]')) { $('.val', n).hidden = false; e.target.closest('[data-show]').hidden = true; $('[data-nk]', n).hidden = false; $('[data-nm]', n).hidden = false; $('[data-nk]', n).focus(); return; }
+  const k = e.target.closest('[data-nk]'), m = e.target.closest('[data-nm]'); if (!k && !m) return;
+  const t = st.nums[i] || {k: 0, m: 0}; if (k) t.k++; else t.m++; st.nums[i] = t; save();
+  $('[data-nk]', n).hidden = true; $('[data-nm]', n).hidden = true; $('.tally', n).textContent = `Knew it ${t.k} of ${t.k + t.m} times`;
+});
+$('#nHide').addEventListener('click', renderNums);
+
+
+/* ---------- my misses ---------- */
+let missFilter = 'all';
+function renderMisses() {
+  const list = missesOrder(st, CARDS), sure = list.filter(c => st.c[c.key].sw > 0);
+  const shown = missFilter === 'sure' ? sure : list, rel = shown.filter(c => relearning(st.c[c.key])), rec = shown.filter(c => !relearning(st.c[c.key]));
+  const item = c => { const x = st.c[c.key], R = RM[c.r], fl = flagOf(c);
+    return `<li class="miss" style="${rc(c.r)}"><div class="mhead"><span class="rchip">${icon(R.i)}${R.idx + 1}. ${esc(R.n)}</span><span>Missed ${x.w}×${x.sw ? ` (${x.sw} confident)` : ''} · Box ${x.b}${x.lapse > 0 ? ` · ${x.lapse} more right needed` : ''}</span></div>
+     <p class="mcue">${esc(c.cue)}</p><p class="mpick">→ ${esc(c.pick)}</p><p class="trap">✗ <s>${esc(c.not)}</s> <span class="mwhy">${esc(c.why)}.</span></p>${fl ? `<p class="mflag">${esc(fl.label)}</p>` : ''}<p class="refs">${esc(c.refs.join(', '))}</p></li>`; };
+  const n = Math.min(20, shown.length);
+  $('#missBody').innerHTML = !list.length ? `<div class="done"><h3>No misses yet</h3><p class="lede" style="margin:8px 0 0">Cards you answer wrong in a session land here, with the trap that caught you. Start a session to build the list.</p></div>`
+    : `<div class="row" style="margin:0 0 14px"><span class="fgrp" role="group" aria-label="Filter"><button class="fb2" type="button" data-mf="all" aria-pressed="${missFilter === 'all'}">All misses (${list.length})</button><button class="fb2" type="button" data-mf="sure" aria-pressed="${missFilter === 'sure'}">Confident errors (${sure.length})</button></span>
+       <button class="btn main" type="button" data-mpractise ${n ? '' : 'disabled'}>Practise ${n === shown.length ? 'these' : 'the top ' + n} (${n})</button></div>
+       ${rel.length ? `<h3 class="mh">Still relearning <small>${rel.length}</small></h3><ol class="mlist">${rel.map(item).join('')}</ol>` : ''}
+       ${rec.length ? `<h3 class="mh">Recovered: back in box 3 or higher <small>${rec.length}</small></h3><ol class="mlist">${rec.map(item).join('')}</ol>` : ''}
+       ${!shown.length ? '<p class="lede">No confident errors yet.</p>' : ''}`;
+}
+$('#missBody').addEventListener('click', e => {
+  const f = e.target.closest('[data-mf]'); if (f) { missFilter = f.dataset.mf; renderMisses(); return; }
+  if (e.target.closest('[data-mpractise]')) { const list = missesOrder(st, CARDS).filter(c => missFilter === 'all' || st.c[c.key].sw > 0).slice(0, 20); startSession(interleave(list).map(c => c.key)); }
+});
+
+/* ---------- progress ---------- */
+let resetArm = 0;
+function renderProgress() {
+  const d = today(), all = Object.values(st.c), boxes = [CARDS.length - all.length, 1, 2, 3, 4, 5].map((b, i) => i ? all.filter(c => c.b === b).length : b);
+  const mx = Math.max(1, ...boxes), revs = Object.values(st.days).reduce((a, b) => a + b, 0), right = all.reduce((a, c) => a + c.r, 0), wrong = all.reduce((a, c) => a + c.w, 0), sw = all.reduce((a, c) => a + c.sw, 0);
+  const days = [...Array(14)].map((_, i) => d - 13 + i);
+  $('#prog').innerHTML = `<div class="pbox"><h3>Rooms</h3>${ROOMS.map(r => { const s = roomState(r.k); return `<div class="mrow" style="${rc(r.k)}"><span class="nm">${icon(r.i)}${esc(r.n)}</span><span class="stack3" title="${s.mast} mastered, ${s.seen - s.mast} learning, ${s.n - s.seen} new"><i class="m" style="width:0" data-w="${s.mast / s.n * 100}"></i><i class="l" style="width:0" data-w="${(s.seen - s.mast) / s.n * 100}"></i></span><span class="pc">${s.mast}/${s.n}</span></div>`; }).join('')}<div class="legend" style="padding-bottom:0"><span><i style="background:var(--indigo)"></i>Mastered</span><span><i style="background:#e0a400"></i>Learning</span><span><i style="background:var(--newbg)"></i>New</span></div></div>
+   <div class="pbox"><h3>Leitner boxes</h3><div class="boxes">${boxes.map((n, i) => `<div><b>${n}</b><i style="height:0" data-h="${n / mx * 100}"></i>${i ? 'Box ' + i : 'New'}</div>`).join('')}</div><p class="hint">Intervals: box 1 same day · box 2 → 1 day · box 3 → 3 days · box 4 → 7 days · box 5 → 16 days. A wrong answer sends a card back to box 1.</p>
+    <h3 style="margin-top:18px">Last 14 days</h3><div class="cal">${days.map(x => { const n = st.days[x] || 0; return `<div class="${n ? n >= 30 ? 'h3' : n >= 10 ? 'h2' : 'h1' : ''} ${x === d ? 'now' : ''}" title="${n} reviews">${n || ''}</div>`; }).join('')}</div></div>
+   <div class="pbox"><h3>Totals</h3><div class="stats"><div><b>${revs}</b><span>reviews</span></div><div><b>${right + wrong ? Math.round(right / (right + wrong) * 100) : 0}%</b><span>right</span></div><div><b>${all.filter(c => c.b >= 4).length} / ${CARDS.length}</b><span>cards mastered</span></div><div><b>${sw}</b><span>confident errors met</span></div><div><b>${all.filter(c => c.w > 0).length}</b><span>cards missed at least once</span></div><div><b>${all.filter(c => c.w > 0 && relearning(c)).length}</b><span>still relearning</span></div></div>
+    <div class="row"><button class="btn" type="button" id="bReset">Reset all progress</button></div></div>`;
+  requestAnimationFrame(() => { $$('#prog [data-w]').forEach(i => i.style.width = i.dataset.w + '%'); $$('#prog [data-h]').forEach(i => i.style.height = Math.max(3, i.dataset.h * 1.05) + 'px'); });
+  $('#bReset').addEventListener('click', e => { const b = e.currentTarget; if (Date.now() - resetArm > 4000) { resetArm = Date.now(); b.textContent = 'Tap again to erase everything'; setTimeout(() => { if (b.isConnected) b.textContent = 'Reset all progress'; }, 4000); return; } st = blankState(); save(); resetArm = 0; S.q = []; S.phase = 'idle'; paintAll(); renderProgress(); renderNums(); });
+}
+
+/* ---------- tabs ---------- */
+const TABS = ['session', 'misses', 'walk', 'contrast', 'mechanisms', 'numbers', 'progress'];
+function showTab(id, push) {
+  TABS.forEach(t => { $('#' + t).hidden = t !== id; $('#tab-' + t).setAttribute('aria-selected', t === id); });
+  if (id === 'walk') renderWalk(); if (id === 'contrast' && !$('#pair').innerHTML) renderPair(); if (id === 'progress') renderProgress(); if (id === 'misses') renderMisses();
+  if (id === 'session' && S.phase === 'idle' && !S.q.length) renderIdle();
+  if (push !== false && location.hash !== '#' + id) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed viewers can refuse this; tabs still work */ } }
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.id.slice(4))));
+$('.tabs [role=tablist]').addEventListener('keydown', e => { if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return; const i = TABS.findIndex(t => $('#tab-' + t).getAttribute('aria-selected') === 'true'); const n = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length]; showTab(n); $('#tab-' + n).focus(); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h)) showTab(h, false); });
+function paintAll() { paintFloor(); paintToday(); }
+renderNums(); paintAll();
+showTab(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'session', false);
+window.__palace = {missesOrder, requeuePos,grade, buildSession, rng, blankState, INT, CARDS, ROOMS, PAIRS, NUMS, ANCHORS, distractors, setDay: d => { dayOverride = d; }, state: () => st};
+
+}
+</script>
+</body>
+</html>

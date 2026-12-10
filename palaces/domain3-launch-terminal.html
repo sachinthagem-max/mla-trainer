@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLA Domain 3 Memory Palace · The Launch Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm coach on the examiner's desk; short, concrete
+   IDEA: one building, eleven rooms, walked in the order a model travels to production
+   COLOUR and TYPE: white paper, ink, indigo, red pen for traps, yellow highlighter for deciding words; Space Grotesk / Inter
+   MOTION RULE: every animation is tagged (a) CUE (b) FEEDBACK (c) CONTRAST (d) MECHANISM (e) PROGRESS; nothing moves while a question is being read */
+:root{color-scheme:light dark;
+ --paper:light-dark(#ffffff,#11121b);--ink:light-dark(#0d0f1a,#ecebf7);--muted:light-dark(#4b4e66,#a8a6c6);
+ --pale:light-dark(#f4f2ff,#181729);--line:light-dark(#dcd8f4,#2f2d4d);--card:light-dark(#ffffff,#181827);
+ --red:light-dark(#e0261b,#ff6a5e);--redbg:light-dark(#ffe9e7,#3a1916);--indigo:#3a1fd1;--focus:light-dark(#3a1fd1,#a796ff);
+ --hl:#ffe14d;--ok:light-dark(#1f7a3a,#6fd68c);--okbg:light-dark(#e6f6ea,#15301d);
+ --amber:light-dark(#8a5a00,#ffd36b);--amberbg:light-dark(#fff6dc,#2a2410);
+ --m-new:light-dark(#eceef3,#252737);--m-learn:light-dark(#ffe7a6,#4a390c);--m-master:light-dark(#3a1fd1,#4b33e0);
+ --blue:#2f6fd6;--green:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.in{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+kbd{font:600 12px Inter,system-ui,sans-serif;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.75;margin-right:6px}
+mark{background:var(--hl);color:#0d0f1a;border-radius:3px;padding:0 2px}
+.btn{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn:hover{border-color:var(--focus)}
+.btn.main{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed=true]{background:var(--hl);color:#0d0f1a;border-color:var(--hl)}
+.lbl{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* hero */
+.hero{background:var(--indigo);color:#fff;padding:28px 0 30px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px 40px;align-items:center}
+.eyebrow{color:#dcd6ff;font-weight:600;font-size:14px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:6px 0 8px}
+.hero .lede{color:#e4e0ff;max-width:56ch}
+.today{background:#fff;color:#0d0f1a;border-radius:18px;padding:18px 20px;display:grid;gap:10px}
+.today h2{font-size:20px}
+.dueline{font-size:15px}.dueline b{font:700 30px "Space Grotesk",Inter,system-ui,sans-serif;margin-right:4px}
+.dueline span{margin-right:14px;white-space:nowrap}
+.today .btn.main{min-height:52px;font-size:17px}
+.today small{color:#4b4e66;font-size:14px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+/* floor plan */
+.planband{padding:26px 0 8px}
+.planhead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.planhead h2{font-size:22px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+.plan{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border:2px solid var(--ink);border-radius:16px;padding:12px;background:var(--pale)}
+.plan .path{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;z-index:0}
+.plan .path polyline{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.tile{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:4px 10px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 10px 10px;min-height:84px;background:var(--m-new);color:var(--ink);box-shadow:inset 6px 0 0 var(--rc)}
+.tile[data-m=learning]{background:var(--m-learn)}
+.tile[data-m=mastered]{background:var(--m-master);color:#fff;border-color:transparent}
+.tile:hover{border-color:var(--focus)}
+.tile .ti{grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--rc);color:var(--rf);display:grid;place-items:center;margin-left:4px}
+.tile .ti svg{width:24px;height:24px}
+.tname{font:700 15px/1.15 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.tname b{font-weight:700;opacity:.7;margin-right:4px}
+.tm{font-size:12.5px;opacity:.85}
+.tile.gate{display:grid;place-items:center;text-align:center;font:600 13px Inter,system-ui,sans-serif;color:var(--muted);border-style:dashed;background:transparent;box-shadow:none;grid-template-columns:1fr}
+.tile[aria-current=true]{outline:3px solid var(--hl);outline-offset:2px}
+@media(max-width:620px){
+ .plan{gap:6px;padding:8px}.plan .path{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+ .tile{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;text-align:center;padding:8px 4px 8px 8px;min-height:96px;gap:3px;box-shadow:inset 0 5px 0 var(--rc)}
+ .tile .ti{grid-row:auto;width:30px;height:30px;margin:2px 0 0}.tile .ti svg{width:18px;height:18px}
+ .tname{font-size:12px;overflow-wrap:normal;hyphens:manual}.tname b{display:block;margin:0}.tm{font-size:11px}.tile.gate{font-size:11px}
+}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs .in{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;border:0;border-radius:999px;background:transparent;padding:8px 16px;font-weight:600;font-size:15px}
+.tab:hover{background:var(--pale)}
+.tab[aria-selected=true]{background:var(--indigo);color:#fff}
+main{padding:24px 0 48px}
+.panel[hidden]{display:none}
+.panel>h2{font-size:26px;margin-bottom:6px}
+.panel>.lede{color:var(--muted);max-width:70ch;margin-bottom:18px}
+
+/* session card */
+.scard{max-width:780px;margin:0 auto;border:1.5px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 18px 40px -26px rgba(30,10,120,.45);overflow:hidden}
+.shead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--rc);color:var(--rf)}
+.rbadge{display:flex;align-items:center;gap:8px;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.rbadge svg{width:22px;height:22px}
+.sprog{font-size:13.5px;font-weight:600;opacity:.9}
+.sbody{padding:clamp(16px,3vw,28px);display:grid;gap:16px}
+.cue{font:700 clamp(22px,3.4vw,30px)/1.25 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.cue small{display:block;font:500 14px Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:6px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes .btn{min-height:40px;padding:6px 14px;font-size:14px}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.opt{position:relative;width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;min-height:52px;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--focus)}
+.opt[aria-pressed=true]{outline:3px dashed var(--focus);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt .tag{margin-left:auto;flex:none;font:700 12px Inter,system-ui,sans-serif;border-radius:999px;padding:2px 8px}
+.opt.is-pick{background:var(--okbg);border-color:var(--ok)}
+.opt.is-pick .tag{background:var(--ok);color:var(--paper)}
+.opt.is-trap .tag{background:var(--red);color:#fff}
+.opt.is-trap span.t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.opt.is-wrong{border-color:var(--red);background:var(--redbg)}
+.crackline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.crackline path{fill:none;stroke:var(--red);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.typef{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.typef label{flex:1 1 260px;display:grid;gap:4px;font-weight:600;font-size:14px}
+.typef input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:10px 12px}
+.conf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.conf .lbl{margin-right:4px}
+.conf .btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.back{display:grid;gap:14px;border-top:1.5px dashed var(--line);padding-top:16px}
+.verdict{font:700 19px "Space Grotesk",Inter,system-ui,sans-serif;display:flex;gap:10px;align-items:center}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+.verdict .mk{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:18px}
+.verdict.ok .mk{background:var(--ok);color:var(--paper)}.verdict.no .mk{background:var(--red)}
+.answer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.anc{width:120px;border-radius:16px;background:var(--pale);border:1.5px solid var(--line);padding:8px;display:grid;justify-items:center;gap:4px;color:var(--ink)}
+.anc svg{width:96px;height:96px}
+.anc b{font:700 12.5px/1.2 Inter,system-ui,sans-serif;text-align:center}
+.pick{font:700 21px/1.3 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.trapline{position:relative;margin-top:6px;color:var(--red);overflow-wrap:anywhere;display:inline-block;padding-right:4px}
+.trapline s{text-decoration-thickness:2px}
+.hook{margin-top:8px;font-size:15px;color:var(--muted)}
+.hook b{color:var(--ink)}
+.refs{margin-top:6px;font-size:13px;color:var(--muted)}
+.knote{border:1.5px solid #e0a400;background:var(--amberbg);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.knote .lv{font-weight:700;color:var(--amber)}
+.knote a{color:var(--focus)}
+.why{border-left:4px solid var(--red);background:var(--redbg);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15px}
+.why b{color:var(--red)}
+.chose{font-size:14.5px;color:var(--muted)}
+.selfg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.yours{font-size:15px}.yours q{font-style:italic}
+.empty{max-width:640px;margin:0 auto;text-align:center;border:1.5px dashed var(--line);border-radius:18px;padding:30px 20px;display:grid;gap:12px;justify-items:center}
+.empty h3{font-size:24px}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%;margin:6px 0}
+.sumgrid div{background:var(--pale);border-radius:12px;padding:10px}
+.sumgrid b{display:block;font:700 26px "Space Grotesk",Inter,system-ui,sans-serif}
+@media(max-width:560px){.answer{grid-template-columns:minmax(0,1fr)}.anc{width:100%;grid-template-columns:72px minmax(0,1fr);justify-items:start;align-items:center}.anc svg{width:72px;height:72px}.anc b{text-align:left;font-size:14px}}
+
+/* FEEDBACK animations (b): only run after the learner commits */
+@keyframes crackIn{0%{opacity:0}100%{opacity:1}}
+@keyframes tilt{0%{transform:none}40%{transform:rotate(-1.4deg) translateY(2px)}100%{transform:rotate(-.8deg) translateY(1px)}}
+@keyframes slideIn{0%{opacity:0;transform:translateX(-28px)}100%{opacity:1;transform:none}}
+@keyframes quietOk{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:none}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.cracked{animation:tilt .45s ease-out forwards}
+.cracked .crackline{animation:crackIn .3s .1s ease-out forwards}
+.slide-in{animation:slideIn .5s .25s ease-out both}
+.quiet-ok .mk{animation:quietOk .25s ease-out both}
+.fade-up{animation:fadeUp .3s ease-out both}
+
+/* anchor objects (scoped so their classes never leak) */
+svg.ag .a{fill:var(--rc)}svg.ag .s{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}svg.ag .w{fill:var(--card);stroke:currentColor;stroke-width:2.2}svg.ag .t{font:700 9px Inter,system-ui,sans-serif;text-anchor:middle;fill:currentColor}
+
+/* walk */
+.walk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.walk{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,52px);gap:6px;border:2px solid var(--ink);border-radius:12px;padding:8px;background:var(--pale)}
+.mini button{border:1.5px solid var(--line);border-radius:8px;background:var(--card);font:700 13px "Space Grotesk",Inter,system-ui,sans-serif;box-shadow:inset 0 4px 0 var(--rc);min-height:44px;padding:0}
+/* CUE (a): the walk marker glides between rooms on the fixed plan */
+.mini .marker{position:absolute;left:8px;top:8px;width:calc((100% - 16px - 18px)/4);height:52px;border:3px solid var(--hl);border-radius:9px;pointer-events:none;transition:transform .5s ease-out}
+.wroom{display:grid;gap:16px}
+.whead{display:flex;gap:12px;align-items:center}
+.whead .ti{flex:none;width:52px;height:52px;border-radius:50%;background:var(--rc);color:var(--rf);display:grid;place-items:center}
+.whead .ti svg{width:30px;height:30px}
+.whead h3{font-size:24px}
+.whead p{color:var(--muted);font-size:14px}
+.anchors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.atile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.atile svg{width:64px;height:64px}
+.atile b{display:block;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.atile span{font-size:14px;color:var(--muted)}
+.recall{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--pale);display:grid;gap:10px}
+.recall textarea{width:100%;min-height:96px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:10px;resize:vertical}
+.top3{margin:0;padding-left:22px;display:grid;gap:6px}
+.top3 li b{font-weight:700}
+.wnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+
+/* drill */
+.pairs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pairs button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 12px;font-size:14px;font-weight:600}
+.pairs button[aria-current=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.pairs button .ok{color:var(--ok);margin-left:4px}
+.pairs button[aria-current=true] .ok{color:#fff}
+.stage{border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(16px,3vw,26px);display:grid;gap:16px;max-width:860px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.vs .side{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.vs .side b{font:700 16px "Space Grotesk",Inter,system-ui,sans-serif;display:block;margin-bottom:4px}
+.vs .side p{font-size:14.5px;color:var(--muted)}
+.vs .vsx{align-self:center;font:700 16px "Space Grotesk",Inter,system-ui,sans-serif;color:var(--muted)}
+@media(max-width:560px){.vs{grid-template-columns:minmax(0,1fr)}.vs .vsx{justify-self:center}}
+.morph{font:600 clamp(19px,2.8vw,24px)/1.5 "Space Grotesk",Inter,system-ui,sans-serif;background:var(--pale);border-radius:14px;padding:16px 18px}
+.swap{display:inline-grid;vertical-align:top}
+/* CONTRAST (c): the name and deciding words slide/fade when morphing; the rest of the sentence stays put */
+.swap>span{grid-area:1/1;transition:opacity .4s ease-out,transform .4s ease-out}
+.morph[data-side=a] .swap .sb,.morph[data-side=b] .swap .sa{opacity:0;transform:translateY(.55em)}
+.swap .nm{color:var(--indigo)}
+@media(prefers-color-scheme:dark){.swap .nm{color:#a796ff}}
+.quiz{display:grid;gap:10px}
+.quiz .qc{font:600 18px/1.35 "Space Grotesk",Inter,system-ui,sans-serif}
+.quiz .row{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .row .btn{flex:1 1 200px;border-radius:12px;min-height:52px;text-align:left;justify-content:flex-start}
+.quiz .row .btn.right{background:var(--okbg);border-color:var(--ok)}
+.quiz .row .btn.wrong{background:var(--redbg);border-color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.qfb{min-height:24px;font-size:15px}
+
+/* mechanisms */
+.mlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.mlist button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 12px;font-size:14px;font-weight:600}
+.mlist button[aria-current=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.mech{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.mech{grid-template-columns:minmax(0,1fr)}}
+.mstage{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:10px}
+.mstage svg{display:block;width:100%;height:auto}
+.mstage svg text{font-family:Inter,sans-serif;fill:currentColor}
+.mstage svg *{transform-box:fill-box}
+.mctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.caps li{border-left:4px solid var(--line);padding:6px 10px;border-radius:0 8px 8px 0;font-size:15px;color:var(--muted)}
+.caps li.on{border-color:var(--hl);background:light-dark(#fffbe0,#2a2610);color:var(--ink)}
+.caps li.done{color:var(--ink)}
+.mcheck{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--pale)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.num{border:1.5px solid var(--line);border-left:6px solid var(--indigo);border-radius:14px;background:var(--card);padding:14px;display:grid;gap:8px;align-content:start}
+.num h3{font-size:17px}
+.num .val{font:700 17px/1.35 "Space Grotesk",Inter,system-ui,sans-serif}
+.num .val[hidden]{display:none}
+.num small{color:var(--muted);font-size:12.5px}
+.num .btn{justify-self:start;min-height:40px;padding:6px 14px;font-size:14px}
+
+/* progress */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pcard{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:16px;display:grid;gap:10px}
+.pcard h3{font-size:18px}
+.rbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.rbar .nm{display:flex;gap:6px;align-items:center;font-weight:600}
+.rbar .nm i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--rc)}
+.track{height:14px;border-radius:999px;background:var(--m-new);overflow:hidden;position:relative}
+.track span{position:absolute;inset:0;border-radius:999px;transform-origin:left center}
+.track .seen{background:var(--m-learn)}.track .mast{background:var(--indigo)}
+.rbar .pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:480px){.rbar{grid-template-columns:96px minmax(0,1fr) 44px;font-size:13px}}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.boxes div{display:grid;gap:4px;justify-items:center;align-content:end;height:100%;font-size:12.5px;text-align:center}
+.boxes .bar{width:100%;max-width:46px;height:100px;border-radius:6px 6px 3px 3px;background:var(--indigo);transform-origin:center bottom}
+.boxes .bar.n{background:var(--m-new);border:1px solid var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal div{border-radius:8px;border:1.5px solid var(--line);min-height:48px;display:grid;place-items:center;font-size:12px;text-align:center;padding:2px}
+.cal div b{display:block;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.cal [data-l="1"]{background:var(--m-learn)}.cal [data-l="2"]{background:#9d8cff;color:#0d0f1a}.cal [data-l="3"]{background:var(--indigo);color:#fff}
+.cal .td{outline:2.5px solid var(--hl);outline-offset:1px}
+.streak{font-size:15px}.streak b{font:700 22px "Space Grotesk",Inter,system-ui,sans-serif}
+/* PROGRESS (e): bars grow to their new width when progress changes */
+.track span,.boxes .bar{transition:transform .6s ease-out}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padding:20px 0 30px}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="in">
+  <div>
+   <p class="eyebrow">AWS Certified Machine Learning Engineer – Associate · Domain 3</p>
+   <h1>The Launch Terminal</h1>
+   <p class="lede">A memory palace for Deployment and Orchestration of ML and AI Workflows. Eleven rooms, walked in the order a model travels to production. Each room has its own colour, icon and objects. 56 cards, spaced with a Leitner schedule.</p>
+  </div>
+  <section class="today" aria-labelledby="todayH">
+   <h2 id="todayH">Today's session</h2>
+   <p class="dueline" id="dueline"></p>
+   <button class="btn main" id="bStart" type="button">Start session</button>
+   <small id="todayNote"></small>
+  </section>
+ </div>
+</header>
+
+<section class="planband" aria-labelledby="planH">
+ <div class="in">
+  <div class="planhead"><h2 id="planH">Floor plan</h2>
+   <div class="legend"><span><i style="background:var(--m-new)"></i>New</span><span><i style="background:var(--m-learn)"></i>Learning</span><span><i style="background:var(--m-master)"></i>Mastered (80%+ cards in box 4–5)</span><span>Tap a room to walk it</span></div></div>
+  <div class="plan" id="plan"></div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Trainer sections"><div class="in" role="tablist" id="tablist">
+ <button class="tab" role="tab" id="t-session" aria-controls="p-session" aria-selected="true" type="button">Session</button>
+ <button class="tab" role="tab" id="t-walk" aria-controls="p-walk" aria-selected="false" tabindex="-1" type="button">Palace walk</button>
+ <button class="tab" role="tab" id="t-drill" aria-controls="p-drill" aria-selected="false" tabindex="-1" type="button">Contrast drill</button>
+ <button class="tab" role="tab" id="t-mech" aria-controls="p-mech" aria-selected="false" tabindex="-1" type="button">Mechanisms</button>
+ <button class="tab" role="tab" id="t-nums" aria-controls="p-nums" aria-selected="false" tabindex="-1" type="button">Numbers</button>
+ <button class="tab" role="tab" id="t-prog" aria-controls="p-prog" aria-selected="false" tabindex="-1" type="button">Progress</button>
+</div></nav>
+
+<main><div class="in">
+ <section class="panel" id="p-session" role="tabpanel" aria-labelledby="t-session"><div id="sess"></div></section>
+ <section class="panel" id="p-walk" role="tabpanel" aria-labelledby="t-walk" hidden>
+  <h2>Walk the palace</h2><p class="lede">Go room by room in order. Look at the room's objects, write the three cues you expect to meet there, then check yourself. Free recall before you look is what makes the route stick.</p>
+  <div id="walk"></div></section>
+ <section class="panel" id="p-drill" role="tabpanel" aria-labelledby="t-drill" hidden>
+  <h2>Contrast drill</h2><p class="lede">Look-alike pairs. Morph one into the other: only the name and the deciding words change. Then answer three quick prompts.</p>
+  <div class="pairs" id="pairs" role="group" aria-label="Look-alike pairs"></div><div id="drill"></div></section>
+ <section class="panel" id="p-mech" role="tabpanel" aria-labelledby="t-mech" hidden>
+  <h2>Mechanisms</h2><p class="lede">Nine short animations of the patterns people mix up most. Each step is also written out beside the picture. Each ends with a one-question check.</p>
+  <div class="mlist" id="mlist" role="group" aria-label="Mechanisms"></div><div id="mech"></div></section>
+ <section class="panel" id="p-nums" role="tabpanel" aria-labelledby="t-nums" hidden>
+  <h2>Numbers</h2><p class="lede">Say the number out loud, then reveal it.</p>
+  <div class="nums" id="nums"></div></section>
+ <section class="panel" id="p-prog" role="tabpanel" aria-labelledby="t-prog" hidden>
+  <h2>Progress</h2><p class="lede">Mastered means the card sits in box 4 or 5 (next review in 7 or 16 days).</p>
+  <div id="prog"></div></section>
+</div></main>
+<footer><div class="in">Source: claude/mla-quick-mapping-guide.html (Domain 3 rows plus two Domain 4 rows that your files label Domain 3), red flags from claude/mla-domain3-pattern-guide.html, and 7 rows from your Practice Test 1 attempt-2 result file (refs “T1-A2”). D3 T3 Q15 = Domain 3, Practice Test 3, Question 15. Progress is saved only in this browser.</div></footer>
+
+<script id="data">
+const D = {
+rooms:[
+ {id:"pack",n:1,name:"Packing room",short:"Packing",topic:"Package & containers",c:"#E69F00",fg:"#0d0f1a",icon:"M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8",top:["3:3.7","3:1.50","T1A2:73"]},
+ {id:"gym",n:2,name:"Gym",short:"Gym",topic:"Training compute",c:"#56B4E9",fg:"#0d0f1a",icon:"M6 7v10 M18 7v10 M3 10v4 M21 10v4 M6 12h12",top:["3:1.6","3:1.42","3:3.3"]},
+ {id:"blue",n:3,name:"Blueprint office",short:"Blueprint",topic:"Infrastructure as code",c:"#009E73",fg:"#ffffff",icon:"M4 5h16v14H4z M9 5v14 M9 12h11 M15 8v8",top:["3:1.7","3:2.8","T1A2:26"]},
+ {id:"line",n:4,name:"Assembly line",short:"Assembly",topic:"Pipelines & triggers",c:"#D55E00",fg:"#ffffff",icon:"M3 15h18v3H3z M6 9h4v6H6z M13 7h5v8h-5z",top:["3:3.56","3:1.23","3:3.61"]},
+ {id:"vault",n:5,name:"Records vault",short:"Vault",topic:"Model Registry & approvals",c:"#0072B2",fg:"#ffffff",icon:"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6",top:["3:2.76","3:1.11","4:1.54"]},
+ {id:"tower",n:6,name:"Control tower",short:"Tower",topic:"Release & rollback",c:"#CC79A7",fg:"#0d0f1a",icon:"M9 21l1-10h4l1 10 M6 11h12l-2-4H8z M12 7V3 M10 3h4",top:["3:2.41","T1A2:18","3:2.77"]},
+ {id:"desk",n:7,name:"Front desk",short:"Front desk",topic:"Inference mode",c:"#882255",fg:"#ffffff",icon:"M4 18h16 M6 18a6 6 0 0 1 12 0 M12 10V8 M10 8h4 M3 21h18",top:["3:3.15","3:3.45","3:1.48"]},
+ {id:"switch",n:8,name:"Switchboard",short:"Switch&shy;board",topic:"Endpoint sharing & scaling",c:"#44AA99",fg:"#0d0f1a",icon:"M6 4v16 M12 4v16 M18 4v16 M4 9h4 M10 15h4 M16 7h4",top:["3:3.5","3:2.47","3:1.31"]},
+ {id:"acct",n:9,name:"Accounts office",short:"Accounts",topic:"Cost & purchase options",c:"#999933",fg:"#0d0f1a",icon:"M12 5c4 0 7 1 7 2.5S16 10 12 10 5 9 5 7.5 8 5 12 5z M5 7.5v4.5c0 1.5 3 2.5 7 2.5s7-1 7-2.5V7.5 M5 12v4.5C5 18 8 19 12 19s7-1 7-2.5V12",top:["3:1.9","3:3.60","3:1.24"]},
+ {id:"studio",n:10,name:"Studio",short:"Studio",topic:"Gen AI hosting & prompts",c:"#F0E442",fg:"#0d0f1a",icon:"M11 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M18 14l1 2.5 2.5 1-2.5 1L18 21l-1-2.5-2.5-1 2.5-1z",top:["T1A2:2","3:2.66","3:2.56"]},
+ {id:"agent",n:11,name:"Agent wing",short:"Agent wing",topic:"AgentCore",c:"#661100",fg:"#ffffff",icon:"M6 8h12v11H6z M10 13h0.01 M14 13h0.01 M12 8V5 M10 5h4 M9 16h6 M3 12v3 M21 12v3",top:["T1A2:61","3:2.83","3:2.65"]}
+],
+anchors:[
+ {id:"scriptmode",room:"pack",name:"Ready kitchen",svc:"Prebuilt framework container (Script Mode)",hook:"AWS supplies the equipped kitchen (the framework container); you bring only your recipe (script) or your weights in model.tar.gz.",
+  svg:'<path class="a" d="M8 30h36v16a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path class="s" d="M4 30h44M18 24c0-4 4-4 4-8M28 24c0-4 4-4 4-8"/><rect class="w" x="46" y="12" width="14" height="20" rx="2"/><path class="s" d="M49 18h8M49 23h6"/>'},
+ {id:"ecr",room:"pack",name:"Container yard",svc:"Amazon ECR",hook:"Your own images live in this yard: not on Docker Hub, not in S3.",
+  svg:'<rect class="a" x="6" y="34" width="26" height="18"/><rect class="a" x="32" y="34" width="26" height="18"/><rect class="w" x="18" y="16" width="26" height="18"/><path class="s" d="M12 38v10M18 38v10M24 38v10M38 38v10M44 38v10M50 38v10M24 20v10M31 20v10M38 20v10"/>'},
+ {id:"eks",room:"pack",name:"Harbour crane",svc:"Amazon EKS",hook:"Kubernetes orchestration for many containers at scale (gen AI, microservices). Auto Mode keeps upgrades inside standard support.",
+  svg:'<path class="s" d="M14 58V10h4v48M18 12h38M18 12l10 10M50 12v14"/><rect class="a" x="42" y="26" width="16" height="12"/><rect class="w" x="24" y="46" width="32" height="12"/>'},
+ {id:"huddle",room:"gym",name:"Team huddle",svc:"Distributed training placement",hook:"Training nodes huddle in one subnet (one AZ) with the data close by, so they can talk fast.",
+  svg:'<circle class="a" cx="20" cy="22" r="7"/><circle class="a" cx="32" cy="18" r="7"/><circle class="a" cx="44" cy="22" r="7"/><path class="s" d="M8 52c0-12 6-18 12-18M56 52c0-12-6-18-12-18M20 52c0-12 5-20 12-20s12 8 12 20"/>'},
+ {id:"warmpool",room:"gym",name:"Idling car",svc:"SageMaker Warm Pools",hook:"The engine is left running between trips, so the next back-to-back training job starts fast.",
+  svg:'<path class="a" d="M8 38l7-12h24l9 12h8v10H6V38z"/><circle class="w" cx="18" cy="50" r="5"/><circle class="w" cx="46" cy="50" r="5"/><path class="s" d="M4 44c-2 0-3-2-1-4M6 34c-2 0-3-2-1-4"/>'},
+ {id:"chips",room:"gym",name:"Two chips",svc:"Trainium · Inferentia",hook:"The weight-lifting chip (Trainium) trains efficiently; the sprinter chip (Inferentia) serves low-latency inference.",
+  svg:'<rect class="a" x="6" y="16" width="22" height="22" rx="2"/><rect class="w" x="36" y="16" width="22" height="22" rx="2"/><path class="s" d="M11 27h12M13 23v8M21 23v8M48 20l-5 8h6l-4 8M11 16v-4M17 16v-4M23 16v-4M41 16v-4M47 16v-4M53 16v-4"/><text class="t" x="17" y="52">train</text><text class="t" x="47" y="52">serve</text>'},
+ {id:"nested",room:"blue",name:"Nesting boxes",svc:"AWS CloudFormation",hook:"Each stack passes a note (its outputs) to the next stack's inputs. AWS::SageMaker::Model is the box that defines the model.",
+  svg:'<rect class="w" x="6" y="12" width="52" height="42" rx="3"/><rect class="w" x="12" y="20" width="22" height="26" rx="2"/><rect class="a" x="40" y="26" width="12" height="14" rx="2"/><path class="s" d="M34 33h6"/>'},
+ {id:"gitsync",room:"blue",name:"Branch mirror",svc:"CloudFormation Git sync",hook:"Review template changes in a pull request; merging updates the stack. Revert the commit to go back.",
+  svg:'<circle class="a" cx="16" cy="14" r="5"/><circle class="a" cx="16" cy="50" r="5"/><circle class="a" cx="46" cy="26" r="5"/><path class="s" d="M16 19v26M46 31c0 10-14 8-26 15"/>'},
+ {id:"pipelines",room:"line",name:"Assembly line + ticket",svc:"SageMaker Pipelines · callback step",hook:"Stations process, train, tune and register. A callback ticket is held at a station until an outside job (Glue, EMR) rings back.",
+  svg:'<rect class="a" x="4" y="42" width="56" height="8" rx="4"/><rect class="w" x="8" y="26" width="12" height="16"/><rect class="w" x="26" y="26" width="12" height="16"/><rect class="w" x="44" y="26" width="12" height="16"/><rect class="a" x="27" y="10" width="10" height="9" rx="1"/><path class="s" d="M32 19v7"/>'},
+ {id:"eventbridge",room:"line",name:"Doorbell switchboard",svc:"Amazon EventBridge",hook:"An S3 upload rings the bell and a rule routes the call straight to a pipeline. It also has a clock for schedules.",
+  svg:'<rect class="w" x="34" y="12" width="24" height="38" rx="3"/><circle class="a" cx="42" cy="22" r="3"/><circle class="a" cx="50" cy="22" r="3"/><circle class="a" cx="42" cy="34" r="3"/><circle class="a" cx="50" cy="34" r="3"/><circle class="s" cx="14" cy="24" r="7"/><path class="s" d="M14 31v6c0 6 8 6 14 0l6-3"/>'},
+ {id:"registry",room:"vault",name:"Stamped ledger",svc:"SageMaker Model Registry",hook:"Each model version is a line in the ledger. The Approved stamp can trigger deployment. Collections are binders that group ledgers without rewriting them.",
+  svg:'<rect class="w" x="10" y="8" width="36" height="48" rx="2"/><path class="s" d="M16 18h24M16 26h24M16 34h16"/><circle class="a" cx="44" cy="44" r="12"/><path class="s" d="M38 44l4 4 8-8"/>'},
+ {id:"bluegreen",room:"tower",name:"Two bridges",svc:"Blue/green deployment",hook:"Traffic crosses to the new green bridge while blue stays up until the baking period ends. An alarm sends everyone back.",
+  svg:'<path class="s" d="M4 44c8-18 20-18 28 0M32 44c8-18 20-18 28 0"/><path class="a" d="M32 44c8-18 20-18 28 0v4H32z"/><path class="s" d="M4 48h56"/><text class="t" x="18" y="58">blue</text><text class="t" x="46" y="58">green</text>'},
+ {id:"canary",room:"tower",name:"Scout bird",svc:"Canary traffic shifting",hook:"A scout flies first with a small slice of traffic; if all is fine after baking, the whole flock follows in one step.",
+  svg:'<path class="a" d="M12 38c0-10 8-16 18-16 6 0 10 3 12 7l9 1-8 4c0 10-8 15-18 15-8 0-13-4-13-11z"/><circle cx="38" cy="29" r="2" fill="currentColor"/><path class="s" d="M20 40l10-4M24 52v6M32 52v6"/>'},
+ {id:"linear",room:"tower",name:"Staircase",svc:"Linear traffic shifting",hook:"Equal steps of traffic, with a wait on each landing.",
+  svg:'<path class="a" d="M6 56V46h13V36h13V26h13V16h13v40z"/><path class="s" d="M6 56V46h13V36h13V26h13V16h13"/>'},
+ {id:"realtime",room:"desk",name:"Staffed counter",svc:"Real-time endpoint",hook:"Always staffed: answers in milliseconds and takes trays up to 6 MB. You pay even when nobody comes.",
+  svg:'<rect class="a" x="6" y="38" width="52" height="18" rx="3"/><circle class="s" cx="32" cy="14" r="7"/><path class="s" d="M20 38c0-8 5-13 12-13s12 5 12 13"/><text class="t" x="32" y="51" style="fill:var(--rf)">6 MB</text>'},
+ {id:"serverless",room:"desk",name:"Motion-sensor lamp",svc:"Serverless Inference",hook:"Wakes when a request walks in (cold start), fits only a 4 MB box, and each request must finish within 60 s. No GPUs.",
+  svg:'<path class="a" d="M22 8h20l6 16H16z"/><path class="s" d="M32 24v16M24 54h16M28 40h8v14h-8zM10 28c-3 3-3 7 0 10M54 28c3 3 3 7 0 10"/><text class="t" x="50" y="56">4 MB</text>'},
+ {id:"lambda",room:"desk",name:"Pocket knife",svc:"AWS Lambda",hook:"Handy for a lightweight model, too small for large ones, and it folds shut after 15 minutes.",
+  svg:'<path class="a" d="M8 40h34a6 6 0 0 1 0 12H8z"/><path class="s" d="M14 40L40 14l6 6-20 20"/><circle class="s" cx="14" cy="46" r="2"/>'},
+ {id:"mme",room:"switch",name:"Shared toolbox",svc:"Multi-model endpoint",hook:"Many similar models share one container and load when they're called. Cheap, but no per-model GPUs and no scale to zero.",
+  svg:'<rect class="a" x="8" y="26" width="48" height="28" rx="3"/><path class="s" d="M24 26v-6h16v6M8 36h48M16 26V12M28 26V16M40 26V10M48 26V18"/>'},
+ {id:"ic",room:"switch",name:"GPU cake",svc:"Inference components",hook:"The GPU is cut into labelled slices: each model gets its own accelerators, scales on its own, and its copies can shrink to zero.",
+  svg:'<circle class="w" cx="32" cy="34" r="22"/><path class="a" d="M32 34V12a22 22 0 0 1 19 33z"/><path class="s" d="M32 34V12M32 34l19 11M32 34L13 45"/><text class="t" x="44" y="30" style="fill:var(--rf)">A</text><text class="t" x="32" y="50">B</text><text class="t" x="20" y="30">C</text>'},
+ {id:"target",room:"switch",name:"Thermostat",svc:"Target tracking auto scaling",hook:"Set a target (for example 70 invocations per instance) and instances come and go to hold it.",
+  svg:'<circle class="w" cx="32" cy="32" r="22"/><path class="s" d="M16 42a18 18 0 0 1 32 0"/><path class="s" d="M32 32l10-12"/><circle class="a" cx="32" cy="32" r="5"/><text class="t" x="32" y="50">70</text>'},
+ {id:"spot",room:"acct",name:"Bumpable seat",svc:"Spot Instances · Managed Spot Training",hook:"Up to 90% off, but you can be bumped. A checkpoint bookmark lets Managed Spot Training resume.",
+  svg:'<path class="a" d="M16 10h14v26h16v10H16z"/><path class="s" d="M18 46v10M44 46v10"/><path class="w" d="M38 6h12v18l-6-4-6 4z"/>'},
+ {id:"optimizer",room:"acct",name:"Tailor's tape",svc:"AWS Compute Optimizer",hook:"Measures EC2, ECS, Lambda and EBS usage and tells you what to resize.",
+  svg:'<circle class="a" cx="22" cy="30" r="16"/><circle class="w" cx="22" cy="30" r="5"/><path class="w" d="M22 46h36v-8H34"/><path class="s" d="M38 46v-4M46 46v-4M54 46v-4"/>'},
+ {id:"jumpstart",room:"studio",name:"Model shelf",svc:"SageMaker JumpStart",hook:"Take an open-source LLM off the shelf; it arrives with its serving container on a managed endpoint.",
+  svg:'<path class="s" d="M6 26h52M6 50h52M8 8v48M56 8v48"/><rect class="a" x="12" y="12" width="12" height="14"/><rect class="w" x="28" y="16" width="10" height="10"/><rect class="a" x="40" y="36" width="12" height="14"/><rect class="w" x="14" y="38" width="16" height="12"/>'},
+ {id:"import",room:"studio",name:"Loading bay",svc:"Bedrock Custom Model Import",hook:"Takes crates only from an S3 bucket in your own account; no container images. Then you call it with the normal Bedrock APIs.",
+  svg:'<rect class="a" x="6" y="26" width="24" height="22" rx="2"/><path class="s" d="M6 37h24M18 26v22M34 37h12M40 31l6 6-6 6M52 16v40"/><text class="t" x="18" y="20">S3</text>'},
+ {id:"pt",room:"studio",name:"Reserved toll lane",svc:"Bedrock Provisioned Throughput",hook:"A fixed fee buys guaranteed throughput; a longer commitment means a bigger discount.",
+  svg:'<rect class="w" x="6" y="18" width="14" height="38"/><path class="s" d="M20 30h38M28 56l6-16M50 56l-6-16"/><rect class="a" x="22" y="27" width="36" height="6"/>'},
+ {id:"promptmgmt",room:"studio",name:"Recipe-card file",svc:"Bedrock Prompt Management",hook:"Prompts with blanks (variables), numbered versions, variants to compare, and a test gate before a version goes live.",
+  svg:'<rect class="w" x="16" y="8" width="38" height="30" rx="2"/><rect class="a" x="8" y="18" width="40" height="34" rx="2"/><path class="s" d="M14 28h8M30 28h12M14 38h4M26 38h16"/><text class="t" x="46" y="16">v3</text>'},
+ {id:"retrieve",room:"studio",name:"Two library desks",svc:"Retrieve API + Converse",hook:"Fetch passages from each knowledge base, merge and rank them yourself, then write one answer with Converse.",
+  svg:'<rect class="a" x="4" y="12" width="18" height="24" rx="2"/><rect class="a" x="42" y="12" width="18" height="24" rx="2"/><rect class="w" x="22" y="40" width="20" height="18" rx="2"/><path class="s" d="M13 36l12 6M51 36l-12 6M26 46h12M26 51h8"/>'},
+ {id:"runtime",room:"agent",name:"Sealed pod",svc:"AgentCore Runtime",hook:"Each session gets its own microVM for up to 8 hours, wiped when the session ends. You pay for what it uses.",
+  svg:'<rect class="a" x="16" y="8" width="32" height="48" rx="16"/><rect class="w" x="26" y="26" width="12" height="10" rx="2"/><path class="s" d="M28 26v-4a4 4 0 0 1 8 0v4"/><text class="t" x="32" y="50" style="fill:var(--rf)">8 h</text>'},
+ {id:"memory",room:"agent",name:"Sticky note + card",svc:"AgentCore Memory",hook:"Sticky notes for this conversation (short-term) plus a preferences card that lasts across sessions (long-term).",
+  svg:'<rect class="a" x="6" y="10" width="24" height="24" transform="rotate(-6 18 22)"/><rect class="w" x="26" y="24" width="32" height="30" rx="2"/><path class="s" d="M31 33h20M31 40h14M31 47h18"/>'},
+ {id:"codeint",room:"agent",name:"Glovebox",svc:"AgentCore Code Interpreter",hook:"The agent's generated code runs inside the sealed box, isolated from your other systems.",
+  svg:'<rect class="w" x="6" y="12" width="52" height="40" rx="4"/><circle class="a" cx="22" cy="40" r="7"/><circle class="a" cx="42" cy="40" r="7"/><path class="s" d="M14 22h8M26 22l4 4-4 4M34 30h8"/>'}
+],
+flags:{1:"Wrong inference mode for the traffic",2:"Serverless settings misread",3:"One endpoint or container per model",4:"Multi-model endpoint for the wrong job",5:"Self-managed compute beside a managed option",6:"Manual step where automation exists",7:"Custom glue beside a native integration",8:"General orchestrator for an ML pipeline",9:"Trigger that can't reach the target",10:"Tool built for another job",11:"Cost tool mix-up",12:"Purchase option vs workload pattern",13:"Bigger hardware as a reflex",14:"Underpowered hardware for a latency need",15:"Training spread across network boundaries",16:"Big-bang release with no rollback",17:"Hand-set weights when a managed guardrail is asked",18:"Wrong home for models, images or data",19:"Rewriting what can run as-is",20:"Buying time instead of fixing"},
+/* cards: id = source row key (mapping guide) or T1A2:<q> for the 7 new rows. f = red flag number (0 = none), w = why the trap fails, a = anchor, x = equivalence tags (never distract each other) */
+cards:[
+ {id:"3:3.7",room:"pack",cue:"migrate PyTorch scripts, minimal changes",pick:"SageMaker Script Mode",not:"Custom PyTorch container",refs:["D3 T3 Q7"],f:19,w:"a custom container is work that Script Mode avoids.",a:"scriptmode"},
+ {id:"3:1.50",room:"pack",cue:"custom TensorFlow + libraries, BYOC",pick:"custom image in Amazon ECR (BYOC)",not:"Push the image to Docker Hub",refs:["D3 T1 Q50"],f:18,w:"images belong in Amazon ECR, which is integrated and access-controlled; Docker Hub isn't.",a:"ecr",kn:{lvl:"expl",t:"The key mixes two ideas. Script Mode runs your script on AWS's prebuilt framework containers, while Bring Your Own Container means your own image in Amazon ECR that the training job references directly. The ECR part is the pattern to remember; Script Mode isn't required for BYOC (compare T3 Q7).",src:[["Docker containers with SageMaker","https://docs.aws.amazon.com/sagemaker/latest/dg/docker-containers.html"]]}},
+ {id:"T1A2:73",room:"pack",cue:"host on-prem PyTorch weights on a SageMaker endpoint, no retraining, no own image",pick:"model.tar.gz (weights + inference script) in S3 + prebuilt SageMaker PyTorch container",not:"Custom Docker image in ECR",refs:["D3 T1-A2 Q73"],f:19,w:"you would write the Dockerfile and patch the framework and serving stack yourself.",a:"scriptmode",x:["prebuilt"]},
+ {id:"3:2.79",room:"pack",cue:"containerized model across environments, automated",pick:"ECR + EKS + CodePipeline",not:"Docker Hub + Lambda triggers",refs:["D3 T2 Q79"],f:18,w:"Docker Hub is an outside registry, and Lambda triggers are ad hoc next to a CI/CD pipeline.",a:"ecr"},
+ {id:"3:3.58",room:"pack",cue:"IaC for complex containerized microservices",pick:"AWS CDK + Amazon EKS",not:"CDK + ECS on EC2",refs:["D3 T3 Q58"],f:5,w:"ECS on EC2 leaves you managing the servers.",a:"eks"},
+ {id:"3:2.26",room:"pack",cue:"EKS upgrades stay in standard support, least effort",pick:"EKS Auto Mode + standard support upgrade policy",not:"Enable extended support",refs:["D3 T2 Q26"],f:20,w:"extended support postpones upgrades and adds cost instead of keeping you in standard support.",a:"eks"},
+
+ {id:"3:3.3",room:"gym",cue:"cut training energy, keep accuracy",pick:"Trainium instances + Debugger early stopping",not:"Bigger instances finish faster",refs:["D3 T3 Q3"],f:13,w:"over-provisioning wastes energy.",a:"chips"},
+ {id:"3:3.14",room:"gym",cue:"distributed training slowed by the network",pick:"one subnet (one AZ), data close by",not:"Same Region, different AZs",refs:["D3 T3 Q14"],f:15,w:"crossing Availability Zones adds latency between the training nodes.",a:"huddle",kn:{lvl:"expl",t:"The answer pattern holds (keep distributed training nodes close together), but the reasoning is loose. A subnet lives in one Availability Zone, so 'same subnet' really means 'same AZ'. S3 buckets are Regional; data only sits in one AZ with S3 Express One Zone directory buckets, which SageMaker training supports.",src:[["Setting up training jobs to access datasets","https://docs.aws.amazon.com/sagemaker/latest/dg/model-access-training-data.html"]]}},
+ {id:"3:1.6",room:"gym",cue:"back-to-back jobs, slow startup",pick:"SageMaker Warm Pools",not:"Training Compiler for startup",refs:["D3 T1 Q6"],f:10,w:"Training Compiler speeds up training, not job startup.",a:"warmpool"},
+ {id:"3:1.42",room:"gym",cue:"interruptible long training, minimum cost",pick:"Managed Spot Training + checkpoints",not:"Spot, manual On-Demand switch",refs:["D3 T1 Q42"],f:6,w:"a manual switch is slow and risks delays; Managed Spot resumes from checkpoints by itself.",a:"spot"},
+
+ {id:"3:1.7",room:"blue",cue:"IaC across stacks that must talk",pick:"CloudFormation nested stacks, outputs as inputs",not:"CDK stacks without communication",refs:["D3 T1 Q7"],f:0,w:"independent stacks with no inter-stack communication can't work together.",a:"nested"},
+ {id:"3:2.8",room:"blue",cue:"CloudFormation resource that defines the model",pick:"AWS::SageMaker::Model",not:"AWS::SageMaker::Endpoint",refs:["D3 T2 Q8"],f:0,w:"the Endpoint hosts the model; it doesn't define the artifacts, container and role.",a:"nested"},
+ {id:"3:2.67",room:"blue",cue:"maintainable, scalable ML platform across regions",pick:"versioned S3 + per-model endpoints + CloudFormation",not:"One monolithic environment",refs:["D3 T2 Q67"],f:0,w:"a monolith gets hard to scale and update as the number of models grows.",a:"nested"},
+ {id:"T1A2:26",room:"blue",cue:"review CloudFormation template changes before deploy, easy revert, least overhead",pick:"Git repo via CodeConnections + pull requests + CloudFormation Git sync",not:"Git + pipeline source action + manual approval action",refs:["D3 T1-A2 Q26"],f:0,w:"it works, but you keep maintaining a pipeline; Git sync gives the same review and history with less overhead.",a:"gitsync"},
+
+ {id:"3:3.56",room:"line",cue:"end-to-end ML workflow, retraining, lineage",pick:"SageMaker Pipelines",not:"Step Functions, Glue workflows or Airflow",refs:["D3 T3 Q56","D3 T1 Q8","D3 T1 Q56"],f:8,w:"general orchestrators lack ML-native steps, lineage and tuning.",a:"pipelines",x:["pipe"]},
+ {id:"3:1.23",room:"line",cue:"Glue jobs feeding SageMaker Pipelines",pick:"callback step",not:"Glue job as a processing step",refs:["D3 T1 Q23"],f:8,w:"a Glue job isn't a SageMaker processing job; outside jobs join a pipeline through callback steps.",a:"pipelines"},
+ {id:"3:3.61",room:"line",cue:"start pipeline when new S3 data lands",pick:"EventBridge rule → SageMaker pipeline",not:"S3 Event Notification → pipeline",refs:["D3 T3 Q61"],f:9,w:"S3 Event Notifications reach only SNS, SQS, Lambda or EventBridge, not a pipeline.",a:"eventbridge"},
+ {id:"3:1.2",room:"line",cue:"new S3 data must retrain and redeploy",pick:"S3 event trigger → retrain → deploy to an endpoint",not:"S3 Lifecycle rule triggers it",refs:["D3 T1 Q2"],f:9,w:"Lifecycle rules only transition or expire objects; they can't trigger anything.",a:"eventbridge"},
+ {id:"3:1.65",room:"line",cue:"small team, scale fast, low cost",pick:"SageMaker end to end + auto scaling + Pipelines",not:"Manually scaled EC2",refs:["D3 T1 Q65"],f:6,w:"manual scaling is slow and error-prone where auto scaling exists.",a:"pipelines",x:["pipe"]},
+ {id:"T1A2:56",room:"line",cue:"KB answers stale; S3 changes reflected within 1 hour, automated, cheap",pick:"EventBridge Scheduler → Lambda → StartIngestionJob every hour (incremental sync)",not:"S3 Versioning + Event Notifications auto-sync the KB",refs:["D3 T1-A2 Q56"],f:0,w:"knowledge bases don't sync on S3 events by themselves; something must call StartIngestionJob.",a:"eventbridge"},
+
+ {id:"3:2.76",room:"vault",cue:"versioned + approved → auto-deploy, rollback",pick:"Model Registry + EventBridge on approval",not:"ECR image tagged latest",refs:["D3 T2 Q76"],f:16,w:"a mutable latest tag bypasses approval and leaves no stable version to roll back to.",a:"registry",x:["appr"]},
+ {id:"3:1.11",room:"vault",cue:"central model catalog across accounts",pick:"Model Registry + resource-based policy",not:"Central S3 bucket, manual versions",refs:["D3 T1 Q11"],f:18,w:"a bucket with manual versioning has no model lifecycle, approval or governance tooling.",a:"registry"},
+ {id:"4:1.15",room:"vault",cue:"manual approval before deploy, central models",pick:"Pipelines + Model Registry approval status",not:"Model Monitor approves models",refs:["D4 T1 Q15","D3 T1-A2 Q22"],f:10,w:"Model Monitor watches drift and quality after deployment; it has no approval workflow.",a:"registry",x:["appr"],kn:{lvl:"nuance",t:"The human approval itself lives in Model Registry (status PendingManualApproval → Approved). A pipeline condition step can also set the approval status, but it evaluates metrics automatically rather than waiting for a person. If an option offers Model Registry approval + EventBridge, prefer it (as in Domain 3, T2 Q76).",src:[["Update the approval status of a model","https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html"]]}},
+ {id:"4:1.54",room:"vault",cue:"organize model groups, don't disturb them",pick:"Model Registry collections",not:"Move models into new groups",refs:["D4 T1 Q54","D3 T1-A2 Q85"],f:0,w:"moving models breaks the existing groups' lineage, approvals and metadata.",a:"registry"},
+
+ {id:"3:1.5",room:"tower",cue:"critical model, quick rollback, versions",pick:"blue/green + canary with versioning",not:"Multi-model endpoint traffic split",refs:["D3 T1 Q5"],f:4,w:"a multi-model endpoint shares a container; it isn't a rollout tool.",a:"bluegreen",x:["bg"]},
+ {id:"3:2.77",room:"tower",cue:"critical model, best-practice rollback",pick:"blue/green deployment",not:"Weighted split, raise gradually",refs:["D3 T2 Q77"],f:17,w:"hand-set weights lack the baking period and automatic rollback.",a:"bluegreen",x:["bg"]},
+ {id:"3:2.41",room:"tower",cue:"small slice first, then rest in one step",pick:"canary traffic shifting",not:"Linear traffic shifting",refs:["D3 T2 Q41"],f:17,w:"linear shifting moves traffic in many equal steps, not two.",a:"canary",x:["bg"]},
+ {id:"T1A2:18",room:"tower",cue:"four equal traffic increments with waits, alarm rollback",pick:"blue/green with linear traffic shifting",not:"blue/green with canary shifting",refs:["D3 T1-A2 Q18"],f:0,w:"canary is two steps, and its big second step causes the sudden latency change the pipelines can't take.",a:"linear",x:["bg"]},
+
+ {id:"3:3.15",room:"desk",cue:"low latency, ≤5 MB, surges, high availability",pick:"real-time endpoint + auto scaling",not:"Serverless (cold starts)",refs:["D3 T3 Q15"],f:1,w:"cold starts break strict latency.",a:"realtime",x:["rt"]},
+ {id:"3:3.45",room:"desk",cue:"once a day, ≤3.5 MB, ≤60 s",pick:"serverless endpoint, MaxConcurrency 1",not:"Real-time endpoint, 1 copy",refs:["D3 T3 Q45"],f:1,w:"an always-on endpoint pays all day for one daily call.",a:"serverless",x:["sl"]},
+ {id:"3:1.48",room:"desk",cue:"idle periods + sudden spikes, minimize cost",pick:"Serverless Inference",not:"Real-time inference (pays idle)",refs:["D3 T1 Q48"],f:1,w:"real-time instances keep billing through the idle periods.",a:"serverless",x:["sl"]},
+ {id:"3:1.26",room:"desk",cue:"real-time + peak scaling + rollouts",pick:"SageMaker real-time endpoint with auto scaling",not:"Lambda with artifacts in S3",refs:["D3 T1 Q26"],f:1,w:"Lambda is weak for high-throughput, low-latency inference.",a:"realtime",x:["rt"]},
+ {id:"3:2.48",room:"desk",cue:"lightweight model, serverless, spiky traffic",pick:"model in Lambda behind API Gateway",not:"SageMaker endpoint + Lambda",refs:["D3 T2 Q48"],f:0,w:"a SageMaker endpoint is overkill for a lightweight model when you prefer serverless.",a:"lambda"},
+ {id:"3:1.29",room:"desk",cue:"low-latency recs + scalable gen AI",pick:"SageMaker endpoint for recs, EKS for gen AI",not:"Lambda for the large model",refs:["D3 T1 Q29"],f:1,w:"Lambda suits lightweight tasks, not a large model.",a:"realtime",x:["rt"]},
+ {id:"3:2.53",room:"desk",cue:"async too slow for real-time fraud",pick:"real-time inference + alarms on captured-prediction quality",not:"Bigger async instances",refs:["D3 T2 Q53"],f:1,w:"bigger instances don't change async's queue-based design.",a:"realtime",x:["rt"]},
+ {id:"3:3.22",room:"desk",cue:"huge DL training + low-latency inference",pick:"p4d GPUs to train, Inferentia (inf1) to serve",not:"p3 train, CPU inference",refs:["D3 T3 Q22"],f:14,w:"CPU inference becomes the latency bottleneck.",a:"chips"},
+
+ {id:"3:3.5",room:"switch",cue:"many scikit-learn models, real-time, cheap",pick:"Multi-Model Endpoint on real-time inference",not:"Endpoint per model",refs:["D3 T3 Q5"],f:3,w:"one endpoint per model raises cost and management work.",a:"mme",x:["mme"]},
+ {id:"3:1.1",room:"switch",cue:"several models, balance cost and latency",pick:"multi-model endpoint + auto scaling",not:"GPU instance regardless of cost",refs:["D3 T1 Q1"],f:13,w:"a big GPU overpays for latency the models may not need.",a:"mme",x:["mme","as"]},
+ {id:"3:2.38",room:"switch",cue:"several models, same infrastructure, minimize cost",pick:"multi-model endpoint",not:"Multi-container endpoint",refs:["D3 T2 Q38"],f:3,w:"multi-container is for models with different dependencies; it's more complex and costs more.",a:"mme",x:["mme"]},
+ {id:"3:2.47",room:"switch",cue:"share GPUs, per-model accelerators, scale to zero",pick:"inference components",not:"Multi-model GPU endpoint",refs:["D3 T2 Q47"],f:4,w:"a multi-model endpoint can't give each model its own GPUs or scale to zero.",a:"ic"},
+ {id:"3:1.31",room:"switch",cue:"unpredictable spikes, scale down when quiet",pick:"target tracking policy",not:"Scheduled scaling",refs:["D3 T1 Q31"],f:0,w:"scheduled scaling follows the clock and can't react to surprise spikes.",a:"target",x:["as"]},
+ {id:"3:2.22",room:"switch",cue:"single instance, slow, low throughput",pick:"auto scaling with target tracking",not:"Bigger instance + multi-AZ",refs:["D3 T2 Q22"],f:13,w:"multi-AZ adds redundancy, not throughput.",a:"target",x:["as"]},
+ {id:"3:2.49",room:"switch",cue:"unpredictable peaks + idle periods, little management",pick:"SageMaker endpoint auto scaling",not:"Serverless + provisioned concurrency",refs:["D3 T2 Q49"],f:2,w:"provisioned concurrency keeps capacity warm for predictable bursts; it doesn't fit surprise peaks.",a:"target",x:["as"]},
+
+ {id:"3:1.9",room:"acct",cue:"short weekly job, tolerates interruptions",pick:"Spot Instances",not:"6-month Reserved Instances",refs:["D3 T1 Q9"],f:12,w:"Reserved Instance terms are 1 or 3 years, and they're for steady use.",a:"spot"},
+ {id:"3:1.24",room:"acct",cue:"sporadic training + varying inference traffic",pick:"On-Demand training, auto-scaled provisioned inference",not:"Spot for both training and inference",refs:["D3 T1 Q24"],f:12,w:"interruptions hurt live inference.",a:"target"},
+ {id:"3:2.44",room:"acct",cue:"low-latency production + cheap testing",pick:"Inferentia in production, CPU in test",not:"CPU in production too",refs:["D3 T2 Q44"],f:14,w:"CPUs in production miss the low-latency requirement.",a:"chips"},
+ {id:"3:3.60",room:"acct",cue:"rightsize EC2, ECS, Lambda, EBS",pick:"AWS Compute Optimizer",not:"Trusted Advisor or Cost Explorer",refs:["D3 T3 Q60"],f:11,w:"Trusted Advisor runs broad checks and Cost Explorer shows trends; Compute Optimizer rightsizes compute.",a:"optimizer"},
+
+ {id:"3:2.33",room:"studio",cue:"open-source LLM assistant, least overhead",pick:"SageMaker JumpStart + Amazon Lex",not:"Self-managed EKS with GPUs",refs:["D3 T2 Q33"],f:5,w:"you'd build the image and run the cluster and GPU nodes yourself.",a:"jumpstart"},
+ {id:"3:2.56",room:"studio",cue:"fine-tuned HF model behind Bedrock APIs",pick:"Custom Model Import (On-Demand) from same-account S3",not:"Package as an ECR image",refs:["D3 T2 Q56"],f:19,w:"Bedrock import reads model artifacts from S3, not container images.",a:"import"},
+ {id:"3:2.66",room:"studio",cue:"throttled steady load, guaranteed throughput",pick:"Provisioned Throughput (6-month)",not:"More retries, bigger maxTokens",refs:["D3 T2 Q66"],f:20,w:"retries only delay failures, and a bigger maxTokens can make throttling worse.",a:"pt"},
+ {id:"3:2.13",room:"studio",cue:"test each prompt version before use",pick:"CodePipeline + CodeBuild golden-dataset test stage",not:"Guardrail denied topic",refs:["D3 T2 Q13"],f:10,w:"guardrails filter content; they can't validate that output is JSON.",a:"promptmgmt"},
+ {id:"T1A2:2",room:"studio",cue:"reusable prompts with variables, compare variants, switch version without code",pick:"Bedrock Prompt Management: publish versions, pass the prompt version ARN as modelId in Converse",not:"Prompts as versioned S3 objects",refs:["D3 T1-A2 Q2"],f:0,w:"no variables, no variant comparison and no Converse integration, so every Lambda needs custom code.",a:"promptmgmt"},
+ {id:"T1A2:4",room:"studio",cue:"one answer from two separate knowledge bases",pick:"Retrieve on each KB, merge and rank in the app, send top passages to Converse",not:"Both KB IDs in one RetrieveAndGenerate call",refs:["D3 T1-A2 Q4"],f:0,w:"RetrieveAndGenerate takes a single knowledge base.",a:"retrieve"},
+
+ {id:"3:2.65",room:"agent",cue:"agent runs generated code, isolated, no servers",pick:"AgentCore Code Interpreter",not:"Run code in the agent's Lambda",refs:["D3 T2 Q65"],f:0,w:"the code inherits the function's IAM permissions and network access, so there's no isolation.",a:"codeint"},
+ {id:"3:2.83",room:"agent",cue:"remember turns + preferences across weeks",pick:"AgentCore Memory with user preference strategy",not:"Prompt caching",refs:["D3 T2 Q83"],f:10,w:"a prompt cache lasts minutes (up to 1 hour for some models) and extracts nothing.",a:"memory"},
+ {id:"T1A2:61",room:"agent",cue:"deploy existing LangGraph agent, 3-hour sessions, isolated per session, pay per use",pick:"Amazon Bedrock AgentCore Runtime",not:"Lambda + API Gateway + DynamoDB state",refs:["D3 T1-A2 Q61"],f:0,w:"Lambda times out at 15 minutes.",a:"runtime"}
+],
+pairs:[
+ {a:"Real-time inference",b:"Serverless Inference",frame:"Pick {X} when the workload has {D}",da:"strict low latency, surges and high availability",db:"idle gaps and spiky traffic, and cold starts are tolerated",refs:"D3 T3 Q15, D3 T1 Q48, D3 T3 Q45",
+  q:[["low latency, ≤5 MB, surges, high availability","a"],["once a day, ≤3.5 MB, ≤60 s","b"],["idle periods + sudden spikes, minimize cost","b"]]},
+ {a:"Asynchronous Inference",b:"Serverless Inference",frame:"Pick {X} when payloads are {D}",da:"large (up to 1 GB) and the caller can wait (up to 1 hour)",db:"small (≤4 MB) and each request finishes within 60 s",refs:"D2 T3 Q57, D2 T3 Q39, D3 T3 Q45, D3 T1 Q48",
+  q:[["40 MB payloads, fluctuating demand","a"],["once a day, ≤3.5 MB, ≤60 s","b"],["predictable daily burst, managed, low latency (with provisioned concurrency)","b"]]},
+ {a:"AWS Trainium",b:"AWS Inferentia",frame:"Pick {X} for {D}",da:"energy-efficient deep learning training",db:"high-throughput, low-latency inference",refs:"D3 T3 Q3, D3 T2 Q44, D3 T3 Q22",
+  q:[["cut training energy, keep accuracy","a"],["low-latency production at low cost per inference","b"],["the serving side of: huge DL training + low-latency inference","b"]]},
+ {a:"Multi-model endpoint",b:"Inference components",frame:"Pick {X} when several models must {D}",da:"share one container cheaply",db:"get their own accelerators, scale independently and scale to zero",refs:"D3 T2 Q47, D3 T3 Q5",
+  q:[["many scikit-learn models, real-time, cheap","a"],["share GPUs, per-model accelerators, scale to zero","b"],["several models, same infrastructure, minimize cost","a"]]},
+ {a:"Canary traffic shifting",b:"Production variant A/B",frame:"Pick {X} when you want {D}",da:"a managed baking period and automatic rollback",db:"to set the weights, watch and roll back yourself",refs:"D3 T2 Q41, D3 T2 Q77",
+  q:[["small slice first, then the rest in one step, auto rollback","a"],["route 20% of live traffic to a variant, minimal overhead","b"],["validate on a slice during a monitoring period, roll back on alarm","a"]]},
+ {a:"SageMaker Pipelines",b:"AWS Step Functions",frame:"Pick {X} for {D}",da:"ML-native steps, lineage, tuning and versioning",db:"general workflows across many services",refs:"D3 T3 Q56, D3 T1 Q56",
+  q:[["end-to-end ML workflow, retraining, lineage","a"],["a general workflow that coordinates many non-ML services","b"],["automate preprocessing through training and tuning, with versioning","a"]]},
+ {a:"S3 event notification",b:"S3 Lifecycle rule",frame:"Pick {X} to {D}",da:"react to a new upload",db:"transition or expire objects",refs:"D3 T1 Q2, D3 T3 Q61",
+  q:[["new S3 data must retrain and redeploy: what starts it?","a"],["move logs to Glacier after 7 days","b"],["delete expired objects automatically","b"]]},
+ {a:"Script Mode",b:"Bring Your Own Container",frame:"Pick {X} when {D}",da:"a supported framework can run your existing script",db:"you need versions or libraries missing from prebuilt images",refs:"D3 T3 Q7, D3 T1 Q50",
+  q:[["migrate PyTorch scripts, minimal changes","a"],["custom TensorFlow version + libraries the prebuilt images lack","b"],["train TensorFlow with your existing script on the built-in container","a"]]},
+ {a:"AWS CloudFormation",b:"AWS CDK",frame:"Pick {X} for {D}",da:"nested stacks passing outputs as inputs",db:"infrastructure written in a programming language",refs:"D3 T1 Q7, D3 T3 Q58",
+  q:[["IaC across stacks that must talk","a"],["define infrastructure in Python for complex microservices","b"],["template resource that defines the SageMaker model","a"]]},
+ {a:"Amazon EKS",b:"Amazon ECS",frame:"Pick {X} for {D}",da:"Kubernetes orchestration and high-scale gen AI",db:"simpler containers, batch or stateless work",refs:"D3 T3 Q58, D3 T1 Q29",
+  q:[["scalable generative AI model with full control of the environment","a"],["simple stateless batch containers","b"],["complex containerized microservices with advanced orchestration","a"]]},
+ {a:"SageMaker Warm Pools",b:"Managed Spot Training",frame:"Pick {X} when training needs {D}",da:"faster startup for back-to-back jobs",db:"the lowest cost, with interruptions and checkpoints",refs:"D3 T1 Q6, D3 T1 Q42",
+  q:[["back-to-back jobs, slow startup","a"],["interruptible long training, minimum cost","b"],["reuse training instances between consecutive jobs","a"]]},
+ {a:"Canary traffic shifting",b:"Linear traffic shifting",frame:"Pick {X} when traffic should shift {D}",da:"in two steps: a small slice, then all the rest",db:"in equal steps with a wait after each",refs:"D3 T2 Q41, D3 T1-A2 Q18",
+  q:[["small slice first, then the rest in one step","a"],["four equal traffic increments with waits, alarm rollback","b"],["downstream callers can't take a sudden latency change; raise load gradually","b"]]},
+ {a:"Retrieve API",b:"RetrieveAndGenerate API",frame:"Pick {X} when {D}",da:"the app must merge passages from several knowledge bases",db:"one knowledge base answers in a single managed call",refs:"D3 T1-A2 Q4",
+  q:[["one answer from two separate knowledge bases","a"],["simplest managed RAG call over a single knowledge base","b"],["merge and rerank passages yourself before calling Converse","a"]]},
+ {a:"AgentCore Memory",b:"Prompt caching",frame:"Pick {X} to {D}",da:"remember turns and preferences across sessions",db:"cut latency and input-token cost on repeated prompt prefixes",refs:"D3 T2 Q83",
+  q:[["remember turns + preferences across weeks","a"],["a long system prompt is resent on every call","b"],["extract each traveler's seat preference automatically","a"]]},
+ {a:"CloudFormation Git sync",b:"Pipeline manual approval action",frame:"Pick {X} when {D}",da:"templates live in Git, changes are reviewed in pull requests and a merge updates the stack",db:"an existing pipeline must pause until a reviewer approves",refs:"D3 T1-A2 Q26",
+  q:[["review template changes before deploy, least overhead","a"],["add a review gate to a CodePipeline you already run","b"],["revert a template by reverting a commit, no pipeline to maintain","a"]]}
+],
+nums:[
+ {h:"Serverless Inference limits?",v:"≤4 MB payload · ≤60 s per request",r:"D3 T3 Q45"},
+ {h:"Real-time endpoint limits?",v:"≤6 MB payload · millisecond latency",r:"D3 T3 Q15"},
+ {h:"Asynchronous Inference limits?",v:"≤1 GB payload · ≤1 hour · scales to zero",r:"D3 T3 Q45"},
+ {h:"Spot Instances discount?",v:"up to 90% off · interruptible",r:"D3 T1 Q9"},
+ {h:"Commitment terms?",v:"Reserved: 1 or 3 years · SageMaker Savings Plans: 1 or 3 years",r:"D3 T1 Q9, D4 T2 Q36"},
+ {h:"Bedrock Provisioned Throughput terms?",v:"no commitment, 1 month or 6 months; longer = cheaper per hour",r:"D3 T2 Q66"},
+ {h:"Lambda max run time?",v:"15 minutes per invocation",r:"D3 T1-A2 Q61"},
+ {h:"AgentCore Runtime session length?",v:"up to 8 hours, one microVM per session",r:"D3 T1-A2 Q61"},
+ {h:"Model Monitor status?",v:"closed to new customers from July 30, 2026",r:"D3 T2 Q53"}
+]
+};
+</script>
+
+<script id="core">
+/* Pure logic (no DOM): Leitner spacing and interleaved session building. Tested headless. */
+const Core = (() => {
+  const INT = [0, 0, 1, 3, 7, 16]; // days until next review, indexed by box 1–5
+  const pad = n => String(n).padStart(2, '0');
+  const toDay = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const addDays = (ds, n) => { const [y, m, d] = ds.split('-').map(Number); return toDay(new Date(y, m - 1, d + n)); };
+  const fresh = () => ({v: 1, cards: {}, days: {}, drill: {}, mech: {}});
+  function grade(state, id, right, today) {
+    const c = state.cards[id] || {box: 1, seen: 0, right: 0, wrong: 0};
+    c.box = right ? Math.min(5, c.box + 1) : 1;
+    c.due = addDays(today, INT[c.box]);
+    c.seen++; if (right) c.right++; else c.wrong++;
+    c.last = today;
+    state.cards[id] = c;
+    state.days[today] = (state.days[today] || 0) + 1;
+    return c;
+  }
+  const isDue = (c, today) => !!(c && c.seen && c.due <= today);
+  const isNew = c => !(c && c.seen);
+  function shuffle(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const runBreaks = (out, room) => { const n = out.length; return n >= 2 && out[n - 1].room === room && out[n - 2].room === room; };
+  // Order a pool so no room appears 3 times in a row; due cards stay ahead of new cards; big rooms are spread out first.
+  function interleave(pool) {
+    const rest = pool.slice(), out = [];
+    while (rest.length) {
+      const cnt = {}; rest.forEach(c => cnt[c.room] = (cnt[c.room] || 0) + 1);
+      const last = out.length ? out[out.length - 1].room : null, last2 = out.length > 1 ? out[out.length - 2].room : null;
+      let best = -1, bs = -Infinity;
+      rest.forEach((c, i) => {
+        if (runBreaks(out, c.room)) return;
+        const s = (c.due ? 1000 : 0) + (c.room !== last ? 50 : 0) + (c.room !== last2 ? 25 : 0) + cnt[c.room] * 2 - i * 0.01;
+        if (s > bs) { bs = s; best = i; }
+      });
+      if (best < 0) best = 0;
+      out.push(rest.splice(best, 1)[0]);
+    }
+    return out;
+  }
+  // Session: due cards first (oldest due, lowest box), then new cards, capped at n, then interleaved.
+  function buildSession(state, cards, today, n = 20, rnd = Math.random) {
+    const due = cards.filter(c => isDue(state.cards[c.id], today))
+      .sort((a, b) => (state.cards[a.id].due < state.cards[b.id].due ? -1 : state.cards[a.id].due > state.cards[b.id].due ? 1 : state.cards[a.id].box - state.cards[b.id].box));
+    const nw = shuffle(cards.filter(c => isNew(state.cards[c.id])), rnd);
+    const pool = due.map(c => ({id: c.id, room: c.room, due: true})).concat(nw.map(c => ({id: c.id, room: c.room, due: false}))).slice(0, n);
+    return interleave(pool);
+  }
+  // Insert a card back into a queue at or after `from` without making a 3-in-a-row run.
+  function insertSafe(queue, item, from) {
+    for (let p = Math.min(from, queue.length); p <= queue.length; p++) {
+      const t = queue.slice(0, p).concat([item], queue.slice(p));
+      let ok = true; for (let i = 2; i < t.length; i++) if (t[i].room === t[i - 1].room && t[i].room === t[i - 2].room) { ok = false; break; }
+      if (ok) { queue.splice(p, 0, item); return p; }
+    }
+    queue.push(item); return queue.length - 1;
+  }
+  const counts = (state, cards, today) => ({due: cards.filter(c => isDue(state.cards[c.id], today)).length, nw: cards.filter(c => isNew(state.cards[c.id])).length});
+  function nextDue(state, cards, today) { let m = null; cards.forEach(c => { const s = state.cards[c.id]; if (s && s.seen && s.due > today && (!m || s.due < m)) m = s.due; }); return m; }
+  return {INT, toDay, addDays, fresh, grade, isDue, isNew, shuffle, interleave, buildSession, insertSafe, counts, nextDue};
+})();
+</script>
+
+<script id="ui">
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = mq.matches; mq.addEventListener('change', e => { RM = e.matches; });
+const KEY = 'mla-palace-d3-v1';
+const ROOM = Object.fromEntries(D.rooms.map(r => [r.id, r]));
+const ANC = Object.fromEntries(D.anchors.map(a => [a.id, a]));
+const CARDS = D.cards, CI = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const today = () => window.__today || Core.toDay(Date.now());
+let S = load();
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return Object.assign(Core.fresh(), s); } catch (e) {} return Core.fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const icon = (d, sz = 24) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ancSVG = (id, label) => { const a = ANC[id], r = ROOM[a.room]; return `<svg class="ag" viewBox="0 0 64 64" role="img" aria-label="${esc(label || a.name)}" style="--rc:${r.c};--rf:${r.fg}">${a.svg}</svg>`; };
+const refTxt = c => c.refs.join(', ');
+const roomStyle = r => `--rc:${r.c};--rf:${r.fg}`;
+
+/* ---------- room stats ---------- */
+function roomStat(rid) {
+  const cs = CARDS.filter(c => c.room === rid), total = cs.length;
+  let seen = 0, mast = 0; cs.forEach(c => { const s = S.cards[c.id]; if (s && s.seen) { seen++; if (s.box >= 4) mast++; } });
+  const state = !seen ? 'new' : mast / total >= .8 ? 'mastered' : 'learning';
+  return {total, seen, mast, state, label: state === 'new' ? 'New' : state === 'mastered' ? `Mastered, ${mast} of ${total} in box 4–5` : `Learning, ${mast} of ${total} mastered, ${seen} seen`};
+}
+const POS = {1:[1,1],2:[1,2],3:[1,3],4:[1,4],5:[2,4],6:[2,3],7:[2,2],8:[2,1],9:[3,1],10:[3,2],11:[3,3]};
+function renderPlan() {
+  $('#plan').innerHTML = `<svg class="path" viewBox="0 0 4 3" preserveAspectRatio="none" aria-hidden="true"><polyline points=".5,.5 3.5,.5 3.5,1.5 .5,1.5 .5,2.5 3.5,2.5"/></svg>` +
+    D.rooms.map(r => { const m = roomStat(r.id); return `<button class="tile" type="button" data-room="${r.id}" data-m="${m.state}" style="grid-area:${POS[r.n][0]}/${POS[r.n][1]};${roomStyle(r)}" aria-label="Room ${r.n}, ${esc(r.name)}: ${esc(r.topic)}. ${m.label}. Walk this room."><span class="ti">${icon(r.icon)}</span><span class="tname"><b>${r.n}</b>${r.short}</span><span class="tm">${m.mast}/${m.total} mastered</span></button>`; }).join('') +
+    `<div class="tile gate" style="grid-area:3/4" aria-hidden="true">Launch gate →</div>`;
+}
+$('#plan').addEventListener('click', e => { const t = e.target.closest('.tile[data-room]'); if (!t) return; walkI = ROOM[t.dataset.room].n - 1; showTab('walk'); renderWalk(true); $('#p-walk').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); });
+
+function renderToday() {
+  const c = Core.counts(S, CARDS, today());
+  const avail = Math.min(20, c.due + c.nw);
+  $('#dueline').innerHTML = `<span><b>${c.due}</b>due</span><span><b>${c.nw}</b>new</span>`;
+  const b = $('#bStart');
+  if (sess && sess.active) { b.textContent = 'Resume session'; b.disabled = false; $('#todayNote').textContent = `Card ${sess.i + 1} of ${sess.q.length} in progress.`; return; }
+  b.disabled = !avail; b.textContent = avail ? `Start session (${avail} cards)` : 'All caught up';
+  const nd = Core.nextDue(S, CARDS, today());
+  $('#todayNote').textContent = avail ? 'Due cards come first, then new ones. Rooms are mixed: never 3 in a row from one room.' : `All caught up – next cards due ${nd ? (nd === Core.addDays(today(), 1) ? 'tomorrow' : nd) : 'later'}.`;
+}
+function refreshAll() { renderPlan(); renderToday(); if (!$('#p-prog').hidden) renderProg(); }
+
+/* ---------- tabs ---------- */
+const TABS = ['session', 'walk', 'drill', 'mech', 'nums', 'prog'];
+function showTab(id) {
+  TABS.forEach(t => { const on = t === id; $('#t-' + t).setAttribute('aria-selected', on); $('#t-' + t).tabIndex = on ? 0 : -1; $('#p-' + t).hidden = !on; });
+  if (id === 'prog') renderProg();
+  if (id === 'walk') renderWalk(false);
+  if (id !== 'mech') stopMech();
+}
+$('#tablist').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.id.slice(2)); });
+$('#tablist').addEventListener('keydown', e => {
+  const i = TABS.findIndex(t => $('#t-' + t).getAttribute('aria-selected') === 'true');
+  let j = null; if (e.key === 'ArrowRight') j = (i + 1) % TABS.length; else if (e.key === 'ArrowLeft') j = (i + TABS.length - 1) % TABS.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = TABS.length - 1;
+  if (j !== null) { e.preventDefault(); showTab(TABS[j]); $('#t-' + TABS[j]).focus(); }
+});
+
+/* ---------- session ---------- */
+let sess = null; // {active, q:[{id,room,due}], i, results:[], requeued:Set, mode}
+let cs = null;   // current card state
+let mode = 'choose';
+function seeded(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const tagsOf = c => c.x || [];
+const equiv = (c, o) => tagsOf(c).some(t => tagsOf(o).includes(t));
+// 4 options: the pick, the trap, and 2 picks from other rows in the same room (other rooms only if the room has too few non-equivalent rows).
+function optionsFor(card, seed) {
+  const rnd = seeded(seed);
+  const ok = o => o.id !== card.id && o.pick !== card.pick && o.pick !== card.not && !equiv(card, o);
+  let others = Core.shuffle(CARDS.filter(o => o.room === card.room && ok(o)), rnd).slice(0, 2);
+  if (others.length < 2) others = others.concat(Core.shuffle(CARDS.filter(o => o.room !== card.room && ok(o) && !others.includes(o)), rnd).slice(0, 2 - others.length));
+  return Core.shuffle([{t: card.pick, k: 'pick'}, {t: card.not, k: 'trap'}, ...others.map(o => ({t: o.pick, k: 'other', from: o.id}))], rnd);
+}
+function startSession() {
+  if (sess && sess.active) { renderCard(); return; }
+  const q = Core.buildSession(S, CARDS, today(), 20);
+  if (!q.length) { renderSessIdle(); return; }
+  sess = {active: true, q, i: 0, results: [], requeued: new Set()};
+  newCardState(); renderCard(); renderToday();
+}
+function newCardState() { const item = sess.q[sess.i]; cs = {id: item.id, opts: optionsFor(CI[item.id], (sess.i + 1) * 7919 + item.id.length * 131 + Date.now() % 997), picked: null, typed: '', locked: false, conf: null, revealed: false, graded: false, right: null, whyOpen: false}; }
+$('#bStart').addEventListener('click', () => { showTab('session'); startSession(); $('#p-session').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); });
+
+function renderSessIdle(summary) {
+  const c = Core.counts(S, CARDS, today()), avail = Math.min(20, c.due + c.nw), nd = Core.nextDue(S, CARDS, today());
+  let h = '';
+  if (summary) {
+    const r = summary.filter(x => x.right).length, sw = summary.filter(x => !x.right && x.conf === 'sure').length, up = summary.filter(x => x.right).length;
+    h += `<h3>Session complete</h3><div class="sumgrid"><div><b>${r}/${summary.length}</b>right first time</div><div><b>${sw}</b>sure but wrong</div><div><b>${up}</b>moved up a box</div></div>`;
+  }
+  if (avail) h += `${summary ? '' : '<h3>Ready when you are</h3>'}<p>${c.due} due and ${c.nw} new. A session is up to 20 cards.</p><button class="btn main" id="bAgain" type="button">${summary ? 'Another session' : 'Start session'} (${avail})</button>`;
+  else h += `<h3>${summary ? 'And that clears today' : 'All caught up'}</h3><p>All caught up – next cards due ${nd ? (nd === Core.addDays(today(), 1) ? 'tomorrow' : esc(nd)) : 'later'}.</p><p class="chose">Meanwhile, walk the palace or run a contrast drill.</p>`;
+  if (!summary) h += `<p class="chose">Keys: <kbd>1</kbd>–<kbd>4</kbd> choose · <kbd>S</kbd>/<kbd>U</kbd> sure or unsure · <kbd>Space</kbd> reveal · <kbd>→</kbd> next.</p>`;
+  $('#sess').innerHTML = `<div class="empty">${h}</div>`;
+  const b = $('#bAgain'); if (b) b.addEventListener('click', startSession);
+}
+
+function renderCard() {
+  const card = CI[cs.id], r = ROOM[card.room], st = S.cards[card.id];
+  const boxLbl = st && st.seen ? `Box ${st.box}` : 'New card';
+  const optHTML = cs.opts.map((o, i) => {
+    let cls = '', tag = '';
+    if (cs.revealed) { if (o.k === 'pick') { cls = ' is-pick'; tag = '<span class="tag">✓ pick</span>'; } else if (o.k === 'trap') { cls = ' is-trap'; tag = '<span class="tag">trap</span>'; } if (cs.picked === i && o.k !== 'pick') cls += ' is-wrong'; }
+    return `<li><button class="opt${cls}" type="button" data-i="${i}" aria-pressed="${cs.picked === i}" ${cs.revealed ? 'disabled' : ''}><kbd>${i + 1}</kbd><span class="t">${esc(o.t)}</span>${tag}<svg class="crackline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0L52 12l7 6-9 9 5 13"/></svg></button></li>`;
+  }).join('');
+  const typeHTML = `<form class="typef" id="typef"><label>Your answer (a few words)<input id="typed" autocomplete="off" value="${esc(cs.typed)}" ${cs.locked ? 'disabled' : ''}></label><button class="btn" type="submit" ${cs.locked ? 'disabled' : ''}>Lock in</button></form>`;
+  const answered = mode === 'choose' ? cs.picked !== null : cs.locked;
+  $('#sess').innerHTML = `<article class="scard" style="${roomStyle(r)}" aria-labelledby="cueH">
+   <div class="shead"><span class="rbadge">${icon(r.icon, 22)}Room ${r.n} · ${esc(r.name)}</span><span class="sprog">Card ${sess.i + 1} of ${sess.q.length} · ${boxLbl}</span></div>
+   <div class="sbody">
+    <p class="cue" id="cueH"><small>The stem says…</small>${esc(card.cue)}</p>
+    ${cs.revealed ? '' : `<div class="modes" role="group" aria-label="Answer mode"><button class="btn" type="button" data-mode="choose" aria-pressed="${mode === 'choose'}">Choose from 4</button><button class="btn" type="button" data-mode="type" aria-pressed="${mode === 'type'}">Type it</button></div>`}
+    ${mode === 'choose' ? `<ol class="opts" aria-label="Options">${optHTML}</ol>` : typeHTML}
+    ${cs.revealed ? '' : `<div class="conf" role="group" aria-label="How sure are you?"><span class="lbl">How sure?</span><button class="btn" type="button" data-conf="sure" aria-pressed="${cs.conf === 'sure'}" ${answered ? '' : 'disabled'}><kbd>S</kbd>Sure</button><button class="btn" type="button" data-conf="unsure" aria-pressed="${cs.conf === 'unsure'}" ${answered ? '' : 'disabled'}><kbd>U</kbd>Unsure</button></div>
+    <div class="actions"><button class="btn main" type="button" id="bReveal" ${answered && cs.conf ? '' : 'disabled'}><kbd>Space</kbd>Reveal</button><span class="chose" aria-live="polite">${!answered ? (mode === 'choose' ? 'Pick an option first.' : 'Type your answer and lock it in.') : !cs.conf ? 'Now say how sure you are.' : 'Ready to reveal.'}</span></div>`}
+    <div id="backSlot" aria-live="polite">${cs.revealed ? backHTML() : ''}</div>
+   </div></article>`;
+  if (mode === 'type' && !cs.locked) { const inp = $('#typed'); inp.addEventListener('input', () => { cs.typed = inp.value; }); }
+}
+function backHTML() {
+  const card = CI[cs.id], a = ANC[card.a];
+  let h = '<div class="back">';
+  if (mode === 'type' && !cs.graded) {
+    h += `<p class="yours">Your answer: <q>${esc(cs.typed || '(blank)')}</q></p>${pickBlock(card, a, false)}<div class="selfg" role="group" aria-label="Mark yourself"><span class="lbl">Did you have it?</span><button class="btn" type="button" data-self="1"><kbd>1</kbd>I had it</button><button class="btn" type="button" data-self="0"><kbd>2</kbd>I missed it</button></div></div>`;
+    return h;
+  }
+  const sureWrong = !cs.right && cs.conf === 'sure', sureRight = cs.right && cs.conf === 'sure';
+  // FEEDBACK (b): verdict appears only after the learner committed; sure+right gets a quick quiet confirm
+  h += `<p class="verdict ${cs.right ? 'ok' : 'no'}${sureRight ? ' quiet-ok' : ''}"><span class="mk" aria-hidden="true">${cs.right ? '✓' : '✗'}</span>${cs.right ? (cs.conf === 'sure' ? 'Right, and you knew it.' : 'Right. Next time, trust it.') : (sureWrong ? 'Sure, but it was the trap. This is the one worth fixing.' : 'Not this time.')}</p>`;
+  h += pickBlock(card, a, sureWrong);
+  if (card.kn) h += `<div class="knote"><span class="lv">⚠ ${{doubt: 'Key may be wrong', expl: 'Answer stands, explanation off', nuance: 'Defensible, know the caveat'}[card.kn.lvl]}.</span> ${esc(card.kn.t)}${card.kn.src.length ? ' Source: ' + card.kn.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.' : ''}</div>`;
+  if (mode === 'choose' && cs.picked !== null && cs.opts[cs.picked].k === 'other') { const o = CI[cs.opts[cs.picked].from]; h += `<p class="chose">You chose “${esc(o.pick)}”. That's the answer to: <i>${esc(o.cue)}</i>.</p>`; }
+  h += `<div class="actions"><button class="btn" type="button" id="bWhy" aria-expanded="${cs.whyOpen}" aria-controls="whyBox">Why not the trap?</button><button class="btn main" type="button" id="bNext"><kbd>→</kbd>${sess.i + 1 < sess.q.length ? 'Next card' : 'Finish session'}</button></div>`;
+  h += `<div class="why${cs.whyOpen && !RM ? ' fade-up' : ''}" id="whyBox" ${cs.whyOpen ? '' : 'hidden'}><b>✗ ${esc(card.not)}</b>: ${card.f ? `red flag ${card.f}, ${esc(D.flags[card.f].toLowerCase())}: ` : ''}${esc(card.w)}</div>`;
+  return h + '</div>';
+}
+function pickBlock(card, a, sureWrong) {
+  // FEEDBACK (b): on sure+wrong the trap line cracks and the correct anchor object slides in
+  return `<div class="answer"><div class="anc${sureWrong ? ' slide-in' : ''}">${ancSVG(a.id)}<b>${esc(a.name)}</b></div><div><p class="lbl">Pick</p><p class="pick">${esc(card.pick)}</p><p class="trapline${sureWrong && mode === 'type' ? ' cracked' : ''}"><span class="lbl" style="color:var(--red)">Trap</span> <s>${esc(card.not)}</s><svg class="crackline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0L52 12l7 6-9 9 5 13"/></svg></p><p class="hook"><b>${esc(a.svc)}:</b> ${esc(a.hook)}</p><p class="refs">${esc(refTxt(card))}</p></div></div>`;
+}
+function choose(i) { if (cs.revealed || mode !== 'choose') return; cs.picked = i; renderCard(); }
+function setConf(c) { if (cs.revealed) return; const answered = mode === 'choose' ? cs.picked !== null : cs.locked; if (!answered) return; cs.conf = c; renderCard(); }
+function reveal() {
+  const answered = mode === 'choose' ? cs.picked !== null : cs.locked;
+  if (cs.revealed || !answered || !cs.conf) return;
+  cs.revealed = true;
+  if (mode === 'choose') grade(cs.opts[cs.picked].k === 'pick'); else renderCard();
+}
+function grade(right) {
+  cs.right = right; cs.graded = true; cs.whyOpen = !right;
+  Core.grade(S, cs.id, right, today()); save();
+  if (!sess.results.some(x => x.id === cs.id)) sess.results.push({id: cs.id, right, conf: cs.conf});
+  if (!right && !sess.requeued.has(cs.id)) { sess.requeued.add(cs.id); Core.insertSafe(sess.q, {id: cs.id, room: CI[cs.id].room, due: true}, sess.i + 4); }
+  renderCard();
+  if (!right && cs.conf === 'sure' && mode === 'choose') { const b = $(`.opt[data-i="${cs.picked}"]`); if (b) b.classList.add('cracked'); }
+  refreshAll();
+  const nb = $('#bNext'); if (nb) nb.focus({preventScroll: true});
+}
+function next() {
+  if (!cs || !cs.graded) return;
+  sess.i++;
+  if (sess.i >= sess.q.length) { const res = sess.results; sess = null; cs = null; renderSessIdle(res); renderToday(); return; }
+  newCardState(); renderCard(); renderToday();
+  $('#sess').scrollIntoView({behavior: 'auto', block: 'nearest'});
+}
+$('#sess').addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (o && !o.disabled) return choose(+o.dataset.i);
+  const m = e.target.closest('[data-mode]'); if (m && !cs.revealed) { mode = m.dataset.mode; renderCard(); if (mode === 'type') $('#typed')?.focus(); return; }
+  const c = e.target.closest('[data-conf]'); if (c) return setConf(c.dataset.conf);
+  if (e.target.closest('#bReveal')) return reveal();
+  const sg = e.target.closest('[data-self]'); if (sg) return grade(sg.dataset.self === '1');
+  if (e.target.closest('#bWhy')) { cs.whyOpen = !cs.whyOpen; const w = $('#whyBox'); w.hidden = !cs.whyOpen; e.target.closest('#bWhy').setAttribute('aria-expanded', cs.whyOpen); return; }
+  if (e.target.closest('#bNext')) return next();
+});
+$('#sess').addEventListener('submit', e => { if (e.target.id !== 'typef') return; e.preventDefault(); const v = $('#typed').value.trim(); if (!v) { $('#typed').focus(); return; } cs.typed = v; cs.locked = true; renderCard(); $('[data-conf="sure"]')?.focus(); });
+document.addEventListener('keydown', e => {
+  if ($('#p-session').hidden || !sess || !cs || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT')) return;
+  const k = e.key.toLowerCase();
+  if (!cs.revealed && mode === 'choose' && ['1', '2', '3', '4'].includes(k)) { e.preventDefault(); choose(+k - 1); }
+  else if (!cs.revealed && (k === 's' || k === 'u')) { e.preventDefault(); setConf(k === 's' ? 'sure' : 'unsure'); }
+  else if (k === ' ' && !cs.revealed) { e.preventDefault(); reveal(); }
+  else if (cs.revealed && !cs.graded && mode === 'type' && (k === '1' || k === '2')) { e.preventDefault(); grade(k === '1'); }
+  else if (k === 'arrowright' && cs.graded) { e.preventDefault(); next(); }
+});
+
+/* ---------- palace walk ---------- */
+let walkI = 0;
+function renderWalk(moved) {
+  const r = D.rooms[walkI], anchors = D.anchors.filter(a => a.room === r.id);
+  const top = r.top.map(id => CI[id]);
+  const col = POS[r.n][1] - 1, row = POS[r.n][0] - 1;
+  const old = $('#walk .marker');
+  $('#walk').innerHTML = `<div class="walk"><div><div class="mini" aria-label="Route: room ${r.n} of 11">${D.rooms.map(x => `<button type="button" data-w="${x.n - 1}" style="grid-area:${POS[x.n][0]}/${POS[x.n][1]};${roomStyle(x)}" aria-label="Room ${x.n}, ${esc(x.name)}" ${x.n === r.n ? 'aria-current="true"' : ''}>${x.n}</button>`).join('')}<span class="marker" aria-hidden="true"></span></div><p class="chose" style="margin-top:8px">Room ${r.n} of 11 on the route.</p></div>
+   <div class="wroom" style="${roomStyle(r)}">
+    <div class="whead"><span class="ti">${icon(r.icon, 30)}</span><div><h3>${r.n}. ${esc(r.name)}</h3><p>${esc(r.topic)} · ${CARDS.filter(c => c.room === r.id).length} cards</p></div></div>
+    <div class="anchors">${anchors.map(a => `<div class="atile">${ancSVG(a.id)}<div><b>${esc(a.name)}</b><span>${esc(a.svc)}. ${esc(a.hook)}</span></div></div>`).join('')}</div>
+    <div class="recall"><label for="recallT"><b>From memory:</b> which three stem cues lead to this room?</label><textarea id="recallT" placeholder="e.g. a few words per cue"></textarea>
+     <button class="btn" type="button" id="bTop3" aria-expanded="false" aria-controls="top3">Show the top 3</button>
+     <ol class="top3" id="top3" hidden>${top.map(c => `<li>${esc(c.cue)} → <b>${esc(c.pick)}</b></li>`).join('')}</ol></div>
+    <div class="wnav"><button class="btn" type="button" data-step="-1" ${walkI === 0 ? 'disabled' : ''}>← Room ${r.n - 1 || ''}</button><button class="btn main" type="button" data-step="1">${walkI < 10 ? `Room ${r.n + 1} →` : 'Back to the entrance'}</button></div>
+   </div></div>`;
+  const mk = $('#walk .marker');
+  const tf = `translate(calc(${col} * (100% + 6px)), calc(${row} * (100% + 6px)))`;
+  // CUE (a): the "you are here" marker walks from the previous room to this one along the fixed floor plan
+  if (old && moved && !RM) { mk.style.transition = 'none'; mk.style.transform = old.style.transform; mk.offsetWidth; mk.style.transition = ''; }
+  mk.style.transform = tf;
+  $$('.tile[data-room]').forEach(t => t.setAttribute('aria-current', t.dataset.room === r.id));
+}
+$('#walk').addEventListener('click', e => {
+  const s = e.target.closest('[data-step]'); if (s) { walkI = (walkI + +s.dataset.step + 11) % 11; renderWalk(true); return; }
+  const w = e.target.closest('[data-w]'); if (w) { walkI = +w.dataset.w; renderWalk(true); return; }
+  const b = e.target.closest('#bTop3'); if (b) { const o = $('#top3'); o.hidden = !o.hidden; b.setAttribute('aria-expanded', !o.hidden); b.textContent = o.hidden ? 'Show the top 3' : 'Hide the top 3'; }
+});
+
+/* ---------- contrast drill ---------- */
+let pairI = 0, pq = null;
+function renderPairs() { $('#pairs').innerHTML = D.pairs.map((p, i) => `<button type="button" data-p="${i}" aria-current="${i === pairI}">${esc(p.a)} vs ${esc(p.b)}${S.drill[i] === 3 ? '<span class="ok" aria-label="all 3 right">✓</span>' : ''}</button>`).join(''); }
+function renderDrill() {
+  const p = D.pairs[pairI];
+  const [pre, post] = p.frame.split('{X}'); const [mid, end] = post.split('{D}');
+  pq = {k: 0, score: 0, answered: false};
+  $('#drill').innerHTML = `<div class="stage">
+   <div class="vs"><div class="side"><b>${esc(p.a)}</b><p>Pick it${esc(mid)}${esc(p.da)}${esc(end || '')}.</p></div><span class="vsx">vs</span><div class="side"><b>${esc(p.b)}</b><p>Pick it${esc(mid)}${esc(p.db)}${esc(end || '')}.</p></div></div>
+   <p class="morph" id="morph" data-side="a">${esc(pre)}<span class="swap"><span class="sa nm">${esc(p.a)}</span><span class="sb nm" aria-hidden="true">${esc(p.b)}</span></span>${esc(mid)}<span class="swap"><span class="sa"><mark>${esc(p.da)}</mark>${esc(end || '')}.</span><span class="sb" aria-hidden="true"><mark>${esc(p.db)}</mark>${esc(end || '')}.</span></span></p>
+   <div class="actions"><button class="btn" type="button" id="bMorph">Morph ⇄ <span id="morphTo">${esc(p.b)}</span></button><span class="chose">From ${esc(p.refs)}</span></div>
+   <div class="quiz" id="quiz"></div></div>`;
+  renderQ();
+}
+function renderQ() {
+  const p = D.pairs[pairI];
+  if (pq.k >= 3) {
+    S.drill[pairI] = Math.max(S.drill[pairI] || 0, pq.score); save(); renderPairs();
+    $('#quiz').innerHTML = `<p class="qc">${pq.score} of 3 right.</p><div class="row"><button class="btn" type="button" id="bRetry">Again</button><button class="btn main" type="button" id="bNextPair">Next pair →</button></div>`; return;
+  }
+  const [cue] = p.q[pq.k]; pq.answered = false;
+  $('#quiz').innerHTML = `<p class="lbl">Prompt ${pq.k + 1} of 3 · which one?</p><p class="qc">${esc(cue)}</p><div class="row"><button class="btn" type="button" data-s="a">${esc(p.a)}</button><button class="btn" type="button" data-s="b">${esc(p.b)}</button></div><p class="qfb" id="qfb" aria-live="polite"></p>`;
+}
+$('#pairs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; pairI = +b.dataset.p; renderPairs(); renderDrill(); });
+$('#drill').addEventListener('click', e => {
+  const p = D.pairs[pairI];
+  if (e.target.closest('#bMorph')) {
+    // CONTRAST (c): only the service name and the deciding words slide and swap; the rest of the sentence holds still
+    const m = $('#morph'), to = m.dataset.side === 'a' ? 'b' : 'a'; m.dataset.side = to;
+    $$('.sa', m).forEach(x => x.setAttribute('aria-hidden', to !== 'a')); $$('.sb', m).forEach(x => x.setAttribute('aria-hidden', to !== 'b'));
+    $('#morphTo').textContent = to === 'a' ? p.b : p.a; return;
+  }
+  const s = e.target.closest('[data-s]');
+  if (s && !pq.answered) {
+    pq.answered = true; const want = p.q[pq.k][1], ok = s.dataset.s === want;
+    if (ok) pq.score++;
+    // FEEDBACK (b): right/wrong colouring only after the learner commits
+    $$('#quiz [data-s]').forEach(b => { if (b.dataset.s === want) b.classList.add('right'); else if (b === s) b.classList.add('wrong'); b.disabled = true; });
+    $('#qfb').innerHTML = `${ok ? '<b style="color:var(--ok)">Right.</b>' : '<b style="color:var(--red)">It\'s ' + esc(want === 'a' ? p.a : p.b) + '.</b>'} ${esc(want === 'a' ? p.a : p.b)}: ${esc(want === 'a' ? p.da : p.db)}. <button class="btn" type="button" id="bQNext" style="margin-left:8px">Next →</button>`;
+    $('#bQNext').focus(); return;
+  }
+  if (e.target.closest('#bQNext')) { pq.k++; renderQ(); return; }
+  if (e.target.closest('#bRetry')) { renderDrill(); return; }
+  if (e.target.closest('#bNextPair')) { pairI = (pairI + 1) % D.pairs.length; renderPairs(); renderDrill(); }
+});
+
+/* ---------- mechanisms (MECHANISM (d): each shows how a service works; ≤6 s, pausable, replayable) ---------- */
+const T = (x, y = 0) => `translate(${x}px, ${y}px)`;
+const MECH = [
+ {id: 'modes', title: 'Real-time / Serverless / Async / Batch', total: 5000,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Four lanes: real-time, serverless, asynchronous and batch inference">
+   ${[45, 120, 195, 270].map((y, i) => `<text x="8" y="${y + 5}" font-size="15" font-weight="700">${['Real-time', 'Serverless', 'Async', 'Batch'][i]}</text><line x1="105" y1="${y}" x2="385" y2="${y}" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/><text x="105" y="${y + 30}" font-size="13" fill="var(--muted)">${['≤6 MB · milliseconds · always on', '≤4 MB · ≤60 s · cold start', '≤1 GB · ≤1 h · queued · scales to zero', 'whole dataset · offline · no endpoint'][i]}</text>`).join('')}
+   <rect x="392" y="27" width="66" height="36" rx="6" fill="#882255"/><text x="425" y="50" font-size="13" text-anchor="middle" style="fill:#fff">on</text><text id="m1-l1" x="425" y="80" font-size="13" text-anchor="middle" style="opacity:0" font-weight="700">ms</text>
+   <circle id="m1-lamp" cx="425" cy="120" r="17" fill="#F0E442" stroke="currentColor" stroke-width="2" style="opacity:.15"/>
+   ${[300, 324, 348].map(x => `<rect x="${x}" y="180" width="20" height="30" rx="3" fill="none" stroke="var(--muted)" stroke-width="2"/>`).join('')}<rect x="392" y="177" width="66" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="425" y="200" font-size="13" text-anchor="middle">queue</text>
+   <rect x="392" y="252" width="66" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect id="m1-sheet" x="404" y="244" width="42" height="14" rx="2" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <rect id="m1-p1" x="110" y="36" width="18" height="18" rx="2" fill="#E69F00" stroke="currentColor"/>
+   <rect id="m1-p2" x="110" y="113" width="14" height="14" rx="2" fill="#E69F00" stroke="currentColor"/>
+   <rect id="m1-p3" x="110" y="180" width="34" height="30" rx="3" fill="#E69F00" stroke="currentColor"/>
+   <g id="m1-p4"><rect x="110" y="258" width="26" height="8" fill="#E69F00" stroke="currentColor"/><rect x="110" y="266" width="26" height="8" fill="#E69F00" stroke="currentColor"/><rect x="110" y="274" width="26" height="8" fill="#E69F00" stroke="currentColor"/></g></svg>`,
+  anim: [['#m1-p1', 'transform', [[0, T(0)], [150, T(0)], [750, T(262)]]], ['#m1-l1', 'opacity', [[0, 0], [750, 0], [950, 1]]],
+   ['#m1-p2', 'transform', [[0, T(0)], [900, T(0)], [1400, T(225)], [1900, T(225)], [2300, T(268)]]], ['#m1-p2', 'opacity', [[0, 1], [2300, 1], [2500, 0]]], ['#m1-lamp', 'opacity', [[0, .15], [1400, .15], [1900, 1]]],
+   ['#m1-p3', 'transform', [[0, T(0)], [2000, T(0)], [2500, T(186)], [3500, T(186)], [3900, T(250)]]], ['#m1-p3', 'opacity', [[0, 1], [3900, 1], [4100, 0]]],
+   ['#m1-p4', 'transform', [[0, T(0)], [3000, T(0)], [3700, T(268)]]], ['#m1-p4', 'opacity', [[0, 1], [3700, 1], [3900, 0]]], ['#m1-sheet', 'opacity', [[0, 0], [3800, 0], [4200, 1]]]],
+  caps: [[0, 'Real-time: an always-on endpoint answers in milliseconds; payloads up to 6 MB.'], [900, 'Serverless: the first request wakes the endpoint (cold start); ≤4 MB and ≤60 s per request.'], [2000, 'Async: big parcels (up to 1 GB) wait in a queue for up to an hour; the endpoint can scale to zero.'], [3000, 'Batch Transform: no endpoint; a whole dataset is processed offline.'], [4300, 'Payload size and how long the caller can wait decide the mode.']],
+  q: {q: '40 MB payloads arrive at unpredictable times, and callers can wait for the result. Which mode?', o: ['Real-time endpoint', 'Serverless Inference', 'Asynchronous Inference'], a: 2, why: 'Above Serverless’s 4 MB and real-time’s 6 MB; Async takes up to 1 GB and scales with a policy (D2 T3 Q57).'}},
+ {id: 'shift', title: 'Canary vs linear vs all at once', total: 5200,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Traffic bars shifting from the blue fleet to the green fleet in four modes">
+   <defs><pattern id="m2-str" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--green)"/><rect width="3" height="8" fill="rgba(255,255,255,.35)"/></pattern></defs>
+   ${[40, 115, 190, 265].map((y, i) => `<text x="8" y="${y + 5}" font-size="15" font-weight="700">${['All at once', 'Canary', 'Linear', 'Alarm'][i]}</text><rect x="150" y="${y - 14}" width="300" height="28" rx="6" fill="var(--blue)"/><rect id="m2-g${i}" x="150" y="${y - 14}" width="300" height="28" rx="6" fill="url(#m2-str)" style="transform-origin:left center;transform:scaleX(0)"/><text x="150" y="${y + 32}" font-size="13" fill="var(--muted)">${['0 → 100% in one step', '0 → small slice → bake → 100%', '25% · 50% · 75% · 100%, wait after each', '25% → alarm → back to 0% (rollback)'][i]}</text>`).join('')}
+   <text x="455" y="20" font-size="12" text-anchor="end" fill="var(--muted)">blue fleet ▮ · green fleet ▨</text>
+   <text id="m2-bake" x="300" y="120" font-size="14" font-weight="700" text-anchor="middle" style="opacity:0;fill:#fff">baking…</text>
+   ${[40, 115, 190].map((y, i) => `<text id="m2-f${i}" x="300" y="${y + 5}" font-size="13.5" font-weight="700" text-anchor="middle" style="opacity:0;fill:#fff;paint-order:stroke;stroke:#0b4d2a;stroke-width:3px">baking → blue fleet terminated</text>`).join('')}
+   <g id="m2-bell" style="opacity:0"><circle cx="120" cy="265" r="13" fill="var(--red)"/><text x="120" y="270" font-size="15" text-anchor="middle" style="fill:#fff" font-weight="700">!</text></g></svg>`,
+  anim: [['#m2-g0', 'transform', [[0, 'scaleX(0)'], [400, 'scaleX(0)'], [700, 'scaleX(1)']]],
+   ['#m2-g1', 'transform', [[0, 'scaleX(0)'], [400, 'scaleX(0)'], [700, 'scaleX(.1)'], [2300, 'scaleX(.1)'], [2600, 'scaleX(1)']]], ['#m2-bake', 'opacity', [[0, 0], [800, 0], [1000, 1], [2200, 1], [2400, 0]]],
+   ['#m2-g2', 'transform', [[0, 'scaleX(0)'], [400, 'scaleX(0)'], [700, 'scaleX(.25)'], [1500, 'scaleX(.25)'], [1800, 'scaleX(.5)'], [2600, 'scaleX(.5)'], [2900, 'scaleX(.75)'], [3700, 'scaleX(.75)'], [4000, 'scaleX(1)']]],
+   ['#m2-g3', 'transform', [[0, 'scaleX(0)'], [400, 'scaleX(0)'], [700, 'scaleX(.25)'], [1800, 'scaleX(.25)'], [2300, 'scaleX(0)']]], ['#m2-bell', 'opacity', [[0, 0], [1300, 0], [1500, 1]]],
+   ['#m2-f0', 'opacity', [[0, 0], [4300, 0], [4600, 1]]], ['#m2-f1', 'opacity', [[0, 0], [4300, 0], [4600, 1]]], ['#m2-f2', 'opacity', [[0, 0], [4300, 0], [4600, 1]]]],
+  caps: [[0, 'All at once: every request moves to the green fleet in one step.'], [700, 'Canary: a small slice goes to green first, and a baking period watches the CloudWatch alarms.'], [1500, 'Linear: equal steps (25% here) with a wait after each.'], [1800, 'Alarm row: an alarm fires during the shift, so SageMaker rolls traffic back to blue automatically (the same happens if one fires during baking).'], [2600, 'Canary: no alarm, so all remaining traffic moves in one second step.'], [4000, 'Linear reaches 100% after four equal steps.'], [4300, 'Every mode ends with a baking period on the green fleet. If no alarm fires, the blue fleet is terminated and the deployment completes.']],
+  q: {q: 'Downstream callers can’t take a sudden latency change. Move traffic in four equal increments, waiting after each. Which mode?', o: ['Canary', 'Linear', 'All at once'], a: 1, why: 'Linear = equal steps with waits; canary’s big second step is the sudden change (T1-A2 Q18).'}},
+ {id: 'share', title: 'Multi-model endpoint vs inference components', total: 5400,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Left: models loading into one shared container. Right: GPU slices per model scaling to zero">
+   <text x="12" y="24" font-size="15" font-weight="700">Multi-model endpoint</text>
+   <rect x="10" y="40" width="210" height="170" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="30" y="92" width="170" height="80" rx="8" fill="var(--pale)" stroke="var(--muted)"/><text x="115" y="196" font-size="12.5" text-anchor="middle" fill="var(--muted)">one shared container</text>
+   ${['A', 'B', 'C'].map((l, i) => `<g id="m3-c${i}"><rect x="${20 + i * 65}" y="250" width="44" height="28" rx="5" fill="#44AA99" stroke="currentColor"/><text x="${42 + i * 65}" y="269" font-size="14" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">${l}</text></g>`).join('')}
+   <text x="115" y="300" font-size="12.5" text-anchor="middle" fill="var(--muted)">models wait on disk</text>
+   <text x="252" y="24" font-size="15" font-weight="700">Inference components</text>
+   <rect id="m3-inst" x="250" y="40" width="220" height="170" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+   ${[0, 1, 2, 3].map(i => `<rect x="${262 + i * 51}" y="90" width="45" height="80" rx="5" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/>`).join('')}<text x="360" y="72" font-size="12.5" text-anchor="middle" fill="var(--muted)">4 GPU accelerators</text>
+   <g id="m3-a" style="transform-origin:center bottom"><rect x="262" y="90" width="96" height="80" rx="5" fill="#44AA99" stroke="currentColor"/><text x="310" y="135" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">A · 2</text></g>
+   <g id="m3-b" style="transform-origin:center bottom"><rect x="364" y="90" width="45" height="80" rx="5" fill="#44AA99" stroke="currentColor"/><text x="386" y="135" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">B</text></g>
+   <g id="m3-cc" style="transform-origin:center bottom"><rect x="415" y="90" width="45" height="80" rx="5" fill="#44AA99" stroke="currentColor"/><text x="437" y="135" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">C</text></g>
+   <text id="m3-zero" x="360" y="240" font-size="15" text-anchor="middle" font-weight="700" style="opacity:0">0 copies · 0 instances</text>
+   <circle id="m3-req" cx="476" cy="260" r="8" fill="var(--hl)" stroke="currentColor" style="opacity:0"/><text x="352" y="300" font-size="11" text-anchor="middle" fill="var(--muted)">ManagedInstanceScaling MinInstanceCount 0</text></svg>`,
+  anim: [['#m3-c0', 'transform', [[0, T(0)], [200, T(0)], [700, T(50, -135)], [1500, T(50, -135)], [1900, T(0)]]],
+   ['#m3-c1', 'transform', [[0, T(0)], [1700, T(0)], [2200, T(-15, -135)]]],
+   ['#m3-b', 'transform', [[0, 'scaleY(1)'], [2600, 'scaleY(1)'], [2900, 'scaleY(0)']]], ['#m3-cc', 'transform', [[0, 'scaleY(1)'], [2600, 'scaleY(1)'], [2900, 'scaleY(0)']]],
+   ['#m3-a', 'transform', [[0, 'scaleY(1)'], [3300, 'scaleY(1)'], [3600, 'scaleY(0)'], [4700, 'scaleY(0)'], [5100, 'scaleY(1)']]],
+   ['#m3-inst', 'opacity', [[0, 1], [3600, 1], [3900, .25], [4700, .25], [5100, 1]]], ['#m3-zero', 'opacity', [[0, 0], [3700, 0], [3900, 1], [4700, 1], [4900, 0]]],
+   ['#m3-req', 'transform', [[0, T(0)], [4300, T(0)], [4700, T(-60)]]], ['#m3-req', 'opacity', [[0, 0], [4300, 0], [4400, 1], [4800, 1], [5000, 0]]]],
+  caps: [[0, 'Multi-model endpoint: similar models share one container; a model loads into memory when it’s called.'], [2400, 'Inference components: each model gets its own accelerators on the shared GPU instance.'], [2600, 'Quiet hours: each component’s copy count scales down on its own…'], [3600, '…to zero copies and zero instances. Only endpoints that host inference components can do this.'], [4300, 'A request arrives: scaling out from zero takes minutes, and requests fail until capacity is back.']],
+  q: {q: 'Three LLMs must share GPU instances, each with a set number of accelerators, scale independently and scale to zero at night. Which?', o: ['Multi-model endpoint', 'Inference components', 'Serverless with provisioned concurrency'], a: 1, why: 'Only inference components give per-model accelerators and scale to zero; Serverless has no GPUs (T2 Q47).'}},
+ {id: 'scale', title: 'Target tracking vs scheduled vs step scaling', total: 4200,
+  svg: (() => { const tr = [2, 3, 8, 9, 4, 2], rows = [[2, 3, 8, 9, 4, 2], [2, 2, 2, 2, 7, 7], [2, 2, 6, 10, 10, 4]], names = ['Target tracking', 'Scheduled', 'Step']; let s = `<svg viewBox="0 0 480 340" role="img" aria-label="Traffic with a surprise spike and how three scaling policies respond"><text x="8" y="60" font-size="15" font-weight="700">Traffic</text>`;
+    tr.forEach((v, i) => { s += `<rect x="${150 + i * 52}" y="${90 - v * 7}" width="30" height="${v * 7}" rx="3" fill="var(--muted)" opacity=".55"/>`; });
+    s += `<text x="${150 + 2 * 52 + 15}" y="20" font-size="12" text-anchor="middle" fill="var(--red)" font-weight="700">surprise spike</text>`;
+    rows.forEach((row, r) => { const base = 160 + r * 72; s += `<text x="8" y="${base - 10}" font-size="15" font-weight="700">${names[r]}</text><line x1="145" y1="${base}" x2="470" y2="${base}" stroke="var(--line)" stroke-width="2"/>`;
+      row.forEach((v, i) => { s += `<rect x="${150 + i * 52}" y="${base - tr[i] * 6}" width="30" height="${tr[i] * 6}" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/><rect id="m4-${r}-${i}" x="${150 + i * 52}" y="${base - v * 6}" width="30" height="${v * 6}" rx="3" fill="#44AA99" stroke="currentColor" style="opacity:0;transform-origin:center bottom"/>`; }); });
+    return s + `<text x="470" y="335" font-size="12" text-anchor="end" fill="var(--muted)">solid = instances · dashed = what traffic needed</text></svg>`; })(),
+  anim: (() => { const a = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { const t = 400 + i * 600; a.push([`#m4-${r}-${i}`, 'opacity', [[0, 0], [t, 0], [t + 250, 1]]]); a.push([`#m4-${r}-${i}`, 'transform', [[0, 'scaleY(.3)'], [t, 'scaleY(.3)'], [t + 300, 'scaleY(1)']]]); } return a; })(),
+  caps: [[0, 'Traffic: a surprise spike hits in slots 3 and 4.'], [400, 'Each slot, every policy decides how many instances to run.'], [1600, 'Spike: target tracking adds instances to hold its target metric; scheduled scaling stays at its planned 2.'], [2200, 'Step scaling adds a fixed block per alarm band and overshoots.'], [2800, 'Scheduled scaling adds capacity at its planned time, after the spike has passed.'], [3400, 'Quiet again: target tracking scales back down. It fits unpredictable spikes.']],
+  q: {q: 'Traffic spikes unpredictably, and the endpoint should scale down when quiet. Which policy?', o: ['Scheduled scaling', 'Target tracking', 'Manual scaling'], a: 1, why: 'Target tracking keeps a metric such as InvocationsPerInstance near its target in both directions (T1 Q31).'}},
+ {id: 'trigger', title: 'Pipeline triggers and callback steps', total: 5600,
+  svg: `<svg viewBox="0 0 480 350" role="img" aria-label="An S3 upload triggers EventBridge, which starts a SageMaker pipeline; a callback step waits for a Glue job">
+   <path d="M22 40h66l-7 52H29z" fill="#D55E00" stroke="currentColor" stroke-width="2"/><text x="55" y="72" font-size="15" text-anchor="middle" font-weight="700" style="fill:#fff">S3</text>
+   <rect id="m5-doc" x="45" y="4" width="20" height="24" rx="2" fill="var(--card)" stroke="currentColor" style="opacity:0"/>
+   <rect x="200" y="38" width="120" height="44" rx="22" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="260" y="65" font-size="14" text-anchor="middle" font-weight="700">EventBridge rule</text>
+   <line x1="88" y1="60" x2="200" y2="60" stroke="var(--muted)" stroke-width="2"/><line x1="255" y1="82" x2="75" y2="196" stroke="var(--muted)" stroke-width="2"/>
+   <line x1="40" y1="94" x2="40" y2="196" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"/><text x="40" y="150" font-size="18" text-anchor="middle" font-weight="700" fill="var(--red)" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">✗</text>
+   ${['Process', 'Callback', 'Train', 'Register'].map((l, i) => `<rect x="${20 + i * 115}" y="198" width="95" height="50" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><rect id="m5-s${i}" x="${20 + i * 115}" y="198" width="95" height="50" rx="8" fill="#D55E00" style="opacity:0"/><text x="${67 + i * 115}" y="228" font-size="14" text-anchor="middle" font-weight="700">${l}</text>`).join('')}
+   <rect id="m5-tk" x="157" y="176" width="26" height="16" rx="2" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <rect x="135" y="275" width="95" height="42" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><text x="182" y="294" font-size="13" text-anchor="middle" font-weight="700">Glue job</text><rect x="145" y="303" width="75" height="6" rx="3" fill="var(--line)"/><rect id="m5-bar" x="145" y="303" width="75" height="6" rx="3" fill="#D55E00" style="transform-origin:left center;transform:scaleX(0)"/>
+   <circle id="m5-d1" cx="55" cy="60" r="7" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <circle id="m5-d2" cx="67" cy="198" r="7" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <circle id="m5-d3" cx="182" cy="275" r="7" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <text x="240" y="342" font-size="11" text-anchor="middle" fill="var(--red)">✗ S3 Event Notifications can’t target a pipeline (only SNS, SQS, Lambda, EventBridge)</text></svg>`,
+  anim: [['#m5-doc', 'opacity', [[0, 0], [100, 1], [500, 1], [600, 0]]], ['#m5-doc', 'transform', [[0, T(0)], [100, T(0)], [500, T(0, 40)]]],
+   ['#m5-d1', 'opacity', [[0, 0], [500, 0], [550, 1], [1600, 1], [1700, 0]]], ['#m5-d1', 'transform', [[0, T(0)], [550, T(0)], [1000, T(205, 0)], [1100, T(205, 0)], [1600, T(12, 138)]]],
+   ['#m5-s0', 'opacity', [[0, 0], [1600, 0], [1800, .35]]],
+   ['#m5-d2', 'opacity', [[0, 0], [1800, 0], [1850, 1], [2100, 1], [2200, 0]]], ['#m5-d2', 'transform', [[0, T(0)], [1850, T(0)], [2100, T(115, 0)]]],
+   ['#m5-s1', 'opacity', [[0, 0], [2100, 0], [2300, .35]]], ['#m5-tk', 'opacity', [[0, 0], [2100, 0], [2300, 1]]],
+   ['#m5-bar', 'transform', [[0, 'scaleX(0)'], [2300, 'scaleX(0)'], [3800, 'scaleX(1)']]],
+   ['#m5-d3', 'opacity', [[0, 0], [3800, 0], [3850, 1], [4200, 1], [4300, 0]]], ['#m5-d3', 'transform', [[0, T(0)], [3850, T(0)], [4200, T(0, -27)]]],
+   ['#m5-tk', 'transform', [[0, T(0)], [4200, T(0)], [4500, T(115, 0)]]],
+   ['#m5-s2', 'opacity', [[0, 0], [4400, 0], [4600, .35]]], ['#m5-s3', 'opacity', [[0, 0], [5000, 0], [5200, .35]]]],
+  caps: [[0, 'New training data lands in S3.'], [550, 'EventBridge (enabled on the bucket) matches the upload and starts the pipeline: pipelines are EventBridge targets.'], [2100, 'Callback step: the pipeline hands out a token and waits while an outside Glue job runs.'], [3800, 'Glue finishes and returns the token; its output in S3 feeds the next step.'], [4400, 'Training and registration continue, with no cron jobs or glue scripts.']],
+  q: {q: 'Existing AWS Glue jobs must feed a SageMaker pipeline with the least operational overhead. Which?', o: ['Glue job as a processing step', 'Callback step', 'EventBridge rule plus a Lambda that passes metadata'], a: 1, why: 'Callback steps wait on outside jobs; Glue can’t be a processing step, and EventBridge + Lambda adds glue (T1 Q23).'}},
+ {id: 'approve', title: 'Registry approval → deploy → rollback', total: 5200,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="A model version is approved in Model Registry, EventBridge triggers deployment, then a rollback redeploys the previous version">
+   <text x="15" y="22" font-size="14" font-weight="700">Model package group</text><rect x="15" y="32" width="205" height="160" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/>
+   <text x="28" y="72" font-size="13.5">v1 · Approved</text><text x="28" y="112" font-size="13.5" font-weight="700">v2 · Approved</text><text x="28" y="152" font-size="13.5">v3 ·</text>
+   <text id="m6-p" x="60" y="152" font-size="13" fill="var(--muted)">PendingManualApproval</text><text id="m6-a" x="60" y="152" font-size="13.5" font-weight="700" style="opacity:0">Approved</text>
+   <g id="m6-stamp" style="opacity:0;transform-origin:center"><rect x="120" y="160" width="92" height="26" rx="4" fill="none" stroke="#0072B2" stroke-width="3" transform="rotate(-10 166 173)"/><text x="166" y="178" font-size="13" font-weight="700" text-anchor="middle" fill="#0072B2" transform="rotate(-10 166 173)">APPROVED</text></g>
+   <rect x="262" y="38" width="120" height="40" rx="20" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="322" y="63" font-size="14" text-anchor="middle" font-weight="700">EventBridge</text>
+   <rect x="262" y="118" width="120" height="40" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="322" y="143" font-size="14" text-anchor="middle" font-weight="700">Deploy</text>
+   <rect x="280" y="220" width="185" height="62" rx="10" fill="#0072B2"/><text x="372" y="244" font-size="14" text-anchor="middle" font-weight="700" style="fill:#fff">Production endpoint</text>
+   <text id="m6-e2" x="372" y="268" font-size="14" text-anchor="middle" style="fill:#fff">serving v2</text><text id="m6-e3" x="372" y="268" font-size="14" text-anchor="middle" style="fill:#fff;opacity:0">serving v3</text>
+   <circle id="m6-d" cx="220" cy="148" r="7" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <circle id="m6-r" cx="220" cy="108" r="7" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <text id="m6-rb" x="100" y="226" font-size="14" font-weight="700" text-anchor="middle" fill="var(--red)" style="opacity:0">Rollback: redeploy v2</text></svg>`,
+  anim: [['#m6-stamp', 'opacity', [[0, 0], [800, 0], [1000, 1]]], ['#m6-stamp', 'transform', [[0, 'scale(1.6)'], [800, 'scale(1.6)'], [1050, 'scale(1)']]],
+   ['#m6-p', 'opacity', [[0, 1], [900, 1], [1000, 0]]], ['#m6-a', 'opacity', [[0, 0], [900, 0], [1000, 1]]],
+   ['#m6-d', 'opacity', [[0, 0], [1300, 0], [1350, 1], [2600, 1], [2700, 0]]], ['#m6-d', 'transform', [[0, T(0)], [1350, T(0)], [1800, T(102, -90)], [2200, T(102, -10)], [2600, T(152, 90)]]],
+   ['#m6-e2', 'opacity', [[0, 1], [2600, 1], [2700, 0], [4500, 0], [4600, 1]]], ['#m6-e3', 'opacity', [[0, 0], [2600, 0], [2700, 1], [4500, 1], [4600, 0]]],
+   ['#m6-rb', 'opacity', [[0, 0], [3600, 0], [3800, 1]]],
+   ['#m6-r', 'opacity', [[0, 0], [3800, 0], [3850, 1], [4500, 1], [4600, 0]]], ['#m6-r', 'transform', [[0, T(0)], [3850, T(0)], [4500, T(152, 140)]]]],
+  caps: [[0, 'Each fine-tuned model is a version in a model package group; new ones start as PendingManualApproval.'], [800, 'A reviewer sets the status to Approved.'], [1300, 'SageMaker emits a state-change event; an EventBridge rule that matches Approved starts the deployment.'], [2700, 'The production endpoint now serves the approved version.'], [3600, 'Rollback: redeploy the previous approved version from the same group.']],
+  q: {q: 'Monthly fine-tunes must be versioned, approved by a reviewer, deployed automatically after approval, and easy to roll back. Which?', o: ['New ECR image tagged latest', 'Model Registry version + EventBridge rule on approval', 'Dated S3 prefixes and a manual endpoint update'], a: 1, why: 'Registry records versions and approval; the approval event triggers deployment; earlier approved versions stay redeployable (T2 Q76).'}},
+ {id: 'cicd', title: 'ML CI/CD: commit → test → approve → deploy', total: 5600,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="A CodePipeline with source, build, image, approval and deploy stages; a failing test stops a second run">
+   <text x="4" y="22" font-size="15" font-weight="700">CodePipeline</text>
+   <rect id="c-doc" x="38" y="2" width="20" height="24" rx="2" fill="var(--card)" stroke="currentColor" style="opacity:0"/>
+   <line x1="48" y1="65" x2="432" y2="65" stroke="var(--line)" stroke-width="3"/>
+   ${[['Source', 'Git commit'], ['Build', 'CodeBuild'], ['Image', 'Amazon ECR'], ['Approve', 'manual action'], ['Deploy', 'EKS / endpoint']].map(([a, b], i) => `<rect x="${4 + i * 96}" y="40" width="88" height="50" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><rect id="c-s${i}" x="${4 + i * 96}" y="40" width="88" height="50" rx="8" fill="#D55E00" style="opacity:0"/><text x="${48 + i * 96}" y="62" font-size="14" text-anchor="middle" font-weight="700">${a}</text><text x="${48 + i * 96}" y="80" font-size="11.5" text-anchor="middle" fill="var(--muted)">${b}</text>`).join('')}
+   <rect x="112" y="98" width="72" height="6" rx="3" fill="var(--line)"/><rect id="c-bar" x="112" y="98" width="72" height="6" rx="3" fill="#D55E00" style="transform-origin:left center;transform:scaleX(0)"/>
+   <text id="c-tick" x="148" y="122" font-size="12.5" text-anchor="middle" font-weight="700" style="opacity:0">✓ tests pass</text>
+   <text id="c-stamp" x="336" y="112" font-size="12.5" text-anchor="middle" font-weight="700" style="opacity:0">✓ approved</text>
+   <text id="c-live" x="432" y="112" font-size="12.5" text-anchor="middle" font-weight="700" style="opacity:0">live</text>
+   <circle id="c-p" cx="48" cy="65" r="8" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <text x="4" y="150" font-size="14" font-weight="700">Next commit</text>
+   <line x1="48" y1="166" x2="432" y2="166" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+   <circle id="c-f" cx="48" cy="166" r="8" style="fill:var(--red)" stroke="currentColor" style="opacity:0"/>
+   <g id="c-x" style="opacity:0"><text x="144" y="200" font-size="20" text-anchor="middle" font-weight="700" style="fill:var(--red)">✗</text><text x="164" y="194" font-size="13" style="fill:var(--red)" font-weight="700">golden-dataset test fails</text><text x="164" y="211" font-size="13" style="fill:var(--red)">the pipeline stops; nothing is deployed</text></g>
+   <text id="c-t1" x="4" y="262" font-size="13" style="fill:var(--red);opacity:0">✗ Docker Hub + Lambda triggers: outside registry, ad hoc glue</text>
+   <text id="c-t2" x="4" y="290" font-size="13" style="fill:var(--red);opacity:0">✗ Guardrail denied topic: filters content, can’t check JSON output</text></svg>`,
+  anim: [['#c-doc', 'opacity', [[0, 0], [100, 1], [400, 1], [500, 0]]], ['#c-doc', 'transform', [[0, T(0)], [100, T(0)], [400, T(0, 30)]]],
+   ['#c-p', 'opacity', [[0, 0], [350, 0], [400, 1], [3500, 1], [3600, 0]]], ['#c-p', 'transform', [[0, T(0)], [400, T(0)], [800, T(96)], [1500, T(96)], [1800, T(192)], [2200, T(288)], [2900, T(288)], [3300, T(384)]]],
+   ['#c-s0', 'opacity', [[0, 0], [400, 0], [550, .35]]], ['#c-s1', 'opacity', [[0, 0], [800, 0], [950, .35]]], ['#c-s2', 'opacity', [[0, 0], [1800, 0], [1950, .35]]], ['#c-s3', 'opacity', [[0, 0], [2200, 0], [2350, .35]]], ['#c-s4', 'opacity', [[0, 0], [3300, 0], [3450, .35]]],
+   ['#c-bar', 'transform', [[0, 'scaleX(0)'], [900, 'scaleX(0)'], [1500, 'scaleX(1)']]], ['#c-tick', 'opacity', [[0, 0], [1500, 0], [1650, 1]]],
+   ['#c-stamp', 'opacity', [[0, 0], [2600, 0], [2800, 1]]], ['#c-live', 'opacity', [[0, 0], [3400, 0], [3600, 1]]],
+   ['#c-f', 'opacity', [[0, 0], [3700, 0], [3750, 1]]], ['#c-f', 'transform', [[0, T(0)], [3750, T(0)], [4200, T(96)]]], ['#c-x', 'opacity', [[0, 0], [4300, 0], [4500, 1]]],
+   ['#c-t1', 'opacity', [[0, 0], [4800, 0], [5000, 1]]], ['#c-t2', 'opacity', [[0, 0], [5100, 0], [5300, 1]]]],
+  caps: [[0, 'A commit lands in the Git source, and CodePipeline starts.'], [800, 'Build stage: CodeBuild runs the tests, here a golden-dataset test that the output is valid JSON.'], [1800, 'The container image goes to Amazon ECR, the integrated, access-controlled registry.'], [2200, 'A manual approval action holds the release until a reviewer approves.'], [3300, 'Deploy stage: the new version rolls out (here to EKS). Every environment gets the same automated path.'], [3700, 'Next commit: the test fails, so the pipeline stops and nothing is deployed.'], [4800, 'Not these: Docker Hub plus Lambda triggers is an outside registry and ad hoc glue; a guardrail filters content but can’t validate JSON.']],
+  q: {q: 'Each new prompt version must pass a golden-dataset test (valid JSON output) before it is used. Which?', o: ['A CodePipeline with a CodeBuild test stage', 'A guardrail denied topic', 'Docker Hub plus Lambda triggers'], a: 0, why: 'Guardrails filter content and can’t validate JSON; Docker Hub + Lambda triggers is ad hoc next to a CI/CD pipeline (T2 Q13, T2 Q79).'}},
+ {id: 'container', title: 'Prebuilt container vs your own (BYOC)', total: 5000,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Left: a script or model.tar.gz runs in an AWS prebuilt framework container. Right: a Dockerfile builds your image, stored in Amazon ECR">
+   <text x="12" y="24" font-size="15" font-weight="700">Prebuilt container</text><text x="12" y="42" font-size="12.5" fill="var(--muted)">Script Mode · model.tar.gz</text>
+   <g id="k-scr"><rect x="20" y="60" width="74" height="40" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="57" y="85" font-size="13" text-anchor="middle" font-weight="700">script.py</text></g>
+   <g id="k-tar"><rect x="110" y="60" width="104" height="40" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="162" y="78" font-size="13" text-anchor="middle" font-weight="700">model.tar.gz</text><text x="162" y="93" font-size="10.5" text-anchor="middle" fill="var(--muted)">weights + inference script</text></g>
+   <rect x="20" y="140" width="194" height="70" rx="10" fill="#E69F00"/><text x="117" y="168" font-size="14" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">AWS framework container</text><text x="117" y="188" font-size="12" text-anchor="middle" style="fill:#0d0f1a">PyTorch · TensorFlow …</text>
+   <text id="k-in" x="117" y="128" font-size="12.5" text-anchor="middle" font-weight="700" style="opacity:0">your code + the AWS-supplied stack</text>
+   <line x1="117" y1="210" x2="117" y2="236" stroke="var(--muted)" stroke-width="2"/>
+   <g id="k-run" style="opacity:0"><rect x="42" y="236" width="150" height="30" rx="15" fill="var(--hl)" stroke="currentColor"/><text x="117" y="256" font-size="13.5" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">train / serve ▶</text></g>
+   <line x1="240" y1="14" x2="240" y2="270" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+   <text x="256" y="24" font-size="15" font-weight="700">Bring your own container</text><text x="256" y="42" font-size="12.5" fill="var(--muted)">BYOC · missing versions or libraries</text>
+   <rect x="262" y="60" width="96" height="40" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="310" y="78" font-size="13" text-anchor="middle" font-weight="700">Dockerfile</text><text x="310" y="93" font-size="10.5" text-anchor="middle" fill="var(--muted)">+ your libraries</text>
+   <rect x="262" y="130" width="206" height="80" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="272" y="150" font-size="14" font-weight="700">Amazon ECR</text>
+   <g id="b-img" style="opacity:0"><rect x="374" y="60" width="90" height="40" rx="4" fill="#E69F00" stroke="currentColor"/><text x="419" y="85" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">your image</text></g>
+   <g id="b-hub" style="opacity:0"><rect x="262" y="236" width="96" height="30" rx="6" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/><text x="310" y="256" font-size="12.5" text-anchor="middle" style="fill:var(--red)">Docker Hub</text><path d="M264 238l92 26M356 238l-92 26" stroke="var(--red)" stroke-width="2.5"/></g>
+   <g id="b-run" style="opacity:0"><line x1="419" y1="210" x2="419" y2="236" stroke="var(--muted)" stroke-width="2"/><rect x="372" y="236" width="96" height="30" rx="15" fill="var(--hl)" stroke="currentColor"/><text x="420" y="256" font-size="13.5" text-anchor="middle" font-weight="700" style="fill:#0d0f1a">job ▶</text></g>
+   <text id="r1" x="12" y="298" font-size="13" font-weight="700" style="opacity:0">A supported framework can run your script → prebuilt container</text>
+   <text id="r2" x="12" y="318" font-size="13" font-weight="700" style="opacity:0">Versions or libraries missing from it → your own image in ECR</text></svg>`,
+  anim: [['#k-scr', 'transform', [[0, T(0)], [300, T(0)], [900, T(40, 90)]]], ['#k-scr', 'opacity', [[0, 1], [900, 1], [1100, 0]]],
+   ['#k-tar', 'transform', [[0, T(0)], [600, T(0)], [1200, T(-46, 90)]]], ['#k-tar', 'opacity', [[0, 1], [1200, 1], [1400, 0]]],
+   ['#k-in', 'opacity', [[0, 0], [1100, 0], [1400, 1]]], ['#k-run', 'opacity', [[0, 0], [1500, 0], [1800, 1]]],
+   ['#b-img', 'opacity', [[0, 0], [2200, 0], [2500, 1]]], ['#b-img', 'transform', [[0, T(0)], [2700, T(0)], [3300, T(-4, 100)]]],
+   ['#b-hub', 'opacity', [[0, 0], [3400, 0], [3700, 1]]], ['#b-run', 'opacity', [[0, 0], [3900, 0], [4200, 1]]],
+   ['#r1', 'opacity', [[0, 0], [4400, 0], [4700, 1]]], ['#r2', 'opacity', [[0, 0], [4500, 0], [4800, 1]]]],
+  caps: [[0, 'Prebuilt: bring only your script (Script Mode), or your weights plus an inference script packed as model.tar.gz in S3.'], [600, 'They run inside the AWS framework container: you write no Dockerfile and patch no framework or serving stack.'], [1500, 'The prebuilt container trains or serves with your code.'], [2200, 'Bring your own container: a Dockerfile adds the versions and libraries the prebuilt images lack, and builds your image.'], [2700, 'Your image lives in Amazon ECR, which is integrated and access-controlled; the job references it directly.'], [3400, 'Not Docker Hub: an outside registry.'], [4400, 'Rule: a supported framework can run your script → prebuilt. Versions or libraries missing → your own image in ECR.']],
+  q: {q: 'On-premises PyTorch weights must be hosted on a SageMaker endpoint: no retraining, and no building your own image. Which?', o: ['model.tar.gz (weights + inference script) in S3 with the prebuilt PyTorch container', 'A custom Docker image in Amazon ECR', 'A custom image pushed to Docker Hub'], a: 0, why: 'A custom image means writing the Dockerfile and patching the framework and serving stack yourself; Docker Hub isn’t the integrated registry (T1-A2 Q73, T1 Q50).'}},
+ {id: 'stacks', title: 'Cross-stack IaC: outputs become inputs', total: 5200,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Nested CloudFormation stacks pass outputs as inputs; AWS::SageMaker::Model defines the model and the Endpoint hosts it; Git sync reviews and reverts template changes">
+   <text x="8" y="22" font-size="15" font-weight="700">Parent stack (nested stacks)</text>
+   <rect x="8" y="32" width="312" height="200" rx="10" fill="none" stroke="#009E73" stroke-width="2.5" stroke-dasharray="7 5"/>
+   <rect id="n-p" x="8" y="32" width="312" height="200" rx="10" fill="#009E73" style="opacity:0"/>
+   <rect x="20" y="50" width="104" height="70" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><rect id="n-b" x="20" y="50" width="104" height="70" rx="8" fill="#009E73" style="opacity:0"/>
+   <text x="72" y="72" font-size="14" text-anchor="middle" font-weight="700">Base stack</text><text x="72" y="92" font-size="11.5" text-anchor="middle" fill="var(--muted)">Outputs:</text><text x="72" y="107" font-size="11.5" text-anchor="middle" fill="var(--muted)">S3 path · IAM role</text>
+   <line x1="124" y1="85" x2="152" y2="85" stroke="var(--muted)" stroke-width="2"/><text x="138" y="140" font-size="11" text-anchor="middle" fill="var(--muted)">outputs → inputs</text>
+   <rect x="152" y="50" width="158" height="78" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><rect id="n-m" x="152" y="50" width="158" height="78" rx="8" fill="#009E73" style="opacity:0"/>
+   <text x="231" y="70" font-size="13.5" text-anchor="middle" font-weight="700">Model stack</text><text x="231" y="89" font-size="11.5" text-anchor="middle" font-weight="700">AWS::SageMaker::Model</text>
+   <text id="n-def" x="231" y="110" font-size="11" text-anchor="middle" style="opacity:0">artifacts · container · role</text>
+   <rect id="n-note" x="104" y="77" width="26" height="16" rx="2" fill="var(--hl)" stroke="currentColor" style="opacity:0"/>
+   <line x1="231" y1="128" x2="231" y2="152" stroke="var(--muted)" stroke-width="2"/>
+   <rect x="152" y="152" width="158" height="62" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><rect id="n-e" x="152" y="152" width="158" height="62" rx="8" fill="#009E73" style="opacity:0"/>
+   <text x="231" y="176" font-size="10.5" text-anchor="middle" font-weight="700">AWS::SageMaker::Endpoint</text><text id="n-host" x="231" y="198" font-size="11.5" text-anchor="middle" style="opacity:0">hosts it; doesn’t define it</text>
+   <text x="334" y="44" font-size="15" font-weight="700">Git sync</text>
+   <g id="g-pr" style="opacity:0"><rect x="334" y="56" width="138" height="38" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="403" y="73" font-size="13" text-anchor="middle" font-weight="700">pull request</text><text x="403" y="88" font-size="11" text-anchor="middle" fill="var(--muted)">review the change</text></g>
+   <g id="g-mg" style="opacity:0"><rect x="334" y="106" width="138" height="38" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="403" y="123" font-size="13" text-anchor="middle" font-weight="700">merge</text><text x="403" y="138" font-size="11" text-anchor="middle" fill="var(--muted)">the stack updates</text><line x1="334" y1="125" x2="322" y2="125" stroke="var(--muted)" stroke-width="2"/></g>
+   <g id="g-rv" style="opacity:0"><rect x="334" y="156" width="138" height="38" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="403" y="173" font-size="13" text-anchor="middle" font-weight="700">revert the commit</text><text x="403" y="188" font-size="11" text-anchor="middle" fill="var(--muted)">back to the last version</text></g>
+   <text id="n-t1" x="8" y="266" font-size="13" style="fill:var(--red);opacity:0">✗ CDK stacks with no communication: they can’t work together</text>
+   <text id="n-t2" x="8" y="294" font-size="13" style="fill:var(--red);opacity:0">✗ One monolithic environment: hard to scale as models grow</text></svg>`,
+  anim: [['#n-b', 'opacity', [[0, 0], [100, 0], [400, .35]]], ['#n-note', 'opacity', [[0, 0], [500, 0], [600, 1], [1200, 1], [1350, 0]]], ['#n-note', 'transform', [[0, T(0)], [600, T(0)], [1200, T(52)]]],
+   ['#n-m', 'opacity', [[0, 0], [1300, 0], [1500, .35]]], ['#n-def', 'opacity', [[0, 0], [1400, 0], [1700, 1]]],
+   ['#n-e', 'opacity', [[0, 0], [2000, 0], [2200, .35]]], ['#n-host', 'opacity', [[0, 0], [2100, 0], [2400, 1]]],
+   ['#g-pr', 'opacity', [[0, 0], [2800, 0], [3100, 1]]], ['#g-mg', 'opacity', [[0, 0], [3300, 0], [3600, 1]]], ['#n-p', 'opacity', [[0, 0], [3600, 0], [3800, .12], [4200, 0]]], ['#g-rv', 'opacity', [[0, 0], [3900, 0], [4200, 1]]],
+   ['#n-t1', 'opacity', [[0, 0], [4500, 0], [4700, 1]]], ['#n-t2', 'opacity', [[0, 0], [4800, 0], [5000, 1]]]],
+  caps: [[0, 'Nested stacks: the base stack declares outputs (here an S3 path and an IAM role).'], [600, 'Those outputs are passed in as the next stack’s inputs, so the stacks work together.'], [1300, 'AWS::SageMaker::Model defines the model: its artifacts, container and role.'], [2000, 'AWS::SageMaker::Endpoint hosts that model; it doesn’t define it.'], [2800, 'CloudFormation Git sync: template changes are reviewed in a pull request…'], [3300, '…merging updates the stack, and reverting the commit goes back. There is no pipeline to maintain.'], [4500, 'Not these: CDK stacks with no communication can’t work together; one monolithic environment gets hard to scale and update as models grow.']],
+  q: {q: 'Infrastructure is split across stacks that must pass values to each other. Which approach?', o: ['CloudFormation nested stacks, outputs passed as inputs', 'CDK stacks with no communication between them', 'One monolithic environment for everything'], a: 0, why: 'Stacks with no inter-stack communication can’t work together, and a monolith gets hard to scale and update as models grow (T1 Q7, T2 Q67).'}}
+];
+let mechI = 0, M = null; // {anims, master, raf, playing}
+function renderMlist() { $('#mlist').innerHTML = MECH.map((m, i) => `<button type="button" data-m="${i}" aria-current="${i === mechI}">${esc(m.title)}${S.mech[m.id] ? ' ✓' : ''}</button>`).join(''); }
+function renderMech() {
+  stopMech(); const m = MECH[mechI];
+  $('#mech').innerHTML = `<div class="mech"><div><div class="mstage" id="mstage">${m.svg}</div>
+    <div class="mctrl"><button class="btn main" type="button" id="mPlay">▶ Play</button><button class="btn" type="button" id="mReplay">↺ Replay</button><span class="chose" id="mTime" aria-live="off"></span></div></div>
+   <div><ol class="caps" id="caps">${m.caps.map(c => `<li>${esc(c[1])}</li>`).join('')}</ol>
+    <div class="mcheck"><p class="lbl">Check</p><p style="font-weight:600">${esc(m.q.q)}</p><div class="quiz"><div class="row">${m.q.o.map((o, i) => `<button class="btn" type="button" data-mq="${i}">${esc(o)}</button>`).join('')}</div><p class="qfb" id="mqfb" aria-live="polite"></p></div></div></div></div>`;
+  if (RM) { finalState(m); $$('#caps li').forEach(li => li.classList.add('done')); $('#mPlay').disabled = true; $('#mTime').textContent = 'Reduced motion: final state shown; every step is listed.'; }
+}
+const kfs = (pts, prop, total) => { const k = pts.map(([t, v]) => ({[prop]: v, offset: Math.min(1, t / total), easing: 'ease-out'})); if (k[0].offset > 0) k.unshift({[prop]: pts[0][1], offset: 0}); if (k[k.length - 1].offset < 1) k.push({[prop]: pts[pts.length - 1][1], offset: 1}); return k; };
+function finalState(m) { const root = $('#mstage'); m.anim.forEach(([sel, prop, pts]) => { const el = $(sel, root); if (el) el.style[prop] = pts[pts.length - 1][1]; }); }
+function buildMech() {
+  const m = MECH[mechI], root = $('#mstage');
+  const anims = m.anim.map(([sel, prop, pts]) => { const el = $(sel, root); return el ? el.animate(kfs(pts, prop, m.total), {duration: m.total, fill: 'both'}) : null; }).filter(Boolean);
+  const master = root.animate([{opacity: 1}, {opacity: 1}], {duration: m.total});
+  M = {anims, master, playing: true};
+  master.onfinish = () => { $('#mPlay').textContent = '▶ Play'; M.playing = false; S.mech[m.id] = S.mech[m.id] || 1; save(); markCaps(m.total + 1); };
+  loop();
+}
+function markCaps(t) { const m = MECH[mechI]; let on = -1; m.caps.forEach((c, i) => { if (t >= c[0]) on = i; }); $$('#caps li').forEach((li, i) => { li.classList.toggle('on', i === on && t <= m.total); li.classList.toggle('done', i < on || t > m.total); }); }
+function loop() { if (!M) return; const t = M.master.currentTime || 0; markCaps(t); $('#mTime') && ($('#mTime').textContent = `${(t / 1000).toFixed(1)} s / ${(MECH[mechI].total / 1000).toFixed(1)} s`); if (M.playing) M.raf = requestAnimationFrame(loop); }
+function stopMech() { if (M) { cancelAnimationFrame(M.raf); M.anims.forEach(a => a.cancel()); M.master.cancel(); M = null; } }
+$('#mlist').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; mechI = +b.dataset.m; renderMlist(); renderMech(); });
+$('#mech').addEventListener('click', e => {
+  if (RM && (e.target.closest('#mPlay') || e.target.closest('#mReplay'))) { finalState(MECH[mechI]); return; }
+  if (e.target.closest('#mPlay')) {
+    if (!M) { buildMech(); e.target.closest('#mPlay').textContent = '❚❚ Pause'; return; }
+    if (M.playing) { M.anims.forEach(a => a.pause()); M.master.pause(); M.playing = false; e.target.closest('#mPlay').textContent = '▶ Play'; }
+    else { if (M.master.playState === 'finished') { stopMech(); buildMech(); } else { M.anims.forEach(a => a.play()); M.master.play(); M.playing = true; loop(); } e.target.closest('#mPlay').textContent = '❚❚ Pause'; }
+    return;
+  }
+  if (e.target.closest('#mReplay')) { stopMech(); buildMech(); $('#mPlay').textContent = '❚❚ Pause'; return; }
+  const q = e.target.closest('[data-mq]');
+  if (q && !q.disabled) {
+    const m = MECH[mechI], i = +q.dataset.mq, ok = i === m.q.a;
+    // FEEDBACK (b): marked only after the learner commits
+    $$('#mech [data-mq]').forEach(b => { if (+b.dataset.mq === m.q.a) b.classList.add('right'); else if (b === q) b.classList.add('wrong'); b.disabled = true; });
+    $('#mqfb').innerHTML = `${ok ? '<b style="color:var(--ok)">Right.</b>' : '<b style="color:var(--red)">Not quite.</b>'} ${esc(m.q.why)}`;
+    if (ok) { S.mech[m.id] = 2; save(); renderMlist(); }
+  }
+});
+
+/* ---------- numbers ---------- */
+function renderNums() {
+  $('#nums').innerHTML = D.nums.map((n, i) => `<div class="num"><h3>${esc(n.h)}</h3><p class="val" id="nv${i}" hidden>${esc(n.v)}</p><small>${esc(n.r)}</small><button class="btn" type="button" data-n="${i}" aria-expanded="false" aria-controls="nv${i}">Reveal</button></div>`).join('');
+}
+$('#nums').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const v = $('#nv' + b.dataset.n); v.hidden = !v.hidden; b.setAttribute('aria-expanded', !v.hidden); b.textContent = v.hidden ? 'Reveal' : 'Hide'; if (!v.hidden && !RM) { v.classList.remove('fade-up'); v.offsetWidth; v.classList.add('fade-up'); /* FEEDBACK (b): the value fades up only after the learner asks for it */ } });
+
+/* ---------- progress ---------- */
+let resetArm = 0;
+function renderProg() {
+  const t = today();
+  const rows = D.rooms.map(r => { const s = roomStat(r.id); const sp = Math.round(s.seen / s.total * 100), mp = Math.round(s.mast / s.total * 100);
+    return `<div class="rbar" style="${roomStyle(r)}"><span class="nm"><i></i>${r.n}. ${esc(r.name)}</span><span class="track" role="img" aria-label="${s.seen} of ${s.total} seen, ${s.mast} mastered"><span class="seen" data-s="${sp / 100}" style="transform:scaleX(0)"></span><span class="mast" data-s="${mp / 100}" style="transform:scaleX(0)"></span></span><span class="pc">${mp}%</span></div>`; }).join('');
+  const box = [0, 0, 0, 0, 0, 0]; CARDS.forEach(c => { const s = S.cards[c.id]; box[s && s.seen ? s.box : 0]++; });
+  const mx = Math.max(1, ...box);
+  const days = []; for (let i = 13; i >= 0; i--) days.push(Core.addDays(t, -i));
+  let streak = 0; for (let i = days.length - 1; i >= 0; i--) { if (S.days[days[i]]) streak++; else if (i === days.length - 1) continue; else break; }
+  const lvl = n => !n ? 0 : n < 10 ? 1 : n < 25 ? 2 : 3;
+  $('#prog').innerHTML = `<div class="pgrid"><div class="pcard"><h3>Mastery by room</h3><p class="chose">Amber = seen · indigo = mastered (box 4–5)</p>${rows}</div>
+   <div style="display:grid;gap:20px"><div class="pcard"><h3>Leitner boxes</h3><p class="chose">Intervals: box 1 today · 2 → 1 day · 3 → 3 days · 4 → 7 days · 5 → 16 days. Right moves up one box; wrong goes back to box 1.</p>
+    <div class="boxes">${box.map((n, i) => `<div><b>${n}</b><span class="bar${i ? '' : ' n'}" data-s="${Math.max(.03, n / mx)}" data-y="1" style="transform:scaleY(0)"></span><span>${i ? 'Box ' + i : 'New'}</span></div>`).join('')}</div></div>
+    <div class="pcard"><h3>Last 14 days</h3><p class="streak"><b>${streak}</b> day streak</p><div class="cal">${days.map(d => `<div data-l="${lvl(S.days[d])}" class="${d === t ? 'td' : ''}" aria-label="${d}: ${S.days[d] || 0} reviews"><span>${+d.slice(8)}<b>${S.days[d] || '·'}</b></span></div>`).join('')}</div></div>
+    <div class="pcard"><h3>Reset</h3><p class="chose">Clears every box, the calendar and drill scores for this palace.</p><button class="btn" type="button" id="bReset">Reset progress</button></div></div></div>`;
+  // PROGRESS (e): bars grow from zero to the learner's current mastery (transform only; instant under reduced motion)
+  const grow = () => $$('#prog [data-s]').forEach(b => { b.style.transform = (b.dataset.y ? 'scaleY(' : 'scaleX(') + b.dataset.s + ')'; });
+  if (RM) grow(); else requestAnimationFrame(() => requestAnimationFrame(grow));
+}
+$('#prog').addEventListener('click', e => {
+  const b = e.target.closest('#bReset'); if (!b) return;
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); b.textContent = 'Tap again to reset everything'; b.classList.add('main'); setTimeout(() => { if (b.isConnected) { b.textContent = 'Reset progress'; b.classList.remove('main'); } }, 4000); return; }
+  resetArm = 0; S = Core.fresh(); save(); sess = null; cs = null; renderSessIdle(); renderPairs(); renderMlist(); refreshAll(); renderProg();
+});
+
+/* ---------- boot ---------- */
+renderPlan(); renderToday(); renderSessIdle(); renderPairs(); renderDrill(); renderMlist(); renderMech(); renderNums();
+window.__palace = {S: () => S, Core, D};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLA Domain 2 Memory Palace · The Model Workshop</title>
+<meta name="claude:search" content="A memory palace trainer for model and foundation model development topics in a machine learning engineer certification. You walk eleven themed rooms, answer spaced-repetition flashcards, drill look-alike pairs and watch short animated mechanisms. Styled like an illustrated floor plan with coloured rooms; also a Leitner flashcard deck and study app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm coach on the examiner's desk; short, concrete
+   IDEA: one workshop, eleven rooms, walked in exam task order: choose, train, evaluate
+   COLOUR and TYPE: white paper, ink, indigo, red pen for traps, yellow highlighter for deciding words; Space Grotesk / Inter
+   MOTION RULE: every animation is tagged (a) CUE (b) FEEDBACK (c) CONTRAST (d) MECHANISM (e) PROGRESS; nothing moves while a question is being read */
+:root{color-scheme:light dark;
+ --paper:light-dark(#ffffff,#11121b);--ink:light-dark(#0d0f1a,#ecebf7);--muted:light-dark(#4b4e66,#a8a6c6);
+ --pale:light-dark(#f4f2ff,#181729);--line:light-dark(#dcd8f4,#2f2d4d);--card:light-dark(#ffffff,#181827);
+ --red:light-dark(#e0261b,#ff6a5e);--redbg:light-dark(#ffe9e7,#3a1916);--indigo:#3a1fd1;--focus:light-dark(#3a1fd1,#a796ff);
+ --hl:#ffe14d;--ok:light-dark(#1f7a3a,#6fd68c);--okbg:light-dark(#e6f6ea,#15301d);
+ --amber:light-dark(#8a5a00,#ffd36b);--amberbg:light-dark(#fff6dc,#2a2410);
+ --m-new:light-dark(#eceef3,#252737);--m-learn:light-dark(#ffe7a6,#4a390c);--m-master:light-dark(#3a1fd1,#4b33e0);
+ --blue:#2f6fd6;--green:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.in{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+kbd{font:600 12px Inter,system-ui,sans-serif;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.75;margin-right:6px}
+mark{background:var(--hl);color:#0d0f1a;border-radius:3px;padding:0 2px}
+.btn{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn:hover{border-color:var(--focus)}
+.btn.main{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed=true]{background:var(--hl);color:#0d0f1a;border-color:var(--hl)}
+.lbl{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* hero */
+.hero{background:var(--indigo);color:#fff;padding:28px 0 30px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px 40px;align-items:center}
+.eyebrow{color:#dcd6ff;font-weight:600;font-size:14px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:6px 0 8px}
+.hero .lede{color:#e4e0ff;max-width:56ch}
+.today{background:#fff;color:#0d0f1a;border-radius:18px;padding:18px 20px;display:grid;gap:10px}
+.today h2{font-size:20px}
+.dueline{font-size:15px}.dueline b{font:700 30px "Space Grotesk",Inter,system-ui,sans-serif;margin-right:4px}
+.dueline span{margin-right:14px;white-space:nowrap}
+.today .btn.main{min-height:52px;font-size:17px}
+.today small{color:#4b4e66;font-size:14px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+/* floor plan */
+.planband{padding:26px 0 8px}
+.planhead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.planhead h2{font-size:22px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+.plan{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border:2px solid var(--ink);border-radius:16px;padding:12px;background:var(--pale)}
+.plan .path{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;z-index:0}
+.plan .path polyline{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.tile{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:4px 10px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 10px 10px;min-height:84px;background:var(--m-new);color:var(--ink);box-shadow:inset 6px 0 0 var(--rc)}
+.tile[data-m=learning]{background:var(--m-learn)}
+.tile[data-m=mastered]{background:var(--m-master);color:#fff;border-color:transparent}
+.tile:hover{border-color:var(--focus)}
+.tile .ti{grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--rc);color:var(--rf);display:grid;place-items:center;margin-left:4px}
+.tile .ti svg{width:24px;height:24px}
+.tname{font:700 15px/1.15 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.tname b{font-weight:700;opacity:.7;margin-right:4px}
+.tm{font-size:12.5px;opacity:.85}
+.tile.gate{display:grid;place-items:center;text-align:center;font:600 13px Inter,system-ui,sans-serif;color:var(--muted);border-style:dashed;background:transparent;box-shadow:none;grid-template-columns:1fr}
+.tile[aria-current=true]{outline:3px solid var(--hl);outline-offset:2px}
+@media(max-width:620px){
+ .plan{gap:6px;padding:8px}.plan .path{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+ .tile{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;text-align:center;padding:8px 4px 8px 8px;min-height:96px;gap:3px;box-shadow:inset 0 5px 0 var(--rc)}
+ .tile .ti{grid-row:auto;width:30px;height:30px;margin:2px 0 0}.tile .ti svg{width:18px;height:18px}
+ .tname{font-size:12px;overflow-wrap:normal;hyphens:manual}.tname b{display:block;margin:0}.tm{font-size:11px}.tile.gate{font-size:11px}
+}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs .in{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;border:0;border-radius:999px;background:transparent;padding:8px 16px;font-weight:600;font-size:15px}
+.tab:hover{background:var(--pale)}
+.tab[aria-selected=true]{background:var(--indigo);color:#fff}
+main{padding:24px 0 48px}
+.panel[hidden]{display:none}
+.panel>h2{font-size:26px;margin-bottom:6px}
+.panel>.lede{color:var(--muted);max-width:70ch;margin-bottom:18px}
+
+/* session card */
+.scard{max-width:780px;margin:0 auto;border:1.5px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 18px 40px -26px rgba(30,10,120,.45);overflow:hidden}
+.shead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--rc);color:var(--rf)}
+.rbadge{display:flex;align-items:center;gap:8px;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.rbadge svg{width:22px;height:22px}
+.sprog{font-size:13.5px;font-weight:600;opacity:.9}
+.sbody{padding:clamp(16px,3vw,28px);display:grid;gap:16px}
+.cue{font:700 clamp(22px,3.4vw,30px)/1.25 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.cue small{display:block;font:500 14px Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:6px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes .btn{min-height:40px;padding:6px 14px;font-size:14px}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.opt{position:relative;width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;min-height:52px;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--focus)}
+.opt[aria-pressed=true]{outline:3px dashed var(--focus);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt .tag{margin-left:auto;flex:none;font:700 12px Inter,system-ui,sans-serif;border-radius:999px;padding:2px 8px}
+.opt.is-pick{background:var(--okbg);border-color:var(--ok)}
+.opt.is-pick .tag{background:var(--ok);color:var(--paper)}
+.opt.is-trap .tag{background:var(--red);color:#fff}
+.opt.is-trap span.t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.opt.is-wrong{border-color:var(--red);background:var(--redbg)}
+.crackline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.crackline path{fill:none;stroke:var(--red);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.typef{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.typef label{flex:1 1 260px;display:grid;gap:4px;font-weight:600;font-size:14px}
+.typef input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:10px 12px}
+.conf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.conf .lbl{margin-right:4px}
+.conf .btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.back{display:grid;gap:14px;border-top:1.5px dashed var(--line);padding-top:16px}
+.verdict{font:700 19px "Space Grotesk",Inter,system-ui,sans-serif;display:flex;gap:10px;align-items:center}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+.verdict .mk{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:18px}
+.verdict.ok .mk{background:var(--ok);color:var(--paper)}.verdict.no .mk{background:var(--red)}
+.answer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.anc{width:120px;border-radius:16px;background:var(--pale);border:1.5px solid var(--line);padding:8px;display:grid;justify-items:center;gap:4px;color:var(--ink)}
+.anc svg{width:96px;height:96px}
+.anc b{font:700 12.5px/1.2 Inter,system-ui,sans-serif;text-align:center}
+.pick{font:700 21px/1.3 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.trapline{position:relative;margin-top:6px;color:var(--red);overflow-wrap:anywhere;display:inline-block;padding-right:4px}
+.trapline s{text-decoration-thickness:2px}
+.hook{margin-top:8px;font-size:15px;color:var(--muted)}
+.hook b{color:var(--ink)}
+.refs{margin-top:6px;font-size:13px;color:var(--muted)}
+.knote{border:1.5px solid #e0a400;background:var(--amberbg);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.knote .lv{font-weight:700;color:var(--amber)}
+.knote a{color:var(--focus)}
+.why{border-left:4px solid var(--red);background:var(--redbg);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15px}
+.why b{color:var(--red)}
+.chose{font-size:14.5px;color:var(--muted)}
+.selfg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.yours{font-size:15px}.yours q{font-style:italic}
+.empty{max-width:640px;margin:0 auto;text-align:center;border:1.5px dashed var(--line);border-radius:18px;padding:30px 20px;display:grid;gap:12px;justify-items:center}
+.empty h3{font-size:24px}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%;margin:6px 0}
+.sumgrid div{background:var(--pale);border-radius:12px;padding:10px}
+.sumgrid b{display:block;font:700 26px "Space Grotesk",Inter,system-ui,sans-serif}
+@media(max-width:560px){.answer{grid-template-columns:minmax(0,1fr)}.anc{width:100%;grid-template-columns:72px minmax(0,1fr);justify-items:start;align-items:center}.anc svg{width:72px;height:72px}.anc b{text-align:left;font-size:14px}}
+
+/* FEEDBACK animations (b): only run after the learner commits */
+@keyframes crackIn{0%{opacity:0}100%{opacity:1}}
+@keyframes tilt{0%{transform:none}40%{transform:rotate(-1.4deg) translateY(2px)}100%{transform:rotate(-.8deg) translateY(1px)}}
+@keyframes slideIn{0%{opacity:0;transform:translateX(-28px)}100%{opacity:1;transform:none}}
+@keyframes quietOk{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:none}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.cracked{animation:tilt .45s ease-out forwards}
+.cracked .crackline{animation:crackIn .3s .1s ease-out forwards}
+.slide-in{animation:slideIn .5s .25s ease-out both}
+.quiet-ok .mk{animation:quietOk .25s ease-out both}
+.fade-up{animation:fadeUp .3s ease-out both}
+
+/* anchor objects (scoped so their classes never leak) */
+svg.ag .a{fill:var(--rc)}svg.ag .s{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}svg.ag .w{fill:var(--card);stroke:currentColor;stroke-width:2.2}svg.ag .t{font:700 9px Inter,system-ui,sans-serif;text-anchor:middle;fill:currentColor}
+
+/* walk */
+.walk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.walk{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,52px);gap:6px;border:2px solid var(--ink);border-radius:12px;padding:8px;background:var(--pale)}
+.mini button{border:1.5px solid var(--line);border-radius:8px;background:var(--card);font:700 13px "Space Grotesk",Inter,system-ui,sans-serif;box-shadow:inset 0 4px 0 var(--rc);min-height:44px;padding:0}
+/* CUE (a): the walk marker glides between rooms on the fixed plan */
+.mini .marker{position:absolute;left:8px;top:8px;width:calc((100% - 16px - 18px)/4);height:52px;border:3px solid var(--hl);border-radius:9px;pointer-events:none;transition:transform .5s ease-out}
+.wroom{display:grid;gap:16px}
+.whead{display:flex;gap:12px;align-items:center}
+.whead .ti{flex:none;width:52px;height:52px;border-radius:50%;background:var(--rc);color:var(--rf);display:grid;place-items:center}
+.whead .ti svg{width:30px;height:30px}
+.whead h3{font-size:24px}
+.whead p{color:var(--muted);font-size:14px}
+.anchors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.atile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.atile svg{width:64px;height:64px}
+.atile b{display:block;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.atile span{font-size:14px;color:var(--muted)}
+.recall{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--pale);display:grid;gap:10px}
+.recall textarea{width:100%;min-height:96px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:10px;resize:vertical}
+.top3{margin:0;padding-left:22px;display:grid;gap:6px}
+.top3 li b{font-weight:700}
+.wnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+
+/* drill */
+.pairs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pairs button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 12px;font-size:14px;font-weight:600}
+.pairs button[aria-current=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.pairs button .ok{color:var(--ok);margin-left:4px}
+.pairs button[aria-current=true] .ok{color:#fff}
+.stage{border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(16px,3vw,26px);display:grid;gap:16px;max-width:860px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.vs .side{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.vs .side b{font:700 16px "Space Grotesk",Inter,system-ui,sans-serif;display:block;margin-bottom:4px}
+.vs .side p{font-size:14.5px;color:var(--muted)}
+.vs .vsx{align-self:center;font:700 16px "Space Grotesk",Inter,system-ui,sans-serif;color:var(--muted)}
+@media(max-width:560px){.vs{grid-template-columns:minmax(0,1fr)}.vs .vsx{justify-self:center}}
+.morph{font:600 clamp(19px,2.8vw,24px)/1.5 "Space Grotesk",Inter,system-ui,sans-serif;background:var(--pale);border-radius:14px;padding:16px 18px}
+.swap{display:inline-grid;vertical-align:top}
+/* CONTRAST (c): the name and deciding words slide/fade when morphing; the rest of the sentence stays put */
+.swap>span{grid-area:1/1;transition:opacity .4s ease-out,transform .4s ease-out}
+.morph[data-side=a] .swap .sb,.morph[data-side=b] .swap .sa{opacity:0;transform:translateY(.55em)}
+.swap .nm{color:var(--indigo)}
+@media(prefers-color-scheme:dark){.swap .nm{color:#a796ff}}
+.quiz{display:grid;gap:10px}
+.quiz .qc{font:600 18px/1.35 "Space Grotesk",Inter,system-ui,sans-serif}
+.quiz .row{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .row .btn{flex:1 1 200px;border-radius:12px;min-height:52px;text-align:left;justify-content:flex-start}
+.quiz .row .btn.right{background:var(--okbg);border-color:var(--ok)}
+.quiz .row .btn.wrong{background:var(--redbg);border-color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.qfb{min-height:24px;font-size:15px}
+
+/* mechanisms */
+.mlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.mlist button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 12px;font-size:14px;font-weight:600}
+.mlist button[aria-current=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.mech{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.mech{grid-template-columns:minmax(0,1fr)}}
+.mstage{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:10px}
+.mstage svg{display:block;width:100%;height:auto}
+.mstage svg text{font-family:Inter,sans-serif;fill:currentColor}
+.mstage svg *{transform-box:fill-box}
+.mctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.caps li{border-left:4px solid var(--line);padding:6px 10px;border-radius:0 8px 8px 0;font-size:15px;color:var(--muted)}
+.caps li.on{border-color:var(--hl);background:light-dark(#fffbe0,#2a2610);color:var(--ink)}
+.caps li.done{color:var(--ink)}
+.mcheck{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--pale)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.num{border:1.5px solid var(--line);border-left:6px solid var(--indigo);border-radius:14px;background:var(--card);padding:14px;display:grid;gap:8px;align-content:start}
+.num h3{font-size:17px}
+.num .val{font:700 17px/1.35 "Space Grotesk",Inter,system-ui,sans-serif}
+.num .val[hidden]{display:none}
+.num small{color:var(--muted);font-size:12.5px}
+.num .btn{justify-self:start;min-height:40px;padding:6px 14px;font-size:14px}
+
+/* progress */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pcard{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:16px;display:grid;gap:10px}
+.pcard h3{font-size:18px}
+.rbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.rbar .nm{display:flex;gap:6px;align-items:center;font-weight:600}
+.rbar .nm i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--rc)}
+.track{height:14px;border-radius:999px;background:var(--m-new);overflow:hidden;position:relative}
+.track span{position:absolute;inset:0;border-radius:999px;transform-origin:left center}
+.track .seen{background:var(--m-learn)}.track .mast{background:var(--indigo)}
+.rbar .pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:480px){.rbar{grid-template-columns:96px minmax(0,1fr) 44px;font-size:13px}}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.boxes div{display:grid;gap:4px;justify-items:center;align-content:end;height:100%;font-size:12.5px;text-align:center}
+.boxes .bar{width:100%;max-width:46px;height:100px;border-radius:6px 6px 3px 3px;background:var(--indigo);transform-origin:center bottom}
+.boxes .bar.n{background:var(--m-new);border:1px solid var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal div{border-radius:8px;border:1.5px solid var(--line);min-height:48px;display:grid;place-items:center;font-size:12px;text-align:center;padding:2px}
+.cal div b{display:block;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.cal [data-l="1"]{background:var(--m-learn)}.cal [data-l="2"]{background:#9d8cff;color:#0d0f1a}.cal [data-l="3"]{background:var(--indigo);color:#fff}
+.cal .td{outline:2.5px solid var(--hl);outline-offset:1px}
+.streak{font-size:15px}.streak b{font:700 22px "Space Grotesk",Inter,system-ui,sans-serif}
+/* PROGRESS (e): bars grow to their new width when progress changes */
+.track span,.boxes .bar{transition:transform .6s ease-out}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padding:20px 0 30px}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="in">
+  <div>
+   <p class="eyebrow">AWS Certified Machine Learning Engineer – Associate · Domain 2</p>
+   <h1>The Model Workshop</h1>
+   <p class="lede">A memory palace for ML Model and Foundation Model Development, your weakest domain. Eleven rooms, walked in exam task order: choose the approach, train and customize, then evaluate. Each room has its own colour, icon and objects. 68 cards, spaced with a Leitner schedule.</p>
+  </div>
+  <section class="today" aria-labelledby="todayH">
+   <h2 id="todayH">Today's session</h2>
+   <p class="dueline" id="dueline"></p>
+   <button class="btn main" id="bStart" type="button">Start session</button>
+   <small id="todayNote"></small>
+  </section>
+ </div>
+</header>
+
+<section class="planband" aria-labelledby="planH">
+ <div class="in">
+  <div class="planhead"><h2 id="planH">Floor plan</h2>
+   <div class="legend"><span><i style="background:var(--m-new)"></i>New</span><span><i style="background:var(--m-learn)"></i>Learning</span><span><i style="background:var(--m-master)"></i>Mastered (80%+ cards in box 4–5)</span><span>Tap a room to walk it</span></div></div>
+  <div class="plan" id="plan"></div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Trainer sections"><div class="in" role="tablist" id="tablist">
+ <button class="tab" role="tab" id="t-session" aria-controls="p-session" aria-selected="true" type="button">Session</button>
+ <button class="tab" role="tab" id="t-walk" aria-controls="p-walk" aria-selected="false" tabindex="-1" type="button">Palace walk</button>
+ <button class="tab" role="tab" id="t-drill" aria-controls="p-drill" aria-selected="false" tabindex="-1" type="button">Contrast drill</button>
+ <button class="tab" role="tab" id="t-mech" aria-controls="p-mech" aria-selected="false" tabindex="-1" type="button">Mechanisms</button>
+ <button class="tab" role="tab" id="t-nums" aria-controls="p-nums" aria-selected="false" tabindex="-1" type="button">Numbers</button>
+ <button class="tab" role="tab" id="t-prog" aria-controls="p-prog" aria-selected="false" tabindex="-1" type="button">Progress</button>
+</div></nav>
+
+<main><div class="in">
+ <section class="panel" id="p-session" role="tabpanel" aria-labelledby="t-session"><div id="sess"></div></section>
+ <section class="panel" id="p-walk" role="tabpanel" aria-labelledby="t-walk" hidden>
+  <h2>Walk the palace</h2><p class="lede">Go room by room in order. Look at the room's objects, write the three cues you expect to meet there, then check yourself. Free recall before you look is what makes the route stick.</p>
+  <div id="walk"></div></section>
+ <section class="panel" id="p-drill" role="tabpanel" aria-labelledby="t-drill" hidden>
+  <h2>Contrast drill</h2><p class="lede">Look-alike pairs. Morph one into the other: only the name and the deciding words change. Then answer three quick prompts.</p>
+  <div class="pairs" id="pairs" role="group" aria-label="Look-alike pairs"></div><div id="drill"></div></section>
+ <section class="panel" id="p-mech" role="tabpanel" aria-labelledby="t-mech" hidden>
+  <h2>Mechanisms</h2><p class="lede">Six short animations of the patterns people mix up most. Each step is also written out beside the picture. Each ends with a one-question check.</p>
+  <div class="mlist" id="mlist" role="group" aria-label="Mechanisms"></div><div id="mech"></div></section>
+ <section class="panel" id="p-nums" role="tabpanel" aria-labelledby="t-nums" hidden>
+  <h2>Numbers</h2><p class="lede">Say the number out loud, then reveal it.</p>
+  <div class="nums" id="nums"></div></section>
+ <section class="panel" id="p-prog" role="tabpanel" aria-labelledby="t-prog" hidden>
+  <h2>Progress</h2><p class="lede">Mastered means the card sits in box 4 or 5 (next review in 7 or 16 days).</p>
+  <div id="prog"></div></section>
+</div></main>
+<footer><div class="in">Sources: your Practice Test 1 attempt-2 and Practice Test 3 results (Domain 2 questions, refs “D2 T1-A2 Q27” = Domain 2, Test 1 attempt 2, Question 27), plus cards marked “C02 guide (gap)” for MLA-C02 exam-guide topics your tests have not covered yet. Cards with ⚠ notes flag disputed keys. Progress is saved only in this browser.</div></footer>
+
+<script id="data">
+const D = {
+rooms:[
+ {id:"conc",n:1,name:"Reception counter",short:"Reception",topic:"Managed AI services first",c:"#0072B2",fg:"#ffffff",icon:"M12 4a3 3 0 1 1 0 6a3 3 0 1 1 0-6 M5 20c0-4 3-7 7-7s7 3 7 7",top:["T1A2:53","T1A2:81","2:3.21"]},
+ {id:"lib",n:2,name:"Algorithm library",short:"Library",topic:"SageMaker built-in algorithms",c:"#E69F00",fg:"#0d0f1a",icon:"M4 4h4v16H4z M10 4h4v16h-4z M16 5l3-1 3 15-3 1z",top:["T1A2:62","2:3.13","2:3.18"]},
+ {id:"show",n:3,name:"FM showroom",short:"Showroom",topic:"Bedrock, JumpStart or AutoML",c:"#009E73",fg:"#ffffff",icon:"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z",top:["2:3.20","2:3.17","G:2.1b"]},
+ {id:"prompt",n:4,name:"Prompt studio",short:"Prompt",topic:"Prompts & inference parameters",c:"#CC79A7",fg:"#0d0f1a",icon:"M4 5h16v10H9l-5 4z M8 9h8 M8 12h5",top:["2:3.42","G:2.2p1","G:2.2p3"]},
+ {id:"rag",n:5,name:"Reading room",short:"Reading room",topic:"RAG patterns & retrieval quality",c:"#56B4E9",fg:"#0d0f1a",icon:"M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1z M12 6v14",top:["T1A2:27","G:2.1r1","G:2.2r2"]},
+ {id:"tailor",n:6,name:"Tailor's shop",short:"Tailor",topic:"Fine-tuning, pre-training & distillation",c:"#D55E00",fg:"#ffffff",icon:"M6 6a3 3 0 1 1 0 .1 M6 18a3 3 0 1 1 0 .1 M8.5 7.5L20 18 M8.5 16.5L20 6",top:["T1A2:84","G:2.2t2","G:2.2t4"]},
+ {id:"gym",n:7,name:"Training floor",short:"Training",topic:"Training jobs & compute",c:"#882255",fg:"#ffffff",icon:"M6 7v10 M18 7v10 M3 10v4 M21 10v4 M6 12h12",top:["T1A2:70","G:2.2g1","G:2.2g3"]},
+ {id:"dial",n:8,name:"Tuning console",short:"Tuning",topic:"Hyperparameter tuning",c:"#44AA99",fg:"#0d0f1a",icon:"M5 4v16 M12 4v16 M19 4v16 M3 8h4 M10 15h4 M17 10h4",top:["T1A2:1","G:2.2h1","G:2.2h2"]},
+ {id:"prune",n:9,name:"Pruning shed",short:"Pruning",topic:"Overfitting, regularization & ensembles",c:"#999933",fg:"#0d0f1a",icon:"M12 3l6 8h-3l4 6H5l4-6H6z M12 17v4",top:["T1A2:54","2:3.46","T1A2:55"]},
+ {id:"score",n:10,name:"Scoreboard",short:"Scoreboard",topic:"Evaluation metrics, ML & gen AI",c:"#332288",fg:"#ffffff",icon:"M4 20V10 M10 20V4 M16 20v-7 M3 20h18",top:["T1A2:45","T1A2:43","T1A2:77"]},
+ {id:"fair",n:11,name:"Judges' bench",short:"Judges",topic:"Bias, explainability & experiments",c:"#661100",fg:"#ffffff",icon:"M12 3v18 M7 21h10 M4 7h16 M4 7l-2 6h4z M20 7l-2 6h4z",top:["2:3.32","T1A2:66","2:3.44"]}
+],
+anchors:[
+ {id:"receipt",room:"conc",name:"Receipt scanner",svc:"Amazon Textract (AnalyzeExpense, AnalyzeDocument, AnalyzeID)",hook:"The counter clerk feeds invoices into a scanner that already knows totals, vendors and line items, and prints a confidence score on each field.",
+  svg:'<rect class="w" x="14" y="6" width="36" height="46" rx="2"/><path class="s" d="M20 16h24M20 24h18M20 32h24M20 40h12"/><rect class="a" x="6" y="44" width="52" height="12" rx="3"/><text class="t" x="44" y="42">98%</text>'},
+ {id:"eye",room:"conc",name:"Security camera",svc:"Amazon Rekognition (DetectFaces, SearchFacesByImage, collections)",hook:"The camera over the door can describe a face (eyes, gaze, emotion) or look it up in the staff album (collection) to say who it is.",
+  svg:'<path class="a" d="M6 32c8-12 18-18 26-18s18 6 26 18c-8 12-18 18-26 18S14 44 6 32z"/><circle class="w" cx="32" cy="32" r="10"/><circle class="s" cx="32" cy="32" r="3"/>'},
+ {id:"ear",room:"conc",name:"Translator's headset",svc:"Amazon Comprehend · Transcribe · Translate",hook:"The headset hears speech (Transcribe), understands sentiment and entities (Comprehend) and speaks other languages (Translate). Custom Comprehend models travel between accounts with ImportModel.",
+  svg:'<path class="s" d="M12 36V30a20 20 0 0 1 40 0v6"/><rect class="a" x="6" y="34" width="12" height="18" rx="4"/><rect class="a" x="46" y="34" width="12" height="18" rx="4"/><path class="s" d="M52 52c0 4-6 6-14 6"/>'},
+ {id:"cards",room:"lib",name:"Card catalogue",svc:"XGBoost · Linear Learner",hook:"The two most-borrowed books: XGBoost (trees, tabular, wins on mixed features) and Linear Learner (fast linear baseline with class weights).",
+  svg:'<rect class="w" x="8" y="10" width="48" height="44" rx="3"/><rect class="a" x="12" y="14" width="18" height="16" rx="2"/><rect class="a" x="34" y="14" width="18" height="16" rx="2"/><rect class="w" x="12" y="34" width="18" height="16" rx="2"/><rect class="w" x="34" y="34" width="18" height="16" rx="2"/><path class="s" d="M18 22h6M40 22h6"/>'},
+ {id:"matrix",room:"lib",name:"Checkerboard shelf",svc:"Factorization Machines",hook:"A huge, mostly empty grid of users × books: only a few squares filled. FM fills in the empty squares (sparse, high-dimensional recommendations).",
+  svg:'<path class="s" d="M8 8h48v48H8z M8 20h48M8 32h48M8 44h48M20 8v48M32 8v48M44 8v48"/><rect class="a" x="8" y="8" width="12" height="12"/><rect class="a" x="32" y="20" width="12" height="12"/><rect class="a" x="20" y="44" width="12" height="12"/>'},
+ {id:"forest",room:"lib",name:"Odd tree in the forest",svc:"Random Cut Forest · K-Means · PCA",hook:"One crooked tree stands out (RCF: anomalies); trees grow in clumps (K-Means: clusters); a shadow flattens the forest to fewer dimensions (PCA).",
+  svg:'<path class="s" d="M10 50l6-14 6 14zM24 50l6-14 6 14z"/><path class="a" d="M46 50l2-22 10 10-6 2z"/><path class="s" d="M4 54h56"/>'},
+ {id:"vending",room:"show",name:"FM vending machine",svc:"Amazon Bedrock",hook:"Press a button, get a foundation model from many providers through one API: serverless, nothing to host.",
+  svg:'<rect class="a" x="12" y="6" width="40" height="52" rx="3"/><rect class="w" x="17" y="11" width="22" height="30"/><path class="s" d="M17 21h22M17 31h22"/><circle class="w" cx="45" cy="18" r="3"/><circle class="w" cx="45" cy="28" r="3"/><rect class="w" x="17" y="46" width="30" height="7"/>'},
+ {id:"kit",room:"show",name:"Starter kit box",svc:"SageMaker JumpStart",hook:"A box of models, notebooks and solution templates that you unpack onto your own SageMaker endpoint, where you control and fine-tune it.",
+  svg:'<path class="a" d="M8 24h48v30H8z"/><path class="w" d="M4 16h56v8H4z"/><path class="s" d="M32 16v38M26 10c0 6 6 6 6 6s6 0 6-6"/>'},
+ {id:"robot",room:"show",name:"Self-driving cart",svc:"SageMaker Autopilot · Canvas",hook:"The cart drives itself: Autopilot builds, trains and tunes from a table (and can fine-tune LLMs); Canvas is the no-code steering wheel.",
+  svg:'<rect class="a" x="8" y="22" width="48" height="22" rx="4"/><circle class="w" cx="18" cy="48" r="6"/><circle class="w" cx="46" cy="48" r="6"/><rect class="w" x="22" y="10" width="20" height="12" rx="2"/><path class="s" d="M28 16h0.01M36 16h0.01"/>'},
+ {id:"thermo",room:"prompt",name:"Thermostat dial",svc:"Temperature · top-p · top-k",hook:"Turn the dial down for the same answer every time (low temperature, small top-k); turn it up for creative variety.",
+  svg:'<circle class="w" cx="32" cy="32" r="24"/><path class="a" d="M32 32L18 18l4-4z"/><path class="s" d="M14 46l4-4M50 46l-4-4M32 10v4"/><text class="t" x="32" y="52">cool</text>'},
+ {id:"script",room:"prompt",name:"Director's script",svc:"System prompt · few-shot · chain-of-thought",hook:"The director hands the actor a role (system prompt), a few rehearsed lines (few-shot examples) and asks them to think aloud (chain-of-thought).",
+  svg:'<rect class="w" x="12" y="6" width="38" height="50" rx="2"/><path class="s" d="M18 16h26M18 24h20M18 32h26M18 40h14"/><path class="a" d="M44 40l12-12 4 4-12 12-6 2z"/>'},
+ {id:"index",room:"rag",name:"Librarian's index",svc:"Bedrock Knowledge Bases (vector store)",hook:"The librarian finds passages that mean the same as your question and hands them to the speaker with citations.",
+  svg:'<rect class="a" x="8" y="10" width="20" height="44" rx="2"/><rect class="w" x="30" y="10" width="26" height="44" rx="2"/><path class="s" d="M35 20h16M35 28h12M35 36h16M35 44h10"/>'},
+ {id:"ledger",room:"rag",name:"Accountant's ledger",svc:"Structured knowledge base (text-to-SQL on Redshift)",hook:"For exact totals the librarian does not skim books: she asks the accountant, who runs the sums in the ledger (SQL) and reads out the exact figure.",
+  svg:'<rect class="w" x="8" y="8" width="48" height="48" rx="2"/><path class="s" d="M8 20h48M8 32h48M8 44h48M26 8v48"/><rect class="a" x="26" y="44" width="30" height="12"/><text class="t" x="41" y="53">Σ</text>'},
+ {id:"sieve",room:"rag",name:"Gold sieve",svc:"Reranking · hybrid search · metadata filters",hook:"Pour the first scoop of passages through a sieve: the reranker keeps the nuggets that truly answer the question; filters drop the wrong shelf entirely.",
+  svg:'<path class="w" d="M8 20h48l-10 24H18z"/><path class="s" d="M14 28h36M18 36h28"/><circle class="a" cx="32" cy="54" r="5"/>'},
+ {id:"pattern",room:"tailor",name:"Tailored suit",svc:"Supervised fine-tuning (labeled pairs)",hook:"Measure against 8,000 approved outfits (prompt → completion pairs) and the suit fits the house style every time, with a shorter prompt.",
+  svg:'<path class="a" d="M20 8l12 8 12-8 12 10-8 8v30H16V26l-8-8z"/><path class="s" d="M32 16v40M24 28h4"/>'},
+ {id:"bolt",room:"tailor",name:"Bolt of raw cloth",svc:"Continued pre-training (unlabeled domain text)",hook:"A whole bolt of unlabeled cloth (raw domain documents) teaches the model the vocabulary of the trade, no labels needed.",
+  svg:'<rect class="a" x="10" y="16" width="16" height="36" rx="8"/><path class="w" d="M18 16h34v36H18"/><path class="s" d="M26 24h22M26 32h22M26 40h22"/>'},
+ {id:"apprentice",room:"tailor",name:"Master and apprentice",svc:"Model distillation · LoRA/PEFT",hook:"The master (teacher model) shows the apprentice (smaller student) how to cut, so the apprentice is faster and cheaper. Small patches (LoRA adapters) change the suit without re-weaving it and help avoid forgetting.",
+  svg:'<circle class="a" cx="20" cy="18" r="8"/><path class="a" d="M8 56c0-14 6-22 12-22s12 8 12 22z"/><circle class="w" cx="46" cy="28" r="6"/><path class="w" d="M38 56c0-10 4-16 8-16s8 6 8 16z"/>'},
+ {id:"scale",room:"gym",name:"Bathroom scale & coach",svc:"Learning rate · epochs · batch size",hook:"The coach watches the loss: if it bounces up and down, slow the steps (lower learning rate); if it stalls high, train longer or use a bigger model.",
+  svg:'<rect class="w" x="10" y="30" width="44" height="24" rx="4"/><path class="s" d="M24 42a8 8 0 0 1 16 0"/><path class="a" d="M12 22l8-10 8 6 8-10 8 6 8-8v6l-8 8-8-6-8 10-8-6-8 10z"/>'},
+ {id:"relay",room:"gym",name:"Relay team",svc:"Distributed training (data vs model parallel)",hook:"Data too big? Each runner carries part of the data with a full copy of the baton (data parallel). Baton too heavy? Split the baton itself (model parallel).",
+  svg:'<circle class="a" cx="14" cy="16" r="6"/><circle class="a" cx="32" cy="16" r="6"/><circle class="a" cx="50" cy="16" r="6"/><path class="s" d="M14 22v18M32 22v18M50 22v18M8 54l6-14 6 14M26 54l6-14 6 14M44 54l6-14 6 14"/>'},
+ {id:"spotclock",room:"gym",name:"Bookmark in the logbook",svc:"Managed Spot Training + checkpoints · Debugger",hook:"Spot capacity can be taken away mid-workout, so write a bookmark (checkpoint to S3) and resume. Debugger is the gym camera that flags vanishing gradients and overfitting.",
+  svg:'<rect class="w" x="10" y="8" width="40" height="48" rx="2"/><path class="a" d="M38 8v22l5-4 5 4V8z"/><path class="s" d="M16 20h16M16 28h16M16 36h24"/>'},
+ {id:"knobs",room:"dial",name:"Smart mixing desk",svc:"SageMaker Automatic Model Tuning (Bayesian, random, grid, Hyperband)",hook:"The smart desk listens to each take and moves the knobs toward what sounded best (Bayesian). Random just twiddles; grid tries every notch; Hyperband stops bad takes early.",
+  svg:'<rect class="w" x="6" y="14" width="52" height="38" rx="3"/><path class="s" d="M16 20v26M28 20v26M40 20v26M52 20v26"/><rect class="a" x="12" y="24" width="8" height="5"/><rect class="a" x="24" y="36" width="8" height="5"/><rect class="a" x="36" y="28" width="8" height="5"/><rect class="a" x="48" y="40" width="8" height="5"/>'},
+ {id:"warm",room:"dial",name:"Saved preset",svc:"Warm start tuning",hook:"Load last session's preset so the new tuning job starts from what a parent job already learned.",
+  svg:'<rect class="a" x="10" y="12" width="44" height="40" rx="4"/><path class="w" d="M20 12h24v14H20z"/><rect class="w" x="22" y="34" width="20" height="12" rx="2"/>'},
+ {id:"shears",room:"prune",name:"Pruning shears",svc:"Regularization: L1 (alpha) · L2 (lambda) · max_depth · dropout",hook:"L1 shears cut whole branches to zero (feature selection); L2 trims every branch a little; a lower max_depth keeps the tree short.",
+  svg:'<circle class="w" cx="16" cy="46" r="7"/><circle class="w" cx="30" cy="52" r="7"/><path class="a" d="M20 40L52 8l4 4-30 34z"/><path class="s" d="M26 46L54 18"/>'},
+ {id:"choir",room:"prune",name:"Choir and conductor",svc:"Ensembles: bagging · boosting · stacking",hook:"Bagging: many singers on different sheets, averaged. Boosting: each singer fixes the last one's mistakes. Stacking: a conductor (meta-model) learns how to blend different singers.",
+  svg:'<circle class="a" cx="14" cy="34" r="6"/><circle class="a" cx="32" cy="30" r="6"/><circle class="a" cx="50" cy="34" r="6"/><circle class="w" cx="32" cy="10" r="5"/><path class="s" d="M32 15v6M8 54c0-8 3-12 6-12s6 4 6 12M26 50c0-8 3-12 6-12s6 4 6 12M44 54c0-8 3-12 6-12s6 4 6 12"/>'},
+ {id:"board",room:"score",name:"Two-column scoreboard",svc:"Classification vs regression metrics",hook:"Left board (categories): precision, recall, F1, AUC, confusion matrix. Right board (numbers): MAE, RMSE, R². Never read the left board for a number.",
+  svg:'<rect class="w" x="6" y="10" width="52" height="40" rx="3"/><path class="s" d="M32 10v40M12 20h14M12 30h10M12 40h14M38 20h14M38 30h10M38 40h14"/><rect class="a" x="6" y="50" width="52" height="6"/>'},
+ {id:"judge",room:"score",name:"Panel of judges",svc:"BLEU · ROUGE · BERTScore · LLM-as-a-judge · Bedrock evaluations",hook:"One judge counts matching words (BLEU for translation, ROUGE for summaries); another listens for meaning (BERTScore); a head judge LLM scores helpfulness and faithfulness.",
+  svg:'<rect class="w" x="6" y="30" width="52" height="16" rx="2"/><circle class="a" cx="16" cy="20" r="6"/><circle class="a" cx="32" cy="18" r="7"/><circle class="a" cx="48" cy="20" r="6"/><text class="t" x="32" y="42">9.5</text>'},
+ {id:"balance",room:"fair",name:"Scales of justice",svc:"SageMaker Clarify (bias metrics: CI, DPL, DI, CDD)",hook:"Weigh each group's outcomes: are positive predictions and true-positive rates similar across groups, even after conditioning on income?",
+  svg:'<path class="s" d="M32 8v44M18 56h28M10 18h44"/><path class="a" d="M10 18l-6 14h12zM54 18l-6 14h12z"/>'},
+ {id:"magnifier",room:"fair",name:"Magnifier and wide-angle lens",svc:"SHAP (local) vs PDP (global)",hook:"The magnifier explains one prediction (SHAP values per feature for one case); the wide-angle lens shows how one feature moves predictions across the whole dataset (PDP).",
+  svg:'<circle class="w" cx="24" cy="24" r="14"/><path class="a" d="M34 34l18 18-4 4-18-18z"/><path class="s" d="M18 24h12M24 18v12"/>'},
+ {id:"notebook",room:"fair",name:"Lab notebook",svc:"SageMaker managed MLflow · Experiments · Model Registry",hook:"Every run is written in the lab notebook (params, metrics, artifacts) so you can compare runs; the winner goes to the registry shelf, where Canvas can import it.",
+  svg:'<rect class="a" x="12" y="6" width="40" height="52" rx="3"/><rect class="w" x="18" y="12" width="28" height="40" rx="1"/><path class="s" d="M22 20h20M22 28h20M22 36h12"/>'}
+],
+flags:{1:"Custom build beside a managed AI service",2:"Wrong algorithm family for the data",3:"Wrong metric for the problem type",4:"Accuracy on imbalanced data",5:"More data as a reflex",6:"Fine-tuning to teach changing facts",7:"Vector search for exact numbers",8:"Randomness where consistency is asked",9:"Brute-force search",10:"Right answer, wrong reason",11:"Detection when identity is asked",12:"Local and global explanations swapped",13:"Data-prep tool picked for modeling",14:"Retrain from scratch",15:"Infrastructure metric for a quality question"},
+/* cards: id = D2:<test>.<q> (D2 T3 Q46 → "2:3.46"), T1A2:<q> for Practice Test 1 attempt 2, G:<task> for exam-guide gaps not yet seen in a test.
+   f = red flag number (0 = none), w = why the trap fails, a = anchor, x = equivalence tags (never distract each other) */
+cards:[
+ {id:"T1A2:53",room:"conc",cue:"extract invoice fields and line items with confidence scores, least effort, per-page cost",pick:"Amazon Textract AnalyzeExpense (StartExpenseAnalysis for async)",not:"Ground Truth labels + a custom model per vendor layout",refs:["D2 T1-A2 Q53"],f:1,w:"labeling and training per layout takes weeks; AnalyzeExpense already returns standard fields, line items and confidence scores, priced per page.",a:"receipt",x:["textract"]},
+ {id:"G:2.1c1",room:"conc",cue:"pull key-value pairs and tables from forms, or ask a question of a document",pick:"Textract AnalyzeDocument (Forms, Tables, Queries)",not:"Amazon Comprehend",refs:["C02 guide 2.1 (gap)"],f:1,w:"Comprehend reads meaning from text you already have; it doesn't find form fields or table cells in a scanned page.",a:"receipt",x:["textract"]},
+ {id:"T1A2:81",room:"conc",cue:"spot drivers looking away from the road on camera, least effort",pick:"Rekognition face analysis: eye direction attribute",not:"Custom SageMaker model for driver distraction",refs:["D2 T1-A2 Q81"],f:1,w:"you would collect, label and train for something Rekognition already returns per face (EyeDirection yaw and pitch).",a:"eye",x:["rekog"]},
+ {id:"2:3.21",room:"conc",cue:"photos at the door: is this an authorized staff member? keep an audit trail",pick:"Rekognition face collection + Lambda face match (SearchFacesByImage) → DynamoDB",not:"Lambda runs face detection (DetectFaces)",refs:["D2 T3 Q21"],f:11,w:"detection only finds that a face is there and describes it; matching against the staff collection says who it is.",a:"eye",x:["rekog"]},
+ {id:"T1A2:13",room:"conc",cue:"use a custom Comprehend model trained in Account A from Account B, minimal effort",pick:"Comprehend ImportModel in Account B + resource-based policy on the model in Account A",not:"Retrain the model in Account B",refs:["D2 T1-A2 Q13"],f:14,w:"retraining repeats the work and needs the training data moved; ImportModel copies the trained version securely.",a:"ear"},
+ {id:"G:2.1c2",room:"conc",cue:"call-centre audio to text with product names, mask PII",pick:"Amazon Transcribe with custom vocabulary + PII redaction",not:"Custom speech model on SageMaker",refs:["C02 guide 2.1 (gap)"],f:1,w:"Transcribe already handles domain terms (custom vocabulary) and redacts PII in the transcript.",a:"ear"},
+ {id:"G:2.1c3",room:"conc",cue:"employees ask questions over company docs in a managed chat app, block certain phrases",pick:"Amazon Q Business (with blocked phrases)",not:"Lambda filter on the responses",refs:["D4 T1-A2 Q65"],f:1,w:"Q Business is the managed assistant, and blocked phrases are a built-in guardrail; a Lambda filter is custom glue.",a:"ear"},
+
+ {id:"T1A2:62",room:"lib",cue:"recommendations from millions of sparse customer × item IDs",pick:"Factorization Machines",not:"Principal component analysis (PCA)",refs:["D2 T1-A2 Q62","D2 T3 Q47"],f:2,w:"PCA only reduces dimensions; it doesn't predict user–item interactions. FM is built for high-dimensional sparse data.",a:"matrix",kn:{lvl:"nuance",t:"You got this right in Test 3 (Q47) and wrong in Test 1 (Q62): the recall is shaky. Sparse + recommendation/click prediction = Factorization Machines, every time.",src:[["Factorization Machines","https://docs.aws.amazon.com/sagemaker/latest/dg/fact-machines.html"]]}},
+ {id:"2:3.13",room:"lib",cue:"churn, tabular CSV, supervised binary classification, built-in algorithm",pick:"XGBoost",not:"Linear Learner",refs:["D2 T3 Q13"],f:2,w:"Linear Learner draws one straight boundary; XGBoost's trees capture non-linear patterns in mixed tabular features and is the default winner for tabular data.",a:"cards",x:["tabular"]},
+ {id:"T1A2:51",room:"lib",cue:"churn with heavy class imbalance, the key stresses class weights and least tuning",pick:"Linear Learner (binary_classifier with class weights)",not:"Random Cut Forest",refs:["D2 T1-A2 Q51"],f:2,w:"RCF is unsupervised anomaly detection; churn has labels, so it is supervised classification.",a:"cards",x:["tabular"],kn:{lvl:"doubt",t:"The same churn story appears twice with different keys: T3 Q13 wants XGBoost, T1 Q51 wants Linear Learner because of class weights. XGBoost also handles imbalance (scale_pos_weight) and feature interactions. On the real exam: if 'class weights / least tuning / linear' is stressed, Linear Learner; for general tabular performance, XGBoost. The trap that is never right is RCF.",src:[["Linear Learner hyperparameters","https://docs.aws.amazon.com/sagemaker/latest/dg/ll_hyperparameters.html"],["XGBoost hyperparameters","https://docs.aws.amazon.com/sagemaker/latest/dg/xgboost_hyperparameters.html"]]}},
+ {id:"2:3.18",room:"lib",cue:"reduce dimensions, then find customer groups, then flag odd transactions",pick:"PCA → K-Means → Random Cut Forest",not:"K-Means for anomaly detection",refs:["D2 T3 Q18"],f:2,w:"each job has its own unsupervised algorithm: PCA shrinks, K-Means groups, RCF scores anomalies.",a:"forest"},
+ {id:"T1A2:76",room:"lib",cue:"sensor time series, catch failures early by spotting odd readings",pick:"Random Cut Forest",not:"Linear Learner",refs:["D2 T1-A2 Q76"],f:2,w:"failures are rare and unlabeled; RCF scores anomalies without labels.",a:"forest"},
+ {id:"2:3.8",room:"lib",cue:"K-Means vs KNN",pick:"K-Means = unsupervised clustering; KNN = supervised, classify by nearest labelled neighbours",not:"Both are clustering methods",refs:["D2 T3 Q8"],f:2,w:"KNN needs labels and predicts a class; K-Means has no labels and forms groups.",a:"forest"},
+ {id:"G:2.1l1",room:"lib",cue:"forecast demand for thousands of related products (time series)",pick:"DeepAR",not:"XGBoost on each product separately",refs:["C02 guide 2.1 (gap)"],f:2,w:"DeepAR trains one model across many related series and gives probabilistic forecasts.",a:"forest"},
+ {id:"G:2.1l2",room:"lib",cue:"text classification or word embeddings, fast, built-in",pick:"BlazingText",not:"Object2Vec",refs:["C02 guide 2.1 (gap)"],f:2,w:"BlazingText is the built-in for Word2Vec embeddings and fast text classification.",a:"cards"},
+ {id:"T1A2:38",room:"lib",cue:"image problem: what to decide FIRST",pick:"Classification, object detection or segmentation?",not:"Pick the pretrained model first",refs:["D2 T1-A2 Q38"],f:0,w:"the problem type decides the algorithm, the label format and the data input; pick it before anything else.",a:"cards"},
+
+ {id:"2:3.20",room:"show",cue:"Bedrock vs JumpStart: which does what?",pick:"Bedrock = managed API to FMs from many providers; JumpStart = models, notebooks and solutions you deploy on SageMaker",not:"Bedrock is for building custom ML models",refs:["D2 T3 Q20"],f:10,w:"Bedrock doesn't train custom models from scratch; it serves (and customizes) foundation models behind one API.",a:"vending"},
+ {id:"G:2.1b",room:"show",cue:"use an FM with no infrastructure, pay per token",pick:"Amazon Bedrock on-demand",not:"Deploy the model from JumpStart to a real-time endpoint",refs:["C02 guide 2.1"],f:0,w:"a JumpStart endpoint runs instances you pay for by the hour, even when idle.",a:"vending"},
+ {id:"G:2.1b2",room:"show",cue:"open-weights model, need full control of instance, container and fine-tuning code",pick:"SageMaker JumpStart (deploy to your own endpoint)",not:"Bedrock on-demand",refs:["C02 guide 2.1"],f:0,w:"Bedrock hides the infrastructure; when you must control it, use JumpStart on SageMaker.",a:"kit"},
+ {id:"2:3.17",room:"show",cue:"fine-tune an LLM low-code/no-code with SageMaker (select three)",pick:"Autopilot + Canvas + JumpStart",not:"Data Wrangler",refs:["D2 T3 Q17"],f:13,w:"Data Wrangler prepares data; it doesn't train or fine-tune a model.",a:"robot"},
+ {id:"G:2.1b3",room:"show",cue:"bring your own fine-tuned open-weights model into Bedrock, serverless",pick:"Bedrock Custom Model Import",not:"Rebuild it as a Bedrock fine-tuning job",refs:["C02 guide 3.1"],f:14,w:"Custom Model Import takes the weights you already trained (for supported architectures) and serves them through the Bedrock API.",a:"vending"},
+ {id:"G:2.1b4",room:"show",cue:"pick between FMs on cost, latency and quality for your task",pick:"Bedrock model evaluation on your own prompt dataset",not:"Choose the largest model",refs:["C02 guide 2.1/2.3"],f:0,w:"bigger isn't always better; a smaller model may meet quality at a fraction of the latency and cost.",a:"vending"},
+
+ {id:"2:3.42",room:"prompt",cue:"chatbot gives different answers to the same question, needs consistency",pick:"Lower temperature and lower top-k",not:"Raise temperature",refs:["D2 T3 Q42"],f:8,w:"higher temperature spreads probability over more tokens, so answers vary more.",a:"thermo"},
+ {id:"G:2.2p1",room:"prompt",cue:"output must follow an exact format; only a few labeled examples",pick:"Few-shot prompting (examples in the prompt)",not:"Fine-tune on the few examples",refs:["C02 guide 2.2"],f:0,w:"a handful of examples is too little to fine-tune and slower; in-prompt examples fix the format now.",a:"script"},
+ {id:"G:2.2p2",room:"prompt",cue:"multi-step reasoning or math answers come out wrong",pick:"Chain-of-thought prompting (think step by step)",not:"Increase max tokens only",refs:["C02 guide 2.2"],f:0,w:"more tokens give space but don't tell the model to reason through the steps.",a:"script"},
+ {id:"G:2.2p3",room:"prompt",cue:"limit creative spread by cumulative probability of the next tokens",pick:"top-p (nucleus sampling)",not:"top-k",refs:["C02 guide 2.2"],f:0,w:"top-k caps the number of candidate tokens; top-p caps their cumulative probability.",a:"thermo"},
+ {id:"G:2.2p4",room:"prompt",cue:"responses run on and get cut off or ramble past the answer",pick:"Set max tokens and stop sequences",not:"Lower temperature",refs:["C02 guide 2.2"],f:0,w:"temperature changes randomness, not length.",a:"thermo"},
+
+ {id:"T1A2:27",room:"rag",cue:"natural-language questions over Redshift tables, exact totals, least development",pick:"Bedrock structured knowledge base with Redshift as query engine + table/column descriptions",not:"Custom app: LLM writes SQL → Redshift Data API",refs:["D2 T1-A2 Q27"],f:1,w:"custom text-to-SQL works but you build and maintain it; the structured knowledge base already does it.",a:"ledger"},
+ {id:"T1A2:27b",room:"rag",cue:"exact aggregations across thousands of rows",pick:"Query engine (SQL), not vector retrieval",not:"Export tables to CSV in a vector knowledge base",refs:["D2 T1-A2 Q27"],f:7,w:"vector search returns a few similar chunks, so totals computed from them are partial or wrong.",a:"ledger"},
+ {id:"G:2.1r1",room:"rag",cue:"answers must use company documents that change weekly, with citations",pick:"RAG with a Bedrock knowledge base (sync the data source)",not:"Fine-tune the model on the documents",refs:["C02 guide 2.1"],f:6,w:"fine-tuning bakes in a snapshot that goes stale and gives no citations; RAG retrieves the current text.",a:"index"},
+ {id:"G:2.2r2",room:"rag",cue:"retrieved chunks are related but not the best answers; improve relevance",pick:"Add a reranker model to the knowledge base retrieval",not:"Raise numberOfResults",refs:["C02 guide 3.1","D1 T1-A2"],f:0,w:"more results add tokens and noise; a reranker reorders candidates so the truly relevant ones come first.",a:"sieve"},
+ {id:"G:2.2r3",room:"rag",cue:"queries contain exact product codes that semantic search misses",pick:"Hybrid search (keyword + semantic)",not:"Bigger embedding model",refs:["C02 guide 2.2"],f:0,w:"embeddings blur exact tokens like SKU codes; keyword matching catches them.",a:"sieve"},
+ {id:"G:2.2r4",room:"rag",cue:"each team must only retrieve its own department's documents",pick:"Metadata filtering on retrieval",not:"A separate knowledge base per team",refs:["C02 guide 2.2"],f:0,w:"separate stores add cost and overhead; tag chunks with metadata and filter at query time.",a:"sieve"},
+
+ {id:"T1A2:84",room:"tailor",cue:"house style and structure every time, prompts too long, 8,000 approved instruction → clause pairs",pick:"Supervised fine-tuning in Bedrock on the labeled pairs",not:"Continued pre-training on unlabeled contracts",refs:["D2 T1-A2 Q84"],f:0,w:"the requirement is behaviour on a task, and you have labeled input–output pairs: that is fine-tuning. Continued pre-training is for unlabeled domain text.",a:"pattern"},
+ {id:"G:2.2t2",room:"tailor",cue:"model must learn a domain's vocabulary from a large pile of unlabeled documents",pick:"Continued pre-training",not:"Supervised fine-tuning",refs:["C02 guide 2.2"],f:0,w:"fine-tuning needs prompt–completion labels; continued pre-training learns from raw text.",a:"bolt"},
+ {id:"G:2.2t3",room:"tailor",cue:"large model is accurate but too slow and costly; keep quality in a smaller model",pick:"Model distillation (teacher → student) in Bedrock",not:"Quantize and keep the large model",refs:["C02 guide 1.2/2.2"],f:0,w:"distillation trains a smaller student on the teacher's responses for the target use case.",a:"apprentice"},
+ {id:"G:2.2t4",room:"tailor",cue:"after fine-tuning, the model got worse at general tasks",pick:"Catastrophic forgetting: mix general data in, use PEFT/LoRA, fewer epochs or lower learning rate",not:"Fine-tune longer on the new data",refs:["C02 guide 2.2"],f:0,w:"more epochs on narrow data push it further from what it used to know.",a:"apprentice"},
+ {id:"G:2.2t5",room:"tailor",cue:"customize a big model cheaply on one GPU",pick:"Parameter-efficient fine-tuning (LoRA adapters)",not:"Full fine-tuning of all weights",refs:["C02 guide 2.2"],f:0,w:"full fine-tuning updates every weight and needs far more memory and compute.",a:"apprentice"},
+
+ {id:"T1A2:70",room:"gym",cue:"loss falls, then rises, then falls again in a cycle; stabilize training",pick:"Lower the learning rate",not:"Increase the number of epochs",refs:["D2 T1-A2 Q70"],f:0,w:"oscillating loss means steps overshoot the minimum; more epochs keep overshooting.",a:"scale"},
+ {id:"G:2.2g1",room:"gym",cue:"existing PyTorch/TensorFlow script, run on SageMaker with minimal changes",pick:"Script mode with the prebuilt framework container",not:"Build your own container",refs:["D3 T3 Q7"],f:14,w:"a custom container is extra work the prebuilt container avoids.",a:"scale"},
+ {id:"G:2.2g2",room:"gym",cue:"dataset too big for one GPU's time budget, model fits on one GPU",pick:"Data parallel training (SageMaker distributed data parallel)",not:"Model parallel training",refs:["C02 guide 2.2"],f:0,w:"model parallelism splits the model itself; use it only when the model doesn't fit in one GPU's memory.",a:"relay"},
+ {id:"G:2.2g3",room:"gym",cue:"cut training cost up to 90%, job can be interrupted",pick:"Managed Spot Training with checkpoints in S3",not:"On-Demand with a bigger instance",refs:["C02 guide 4.2"],f:0,w:"Spot is the discount; checkpoints let the job resume after an interruption.",a:"spotclock"},
+ {id:"G:2.2g4",room:"gym",cue:"detect vanishing gradients or overfitting while the job runs",pick:"SageMaker Debugger built-in rules",not:"Read CloudWatch CPU metrics",refs:["C02 guide 2.2"],f:15,w:"CPU usage says nothing about gradients or loss curves.",a:"spotclock"},
+ {id:"T1A2:46",room:"gym",cue:"balance accuracy, training time and cost on tabular data",pick:"XGBoost with early stopping + tuning",not:"Deep neural network trained for many epochs",refs:["D2 T1-A2 Q46"],f:0,w:"a deep network costs more to train and isn't better on tabular data.",a:"scale"},
+
+ {id:"T1A2:1",room:"dial",cue:"tuning trials not converging, several hyperparameters, improve tuning",pick:"Bayesian optimization + narrow ranges of the critical hyperparameters",not:"Grid search over wide ranges with more trials",refs:["D2 T1-A2 Q1"],f:9,w:"grid and wide ranges explode the search; Bayesian learns from earlier trials.",a:"knobs"},
+ {id:"G:2.2h1",room:"dial",cue:"tuning many configurations, stop poor ones early to save compute",pick:"Hyperband strategy",not:"Random search",refs:["C02 guide 2.2"],f:9,w:"random search runs every trial to the end; Hyperband reallocates compute away from poor trials.",a:"knobs"},
+ {id:"G:2.2h2",room:"dial",cue:"new tuning job should reuse what a previous tuning job learned",pick:"Warm start (IDENTICAL_DATA_AND_ALGORITHM or TRANSFER_LEARNING)",not:"Start a fresh tuning job with wider ranges",refs:["C02 guide 2.2"],f:9,w:"starting fresh throws away the parent jobs' results.",a:"warm"},
+ {id:"G:2.2h3",room:"dial",cue:"learning rate range 0.0001 to 1",pick:"Logarithmic scaling for the range",not:"Linear scaling",refs:["C02 guide 2.2"],f:0,w:"linear scaling spends almost every trial between 0.1 and 1.",a:"knobs"},
+
+ {id:"T1A2:54",room:"prune",cue:"XGBoost regression: great on training, poor on new listings, least effort",pick:"Increase lambda (L2) and retrain",not:"Collect a larger dataset and retrain",refs:["D2 T1-A2 Q54"],f:5,w:"more data can help but is slow and costly; one regularization knob fixes overfitting with least effort.",a:"shears"},
+ {id:"2:3.49",room:"prune",cue:"XGBoost overfits noisy data",pick:"Reduce max_depth",not:"Increase max_depth",refs:["D2 T3 Q49"],f:0,w:"deeper trees memorize noise.",a:"shears"},
+ {id:"2:3.46",room:"prune",cue:"L1 vs L2: reduce overfitting AND drop unimportant features",pick:"L1, because it shrinks some coefficients to exactly zero (feature selection)",not:"L1, because it penalizes large coefficients more heavily",refs:["D2 T3 Q46"],f:10,w:"that reason describes L2's squared penalty; L1's point is zeroing weights.",a:"shears"},
+ {id:"T1A2:55",room:"prune",cue:"combine logistic regression, trees and SVM to beat each one",pick:"Stacking: a meta-model learns from the base models' predictions",not:"Bagging of the different model types",refs:["D2 T1-A2 Q55"],f:0,w:"bagging trains copies of one model type on resampled data; blending different model types through a learner is stacking.",a:"choir"},
+ {id:"T1A2:65",room:"prune",cue:"prevent overfitting on unseen data (combination)",pick:"Data augmentation + early stopping + ensembling",not:"Add more layers and train longer",refs:["D2 T1-A2 Q65"],f:0,w:"more capacity and more epochs make overfitting worse.",a:"choir"},
+ {id:"G:2.2u",room:"prune",cue:"poor on training AND validation data (underfitting)",pick:"More features or a more complex model, less regularization",not:"Increase regularization",refs:["C02 guide 2.2"],f:0,w:"regularization restricts the model further; underfitting needs more capacity.",a:"shears"},
+
+ {id:"T1A2:45",room:"score",cue:"predict delivery time in hours (continuous)",pick:"Mean Absolute Error (MAE)",not:"Precision",refs:["D2 T1-A2 Q45"],f:3,w:"precision is a classification metric; a number needs a regression metric.",a:"board"},
+ {id:"T1A2:43",room:"score",cue:"imbalanced purchase prediction, understand false positives and negatives (select two)",pick:"Confusion matrix + precision and recall",not:"Accuracy",refs:["D2 T1-A2 Q43"],f:4,w:"with 2% positives, predicting 'no' for everyone scores 98% accuracy.",a:"board"},
+ {id:"G:2.3m1",room:"score",cue:"missing a fraud case is far worse than a false alarm",pick:"Optimize recall",not:"Optimize precision",refs:["C02 guide 2.3"],f:3,w:"precision guards against false alarms; recall guards against misses.",a:"board"},
+ {id:"G:2.3m2",room:"score",cue:"big errors must hurt more than small ones (regression)",pick:"RMSE",not:"MAE",refs:["C02 guide 2.3"],f:3,w:"MAE weights all errors equally; RMSE squares them, so outliers count more.",a:"board"},
+ {id:"T1A2:77",room:"score",cue:"generated summaries paraphrase the reference and get penalized; measure meaning",pick:"BERTScore",not:"ROUGE",refs:["D2 T1-A2 Q77"],f:3,w:"ROUGE counts overlapping word sequences, so correct paraphrases score low.",a:"judge"},
+ {id:"G:2.3m3",room:"score",cue:"machine translation quality against reference translations",pick:"BLEU",not:"Perplexity",refs:["C02 guide 2.3"],f:3,w:"perplexity measures how well a model predicts text, not how close a translation is to a reference.",a:"judge"},
+ {id:"G:2.3m4",room:"score",cue:"judge helpfulness, faithfulness and correctness at scale without human raters",pick:"Bedrock model evaluation with LLM-as-a-judge",not:"Manual spreadsheet review",refs:["C02 guide 2.3"],f:0,w:"manual review is slow and inconsistent; a judge model scores every response on defined metrics.",a:"judge"},
+ {id:"G:2.3m5",room:"score",cue:"check whether the RAG knowledge base retrieves the right context",pick:"Bedrock RAG evaluation (retrieve-only: context relevance and coverage)",not:"ROUGE on the final answer only",refs:["C02 guide 2.3"],f:3,w:"scoring the final answer doesn't tell you whether retrieval or generation failed.",a:"judge"},
+
+ {id:"2:3.32",room:"fair",cue:"loan model: measure performance AND fairness across groups",pick:"F1 + AUC-ROC, and compare true positive rates across groups",not:"Accuracy + feature importance",refs:["D2 T3 Q32"],f:4,w:"accuracy hides class imbalance, and feature importance doesn't measure outcomes per group.",a:"balance"},
+ {id:"T1A2:16",room:"fair",cue:"bias hidden until you condition on income",pick:"Conditional demographic disparity (CDD)",not:"Class imbalance (CI)",refs:["D2 T1-A2 Q16"],f:0,w:"CI only counts group sizes; CDD compares outcomes within each subgroup (Simpson's paradox).",a:"balance"},
+ {id:"G:2.3f1",room:"fair",cue:"check training data for bias before any model is trained",pick:"Clarify pre-training bias metrics (CI, DPL)",not:"Post-training metrics on an endpoint",refs:["C02 guide 2.3"],f:0,w:"post-training metrics need a model's predictions; pre-training metrics only need the labelled data.",a:"balance"},
+ {id:"T1A2:66",room:"fair",cue:"Shapley values vs partial dependence plots",pick:"SHAP explains one prediction (local); PDP shows a feature's effect across the dataset (global)",not:"Both are global feature importance",refs:["D2 T1-A2 Q66"],f:12,w:"SHAP is local per instance (it can be aggregated); PDP is a global marginal effect.",a:"magnifier"},
+ {id:"2:3.44",room:"fair",cue:"share an externally trained model with a Canvas user in the same domain (select two)",pick:"Register the model in Model Registry + give the Canvas user S3 access to the artifacts",not:"Configure the Canvas user in the domain",refs:["D2 T3 Q44"],f:0,w:"the scenario already says both users are in the same domain; it isn't one of the missing requirements.",a:"notebook"},
+ {id:"G:2.3e1",room:"fair",cue:"compare many training runs' parameters and metrics, open-source tooling",pick:"SageMaker managed MLflow (tracking server)",not:"Write metrics to a CSV in S3",refs:["C02 guide 2.3"],f:0,w:"CSV files give no comparison UI, lineage or model registry link.",a:"notebook"}
+],
+pairs:[
+ {a:"Textract",b:"Comprehend",frame:"Pick {X} when the input is {D}",da:"a scanned page or image and you need its fields, tables or text",db:"plain text and you need its sentiment, entities or class",refs:"D2 T1-A2 Q53, D2 T1-A2 Q13",
+  q:[["invoices → vendor, total, line items","a"],["customer reviews → positive or negative","b"],["passport scan → name and expiry date","a"]]},
+ {a:"DetectFaces",b:"SearchFacesByImage",frame:"Pick {X} when you need {D}",da:"face attributes: eyes, gaze, emotion, glasses",db:"to know who it is from a face collection",refs:"D2 T1-A2 Q81, D2 T3 Q21",
+  q:[["is the driver looking away?","a"],["is this person on the staff list?","b"],["count smiling customers","a"]]},
+ {a:"XGBoost",b:"Linear Learner",frame:"Pick {X} when the stem stresses {D}",da:"tabular accuracy, non-linear interactions, tree knobs (max_depth, lambda)",db:"a fast linear baseline with class weights and little tuning",refs:"D2 T3 Q13, D2 T1-A2 Q51",
+  q:[["churn on tabular CSV, best accuracy","a"],["imbalance handled by class weights, least tuning","b"],["overfits: lower max_depth","a"]]},
+ {a:"Factorization Machines",b:"PCA",frame:"Pick {X} to {D}",da:"predict interactions in sparse user × item data",db:"reduce many correlated features to fewer components",refs:"D2 T1-A2 Q62, D2 T3 Q18",
+  q:[["millions of sparse customer and book IDs → recommend","a"],["shrink 300 features before clustering","b"],["click-through prediction on sparse ad data","a"]]},
+ {a:"RAG",b:"Fine-tuning",frame:"Pick {X} when the model needs {D}",da:"current facts with citations that change often",db:"a consistent behaviour, style or format learned from labelled examples",refs:"D2 T1-A2 Q84",
+  q:[["policies updated every week, cite sources","a"],["always draft clauses in the house structure, 8,000 examples","b"],["answer from the latest product catalogue","a"]]},
+ {a:"Supervised fine-tuning",b:"Continued pre-training",frame:"Pick {X} when your data is {D}",da:"labelled prompt → completion pairs",db:"a large pile of unlabelled domain text",refs:"D2 T1-A2 Q84",
+  q:[["8,000 instruction → approved clause pairs","a"],["10 GB of raw medical papers, no labels","b"],["teach a task format with examples","a"]]},
+ {a:"Bagging",b:"Stacking",frame:"Pick {X} when you {D}",da:"train many copies of one model on bootstrap samples and average",db:"feed different models' predictions into a meta-model",refs:"D2 T1-A2 Q55",
+  q:[["random forest style variance reduction","a"],["logistic regression + trees + SVM → meta-model","b"],["blend unlike models with a learner on top","b"]]},
+ {a:"L1 (alpha)",b:"L2 (lambda)",frame:"Pick {X} when you want {D}",da:"some weights at exactly zero (feature selection, sparse model)",db:"all weights smaller and stable with correlated features",refs:"D2 T3 Q46, D2 T1-A2 Q54",
+  q:[["drop unimportant features","a"],["XGBoost overfits: the hyperparameter named lambda","b"],["correlated features, keep them all","b"]]},
+ {a:"ROUGE",b:"BERTScore",frame:"Pick {X} when you score {D}",da:"word-sequence overlap with a reference summary",db:"meaning, so valid paraphrases still score well",refs:"D2 T1-A2 Q77",
+  q:[["summaries penalized for paraphrasing","b"],["classic overlap score for summarization","a"],["semantic similarity via embeddings","b"]]},
+ {a:"Precision",b:"Recall",frame:"Optimize {X} when {D}",da:"false alarms are the expensive mistake",db:"missed positives are the expensive mistake",refs:"D2 T1-A2 Q43",
+  q:[["missing cancer is worse than a second test","b"],["every flagged email gets a costly manual review","a"],["catch every fraudulent transaction","b"]]},
+ {a:"SHAP",b:"PDP",frame:"Pick {X} to explain {D}",da:"one prediction: why this applicant was declined",db:"how one feature moves predictions across the dataset",refs:"D2 T1-A2 Q66",
+  q:[["explain this customer's score","a"],["show how age affects predictions overall","b"],["per-feature contribution for a single instance","a"]]},
+ {a:"Bayesian search",b:"Hyperband",frame:"Pick {X} when you want {D}",da:"each new trial chosen from what earlier trials learned",db:"poor trials stopped early so compute goes to the promising ones",refs:"D2 T1-A2 Q1",
+  q:[["trials not converging, smarter search","a"],["many configs, cut wasted training time","b"],["model of the objective guides the next pick","a"]]}
+],
+nums:[
+ {h:"XGBoost: which hyperparameter is L2? L1?",v:"lambda = L2 · alpha = L1 · max_depth, eta, subsample also fight overfitting",r:"D2 T1-A2 Q54"},
+ {h:"Factorization Machines problem types?",v:"binary classification or regression only · sparse recordIO-protobuf float32",r:"D2 T1-A2 Q62"},
+ {h:"Automatic Model Tuning strategies?",v:"Bayesian · Random · Hyperband · Grid (grid = categorical only)",r:"D2 T1-A2 Q1"},
+ {h:"Temperature range in most Bedrock models?",v:"0–1 · lower = more deterministic; top-k = # candidate tokens; top-p = cumulative probability",r:"D2 T3 Q42"},
+ {h:"Bedrock customization types?",v:"fine-tuning (labelled) · continued pre-training (unlabelled) · distillation · reinforcement fine-tuning",r:"D2 T1-A2 Q84"},
+ {h:"F1 score formula?",v:"2 × precision × recall / (precision + recall)",r:"D2 T1-A2 Q43"},
+ {h:"Precision and recall?",v:"precision = TP / (TP + FP) · recall = TP / (TP + FN)",r:"D2 T1-A2 Q43"},
+ {h:"AUC-ROC of a random guesser?",v:"0.5 · 1.0 = perfect",r:"D2 T3 Q32"},
+ {h:"Managed Spot Training savings?",v:"up to 90% vs On-Demand · needs checkpoints",r:"C02 guide 4.2"},
+ {h:"Clarify pre- vs post-training bias examples?",v:"pre: CI, DPL, KL, CDDL · post: DPPL, DI, recall/accuracy difference, CDDPL",r:"D2 T1-A2 Q16"}
+]
+};
+</script>
+
+<script id="core">
+/* Pure logic (no DOM): Leitner spacing and interleaved session building. Tested headless. */
+const Core = (() => {
+  const INT = [0, 0, 1, 3, 7, 16]; // days until next review, indexed by box 1–5
+  const pad = n => String(n).padStart(2, '0');
+  const toDay = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const addDays = (ds, n) => { const [y, m, d] = ds.split('-').map(Number); return toDay(new Date(y, m - 1, d + n)); };
+  const fresh = () => ({v: 1, cards: {}, days: {}, drill: {}, mech: {}});
+  function grade(state, id, right, today) {
+    const c = state.cards[id] || {box: 1, seen: 0, right: 0, wrong: 0};
+    c.box = right ? Math.min(5, c.box + 1) : 1;
+    c.due = addDays(today, INT[c.box]);
+    c.seen++; if (right) c.right++; else c.wrong++;
+    c.last = today;
+    state.cards[id] = c;
+    state.days[today] = (state.days[today] || 0) + 1;
+    return c;
+  }
+  const isDue = (c, today) => !!(c && c.seen && c.due <= today);
+  const isNew = c => !(c && c.seen);
+  function shuffle(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const runBreaks = (out, room) => { const n = out.length; return n >= 2 && out[n - 1].room === room && out[n - 2].room === room; };
+  // Order a pool so no room appears 3 times in a row; due cards stay ahead of new cards; big rooms are spread out first.
+  function interleave(pool) {
+    const rest = pool.slice(), out = [];
+    while (rest.length) {
+      const cnt = {}; rest.forEach(c => cnt[c.room] = (cnt[c.room] || 0) + 1);
+      const last = out.length ? out[out.length - 1].room : null, last2 = out.length > 1 ? out[out.length - 2].room : null;
+      let best = -1, bs = -Infinity;
+      rest.forEach((c, i) => {
+        if (runBreaks(out, c.room)) return;
+        const s = (c.due ? 1000 : 0) + (c.room !== last ? 50 : 0) + (c.room !== last2 ? 25 : 0) + cnt[c.room] * 2 - i * 0.01;
+        if (s > bs) { bs = s; best = i; }
+      });
+      if (best < 0) best = 0;
+      out.push(rest.splice(best, 1)[0]);
+    }
+    return out;
+  }
+  // Session: due cards first (oldest due, lowest box), then new cards, capped at n, then interleaved.
+  function buildSession(state, cards, today, n = 20, rnd = Math.random) {
+    const due = cards.filter(c => isDue(state.cards[c.id], today))
+      .sort((a, b) => (state.cards[a.id].due < state.cards[b.id].due ? -1 : state.cards[a.id].due > state.cards[b.id].due ? 1 : state.cards[a.id].box - state.cards[b.id].box));
+    const nw = shuffle(cards.filter(c => isNew(state.cards[c.id])), rnd);
+    const pool = due.map(c => ({id: c.id, room: c.room, due: true})).concat(nw.map(c => ({id: c.id, room: c.room, due: false}))).slice(0, n);
+    return interleave(pool);
+  }
+  // Insert a card back into a queue at or after `from` without making a 3-in-a-row run.
+  function insertSafe(queue, item, from) {
+    for (let p = Math.min(from, queue.length); p <= queue.length; p++) {
+      const t = queue.slice(0, p).concat([item], queue.slice(p));
+      let ok = true; for (let i = 2; i < t.length; i++) if (t[i].room === t[i - 1].room && t[i].room === t[i - 2].room) { ok = false; break; }
+      if (ok) { queue.splice(p, 0, item); return p; }
+    }
+    queue.push(item); return queue.length - 1;
+  }
+  const counts = (state, cards, today) => ({due: cards.filter(c => isDue(state.cards[c.id], today)).length, nw: cards.filter(c => isNew(state.cards[c.id])).length});
+  function nextDue(state, cards, today) { let m = null; cards.forEach(c => { const s = state.cards[c.id]; if (s && s.seen && s.due > today && (!m || s.due < m)) m = s.due; }); return m; }
+  return {INT, toDay, addDays, fresh, grade, isDue, isNew, shuffle, interleave, buildSession, insertSafe, counts, nextDue};
+})();
+</script>
+
+<script id="ui">
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = mq.matches; mq.addEventListener('change', e => { RM = e.matches; });
+const KEY = 'mla-palace-d2-v1';
+const ROOM = Object.fromEntries(D.rooms.map(r => [r.id, r]));
+const ANC = Object.fromEntries(D.anchors.map(a => [a.id, a]));
+const CARDS = D.cards, CI = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const today = () => window.__today || Core.toDay(Date.now());
+let S = load();
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return Object.assign(Core.fresh(), s); } catch (e) {} return Core.fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const icon = (d, sz = 24) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ancSVG = (id, label) => { const a = ANC[id], r = ROOM[a.room]; return `<svg class="ag" viewBox="0 0 64 64" role="img" aria-label="${esc(label || a.name)}" style="--rc:${r.c};--rf:${r.fg}">${a.svg}</svg>`; };
+const refTxt = c => c.refs.join(', ');
+const roomStyle = r => `--rc:${r.c};--rf:${r.fg}`;
+
+/* ---------- room stats ---------- */
+function roomStat(rid) {
+  const cs = CARDS.filter(c => c.room === rid), total = cs.length;
+  let seen = 0, mast = 0; cs.forEach(c => { const s = S.cards[c.id]; if (s && s.seen) { seen++; if (s.box >= 4) mast++; } });
+  const state = !seen ? 'new' : mast / total >= .8 ? 'mastered' : 'learning';
+  return {total, seen, mast, state, label: state === 'new' ? 'New' : state === 'mastered' ? `Mastered, ${mast} of ${total} in box 4–5` : `Learning, ${mast} of ${total} mastered, ${seen} seen`};
+}
+const POS = {1:[1,1],2:[1,2],3:[1,3],4:[1,4],5:[2,4],6:[2,3],7:[2,2],8:[2,1],9:[3,1],10:[3,2],11:[3,3]};
+function renderPlan() {
+  $('#plan').innerHTML = `<svg class="path" viewBox="0 0 4 3" preserveAspectRatio="none" aria-hidden="true"><polyline points=".5,.5 3.5,.5 3.5,1.5 .5,1.5 .5,2.5 3.5,2.5"/></svg>` +
+    D.rooms.map(r => { const m = roomStat(r.id); return `<button class="tile" type="button" data-room="${r.id}" data-m="${m.state}" style="grid-area:${POS[r.n][0]}/${POS[r.n][1]};${roomStyle(r)}" aria-label="Room ${r.n}, ${esc(r.name)}: ${esc(r.topic)}. ${m.label}. Walk this room."><span class="ti">${icon(r.icon)}</span><span class="tname"><b>${r.n}</b>${r.short}</span><span class="tm">${m.mast}/${m.total} mastered</span></button>`; }).join('') +
+    `<div class="tile gate" style="grid-area:3/4" aria-hidden="true">Evaluation gate →</div>`;
+}
+$('#plan').addEventListener('click', e => { const t = e.target.closest('.tile[data-room]'); if (!t) return; walkI = ROOM[t.dataset.room].n - 1; showTab('walk'); renderWalk(true); $('#p-walk').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); });
+
+function renderToday() {
+  const c = Core.counts(S, CARDS, today());
+  const avail = Math.min(20, c.due + c.nw);
+  $('#dueline').innerHTML = `<span><b>${c.due}</b>due</span><span><b>${c.nw}</b>new</span>`;
+  const b = $('#bStart');
+  if (sess && sess.active) { b.textContent = 'Resume session'; b.disabled = false; $('#todayNote').textContent = `Card ${sess.i + 1} of ${sess.q.length} in progress.`; return; }
+  b.disabled = !avail; b.textContent = avail ? `Start session (${avail} cards)` : 'All caught up';
+  const nd = Core.nextDue(S, CARDS, today());
+  $('#todayNote').textContent = avail ? 'Due cards come first, then new ones. Rooms are mixed: never 3 in a row from one room.' : `All caught up – next cards due ${nd ? (nd === Core.addDays(today(), 1) ? 'tomorrow' : nd) : 'later'}.`;
+}
+function refreshAll() { renderPlan(); renderToday(); if (!$('#p-prog').hidden) renderProg(); }
+
+/* ---------- tabs ---------- */
+const TABS = ['session', 'walk', 'drill', 'mech', 'nums', 'prog'];
+function showTab(id) {
+  TABS.forEach(t => { const on = t === id; $('#t-' + t).setAttribute('aria-selected', on); $('#t-' + t).tabIndex = on ? 0 : -1; $('#p-' + t).hidden = !on; });
+  if (id === 'prog') renderProg();
+  if (id === 'walk') renderWalk(false);
+  if (id !== 'mech') stopMech();
+}
+$('#tablist').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.id.slice(2)); });
+$('#tablist').addEventListener('keydown', e => {
+  const i = TABS.findIndex(t => $('#t-' + t).getAttribute('aria-selected') === 'true');
+  let j = null; if (e.key === 'ArrowRight') j = (i + 1) % TABS.length; else if (e.key === 'ArrowLeft') j = (i + TABS.length - 1) % TABS.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = TABS.length - 1;
+  if (j !== null) { e.preventDefault(); showTab(TABS[j]); $('#t-' + TABS[j]).focus(); }
+});
+
+/* ---------- session ---------- */
+let sess = null; // {active, q:[{id,room,due}], i, results:[], requeued:Set, mode}
+let cs = null;   // current card state
+let mode = 'choose';
+function seeded(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const tagsOf = c => c.x || [];
+const equiv = (c, o) => tagsOf(c).some(t => tagsOf(o).includes(t));
+// 4 options: the pick, the trap, and 2 picks from other rows in the same room (other rooms only if the room has too few non-equivalent rows).
+function optionsFor(card, seed) {
+  const rnd = seeded(seed);
+  const ok = o => o.id !== card.id && o.pick !== card.pick && o.pick !== card.not && !equiv(card, o);
+  let others = Core.shuffle(CARDS.filter(o => o.room === card.room && ok(o)), rnd).slice(0, 2);
+  if (others.length < 2) others = others.concat(Core.shuffle(CARDS.filter(o => o.room !== card.room && ok(o) && !others.includes(o)), rnd).slice(0, 2 - others.length));
+  return Core.shuffle([{t: card.pick, k: 'pick'}, {t: card.not, k: 'trap'}, ...others.map(o => ({t: o.pick, k: 'other', from: o.id}))], rnd);
+}
+function startSession() {
+  if (sess && sess.active) { renderCard(); return; }
+  const q = Core.buildSession(S, CARDS, today(), 20);
+  if (!q.length) { renderSessIdle(); return; }
+  sess = {active: true, q, i: 0, results: [], requeued: new Set()};
+  newCardState(); renderCard(); renderToday();
+}
+function newCardState() { const item = sess.q[sess.i]; cs = {id: item.id, opts: optionsFor(CI[item.id], (sess.i + 1) * 7919 + item.id.length * 131 + Date.now() % 997), picked: null, typed: '', locked: false, conf: null, revealed: false, graded: false, right: null, whyOpen: false}; }
+$('#bStart').addEventListener('click', () => { showTab('session'); startSession(); $('#p-session').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); });
+
+function renderSessIdle(summary) {
+  const c = Core.counts(S, CARDS, today()), avail = Math.min(20, c.due + c.nw), nd = Core.nextDue(S, CARDS, today());
+  let h = '';
+  if (summary) {
+    const r = summary.filter(x => x.right).length, sw = summary.filter(x => !x.right && x.conf === 'sure').length, up = summary.filter(x => x.right).length;
+    h += `<h3>Session complete</h3><div class="sumgrid"><div><b>${r}/${summary.length}</b>right first time</div><div><b>${sw}</b>sure but wrong</div><div><b>${up}</b>moved up a box</div></div>`;
+  }
+  if (avail) h += `${summary ? '' : '<h3>Ready when you are</h3>'}<p>${c.due} due and ${c.nw} new. A session is up to 20 cards.</p><button class="btn main" id="bAgain" type="button">${summary ? 'Another session' : 'Start session'} (${avail})</button>`;
+  else h += `<h3>${summary ? 'And that clears today' : 'All caught up'}</h3><p>All caught up – next cards due ${nd ? (nd === Core.addDays(today(), 1) ? 'tomorrow' : esc(nd)) : 'later'}.</p><p class="chose">Meanwhile, walk the palace or run a contrast drill.</p>`;
+  if (!summary) h += `<p class="chose">Keys: <kbd>1</kbd>–<kbd>4</kbd> choose · <kbd>S</kbd>/<kbd>U</kbd> sure or unsure · <kbd>Space</kbd> reveal · <kbd>→</kbd> next.</p>`;
+  $('#sess').innerHTML = `<div class="empty">${h}</div>`;
+  const b = $('#bAgain'); if (b) b.addEventListener('click', startSession);
+}
+
+function renderCard() {
+  const card = CI[cs.id], r = ROOM[card.room], st = S.cards[card.id];
+  const boxLbl = st && st.seen ? `Box ${st.box}` : 'New card';
+  const optHTML = cs.opts.map((o, i) => {
+    let cls = '', tag = '';
+    if (cs.revealed) { if (o.k === 'pick') { cls = ' is-pick'; tag = '<span class="tag">✓ pick</span>'; } else if (o.k === 'trap') { cls = ' is-trap'; tag = '<span class="tag">trap</span>'; } if (cs.picked === i && o.k !== 'pick') cls += ' is-wrong'; }
+    return `<li><button class="opt${cls}" type="button" data-i="${i}" aria-pressed="${cs.picked === i}" ${cs.revealed ? 'disabled' : ''}><kbd>${i + 1}</kbd><span class="t">${esc(o.t)}</span>${tag}<svg class="crackline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0L52 12l7 6-9 9 5 13"/></svg></button></li>`;
+  }).join('');
+  const typeHTML = `<form class="typef" id="typef"><label>Your answer (a few words)<input id="typed" autocomplete="off" value="${esc(cs.typed)}" ${cs.locked ? 'disabled' : ''}></label><button class="btn" type="submit" ${cs.locked ? 'disabled' : ''}>Lock in</button></form>`;
+  const answered = mode === 'choose' ? cs.picked !== null : cs.locked;
+  $('#sess').innerHTML = `<article class="scard" style="${roomStyle(r)}" aria-labelledby="cueH">
+   <div class="shead"><span class="rbadge">${icon(r.icon, 22)}Room ${r.n} · ${esc(r.name)}</span><span class="sprog">Card ${sess.i + 1} of ${sess.q.length} · ${boxLbl}</span></div>
+   <div class="sbody">
+    <p class="cue" id="cueH"><small>The stem says…</small>${esc(card.cue)}</p>
+    ${cs.revealed ? '' : `<div class="modes" role="group" aria-label="Answer mode"><button class="btn" type="button" data-mode="choose" aria-pressed="${mode === 'choose'}">Choose from 4</button><button class="btn" type="button" data-mode="type" aria-pressed="${mode === 'type'}">Type it</button></div>`}
+    ${mode === 'choose' ? `<ol class="opts" aria-label="Options">${optHTML}</ol>` : typeHTML}
+    ${cs.revealed ? '' : `<div class="conf" role="group" aria-label="How sure are you?"><span class="lbl">How sure?</span><button class="btn" type="button" data-conf="sure" aria-pressed="${cs.conf === 'sure'}" ${answered ? '' : 'disabled'}><kbd>S</kbd>Sure</button><button class="btn" type="button" data-conf="unsure" aria-pressed="${cs.conf === 'unsure'}" ${answered ? '' : 'disabled'}><kbd>U</kbd>Unsure</button></div>
+    <div class="actions"><button class="btn main" type="button" id="bReveal" ${answered && cs.conf ? '' : 'disabled'}><kbd>Space</kbd>Reveal</button><span class="chose" aria-live="polite">${!answered ? (mode === 'choose' ? 'Pick an option first.' : 'Type your answer and lock it in.') : !cs.conf ? 'Now say how sure you are.' : 'Ready to reveal.'}</span></div>`}
+    <div id="backSlot" aria-live="polite">${cs.revealed ? backHTML() : ''}</div>
+   </div></article>`;
+  if (mode === 'type' && !cs.locked) { const inp = $('#typed'); inp.addEventListener('input', () => { cs.typed = inp.value; }); }
+}
+function backHTML() {
+  const card = CI[cs.id], a = ANC[card.a];
+  let h = '<div class="back">';
+  if (mode === 'type' && !cs.graded) {
+    h += `<p class="yours">Your answer: <q>${esc(cs.typed || '(blank)')}</q></p>${pickBlock(card, a, false)}<div class="selfg" role="group" aria-label="Mark yourself"><span class="lbl">Did you have it?</span><button class="btn" type="button" data-self="1"><kbd>1</kbd>I had it</button><button class="btn" type="button" data-self="0"><kbd>2</kbd>I missed it</button></div></div>`;
+    return h;
+  }
+  const sureWrong = !cs.right && cs.conf === 'sure', sureRight = cs.right && cs.conf === 'sure';
+  // FEEDBACK (b): verdict appears only after the learner committed; sure+right gets a quick quiet confirm
+  h += `<p class="verdict ${cs.right ? 'ok' : 'no'}${sureRight ? ' quiet-ok' : ''}"><span class="mk" aria-hidden="true">${cs.right ? '✓' : '✗'}</span>${cs.right ? (cs.conf === 'sure' ? 'Right, and you knew it.' : 'Right. Next time, trust it.') : (sureWrong ? 'Sure, but it was the trap. This is the one worth fixing.' : 'Not this time.')}</p>`;
+  h += pickBlock(card, a, sureWrong);
+  if (card.kn) h += `<div class="knote"><span class="lv">⚠ ${{doubt: 'Key may be wrong', expl: 'Answer stands, explanation off', nuance: 'Defensible, know the caveat'}[card.kn.lvl]}.</span> ${esc(card.kn.t)}${card.kn.src.length ? ' Source: ' + card.kn.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.' : ''}</div>`;
+  if (mode === 'choose' && cs.picked !== null && cs.opts[cs.picked].k === 'other') { const o = CI[cs.opts[cs.picked].from]; h += `<p class="chose">You chose “${esc(o.pick)}”. That's the answer to: <i>${esc(o.cue)}</i>.</p>`; }
+  h += `<div class="actions"><button class="btn" type="button" id="bWhy" aria-expanded="${cs.whyOpen}" aria-controls="whyBox">Why not the trap?</button><button class="btn main" type="button" id="bNext"><kbd>→</kbd>${sess.i + 1 < sess.q.length ? 'Next card' : 'Finish session'}</button></div>`;
+  h += `<div class="why${cs.whyOpen && !RM ? ' fade-up' : ''}" id="whyBox" ${cs.whyOpen ? '' : 'hidden'}><b>✗ ${esc(card.not)}</b>: ${card.f ? `red flag ${card.f}, ${esc(D.flags[card.f].toLowerCase())}: ` : ''}${esc(card.w)}</div>`;
+  return h + '</div>';
+}
+function pickBlock(card, a, sureWrong) {
+  // FEEDBACK (b): on sure+wrong the trap line cracks and the correct anchor object slides in
+  return `<div class="answer"><div class="anc${sureWrong ? ' slide-in' : ''}">${ancSVG(a.id)}<b>${esc(a.name)}</b></div><div><p class="lbl">Pick</p><p class="pick">${esc(card.pick)}</p><p class="trapline${sureWrong && mode === 'type' ? ' cracked' : ''}"><span class="lbl" style="color:var(--red)">Trap</span> <s>${esc(card.not)}</s><svg class="crackline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0L52 12l7 6-9 9 5 13"/></svg></p><p class="hook"><b>${esc(a.svc)}:</b> ${esc(a.hook)}</p><p class="refs">${esc(refTxt(card))}</p></div></div>`;
+}
+function choose(i) { if (cs.revealed || mode !== 'choose') return; cs.picked = i; renderCard(); }
+function setConf(c) { if (cs.revealed) return; const answered = mode === 'choose' ? cs.picked !== null : cs.locked; if (!answered) return; cs.conf = c; renderCard(); }
+function reveal() {
+  const answered = mode === 'choose' ? cs.picked !== null : cs.locked;
+  if (cs.revealed || !answered || !cs.conf) return;
+  cs.revealed = true;
+  if (mode === 'choose') grade(cs.opts[cs.picked].k === 'pick'); else renderCard();
+}
+function grade(right) {
+  cs.right = right; cs.graded = true; cs.whyOpen = !right;
+  Core.grade(S, cs.id, right, today()); save();
+  if (!sess.results.some(x => x.id === cs.id)) sess.results.push({id: cs.id, right, conf: cs.conf});
+  if (!right && !sess.requeued.has(cs.id)) { sess.requeued.add(cs.id); Core.insertSafe(sess.q, {id: cs.id, room: CI[cs.id].room, due: true}, sess.i + 4); }
+  renderCard();
+  if (!right && cs.conf === 'sure' && mode === 'choose') { const b = $(`.opt[data-i="${cs.picked}"]`); if (b) b.classList.add('cracked'); }
+  refreshAll();
+  const nb = $('#bNext'); if (nb) nb.focus({preventScroll: true});
+}
+function next() {
+  if (!cs || !cs.graded) return;
+  sess.i++;
+  if (sess.i >= sess.q.length) { const res = sess.results; sess = null; cs = null; renderSessIdle(res); renderToday(); return; }
+  newCardState(); renderCard(); renderToday();
+  $('#sess').scrollIntoView({behavior: 'auto', block: 'nearest'});
+}
+$('#sess').addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (o && !o.disabled) return choose(+o.dataset.i);
+  const m = e.target.closest('[data-mode]'); if (m && !cs.revealed) { mode = m.dataset.mode; renderCard(); if (mode === 'type') $('#typed')?.focus(); return; }
+  const c = e.target.closest('[data-conf]'); if (c) return setConf(c.dataset.conf);
+  if (e.target.closest('#bReveal')) return reveal();
+  const sg = e.target.closest('[data-self]'); if (sg) return grade(sg.dataset.self === '1');
+  if (e.target.closest('#bWhy')) { cs.whyOpen = !cs.whyOpen; const w = $('#whyBox'); w.hidden = !cs.whyOpen; e.target.closest('#bWhy').setAttribute('aria-expanded', cs.whyOpen); return; }
+  if (e.target.closest('#bNext')) return next();
+});
+$('#sess').addEventListener('submit', e => { if (e.target.id !== 'typef') return; e.preventDefault(); const v = $('#typed').value.trim(); if (!v) { $('#typed').focus(); return; } cs.typed = v; cs.locked = true; renderCard(); $('[data-conf="sure"]')?.focus(); });
+document.addEventListener('keydown', e => {
+  if ($('#p-session').hidden || !sess || !cs || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT')) return;
+  const k = e.key.toLowerCase();
+  if (!cs.revealed && mode === 'choose' && ['1', '2', '3', '4'].includes(k)) { e.preventDefault(); choose(+k - 1); }
+  else if (!cs.revealed && (k === 's' || k === 'u')) { e.preventDefault(); setConf(k === 's' ? 'sure' : 'unsure'); }
+  else if (k === ' ' && !cs.revealed) { e.preventDefault(); reveal(); }
+  else if (cs.revealed && !cs.graded && mode === 'type' && (k === '1' || k === '2')) { e.preventDefault(); grade(k === '1'); }
+  else if (k === 'arrowright' && cs.graded) { e.preventDefault(); next(); }
+});
+
+/* ---------- palace walk ---------- */
+let walkI = 0;
+function renderWalk(moved) {
+  const r = D.rooms[walkI], anchors = D.anchors.filter(a => a.room === r.id);
+  const top = r.top.map(id => CI[id]);
+  const col = POS[r.n][1] - 1, row = POS[r.n][0] - 1;
+  const old = $('#walk .marker');
+  $('#walk').innerHTML = `<div class="walk"><div><div class="mini" aria-label="Route: room ${r.n} of 11">${D.rooms.map(x => `<button type="button" data-w="${x.n - 1}" style="grid-area:${POS[x.n][0]}/${POS[x.n][1]};${roomStyle(x)}" aria-label="Room ${x.n}, ${esc(x.name)}" ${x.n === r.n ? 'aria-current="true"' : ''}>${x.n}</button>`).join('')}<span class="marker" aria-hidden="true"></span></div><p class="chose" style="margin-top:8px">Room ${r.n} of 11 on the route.</p></div>
+   <div class="wroom" style="${roomStyle(r)}">
+    <div class="whead"><span class="ti">${icon(r.icon, 30)}</span><div><h3>${r.n}. ${esc(r.name)}</h3><p>${esc(r.topic)} · ${CARDS.filter(c => c.room === r.id).length} cards</p></div></div>
+    <div class="anchors">${anchors.map(a => `<div class="atile">${ancSVG(a.id)}<div><b>${esc(a.name)}</b><span>${esc(a.svc)}. ${esc(a.hook)}</span></div></div>`).join('')}</div>
+    <div class="recall"><label for="recallT"><b>From memory:</b> which three stem cues lead to this room?</label><textarea id="recallT" placeholder="e.g. a few words per cue"></textarea>
+     <button class="btn" type="button" id="bTop3" aria-expanded="false" aria-controls="top3">Show the top 3</button>
+     <ol class="top3" id="top3" hidden>${top.map(c => `<li>${esc(c.cue)} → <b>${esc(c.pick)}</b></li>`).join('')}</ol></div>
+    <div class="wnav"><button class="btn" type="button" data-step="-1" ${walkI === 0 ? 'disabled' : ''}>← Room ${r.n - 1 || ''}</button><button class="btn main" type="button" data-step="1">${walkI < 10 ? `Room ${r.n + 1} →` : 'Back to the entrance'}</button></div>
+   </div></div>`;
+  const mk = $('#walk .marker');
+  const tf = `translate(calc(${col} * (100% + 6px)), calc(${row} * (100% + 6px)))`;
+  // CUE (a): the "you are here" marker walks from the previous room to this one along the fixed floor plan
+  if (old && moved && !RM) { mk.style.transition = 'none'; mk.style.transform = old.style.transform; mk.offsetWidth; mk.style.transition = ''; }
+  mk.style.transform = tf;
+  $$('.tile[data-room]').forEach(t => t.setAttribute('aria-current', t.dataset.room === r.id));
+}
+$('#walk').addEventListener('click', e => {
+  const s = e.target.closest('[data-step]'); if (s) { walkI = (walkI + +s.dataset.step + 11) % 11; renderWalk(true); return; }
+  const w = e.target.closest('[data-w]'); if (w) { walkI = +w.dataset.w; renderWalk(true); return; }
+  const b = e.target.closest('#bTop3'); if (b) { const o = $('#top3'); o.hidden = !o.hidden; b.setAttribute('aria-expanded', !o.hidden); b.textContent = o.hidden ? 'Show the top 3' : 'Hide the top 3'; }
+});
+
+/* ---------- contrast drill ---------- */
+let pairI = 0, pq = null;
+function renderPairs() { $('#pairs').innerHTML = D.pairs.map((p, i) => `<button type="button" data-p="${i}" aria-current="${i === pairI}">${esc(p.a)} vs ${esc(p.b)}${S.drill[i] === 3 ? '<span class="ok" aria-label="all 3 right">✓</span>' : ''}</button>`).join(''); }
+function renderDrill() {
+  const p = D.pairs[pairI];
+  const [pre, post] = p.frame.split('{X}'); const [mid, end] = post.split('{D}');
+  pq = {k: 0, score: 0, answered: false};
+  $('#drill').innerHTML = `<div class="stage">
+   <div class="vs"><div class="side"><b>${esc(p.a)}</b><p>Pick it${esc(mid)}${esc(p.da)}${esc(end || '')}.</p></div><span class="vsx">vs</span><div class="side"><b>${esc(p.b)}</b><p>Pick it${esc(mid)}${esc(p.db)}${esc(end || '')}.</p></div></div>
+   <p class="morph" id="morph" data-side="a">${esc(pre)}<span class="swap"><span class="sa nm">${esc(p.a)}</span><span class="sb nm" aria-hidden="true">${esc(p.b)}</span></span>${esc(mid)}<span class="swap"><span class="sa"><mark>${esc(p.da)}</mark>${esc(end || '')}.</span><span class="sb" aria-hidden="true"><mark>${esc(p.db)}</mark>${esc(end || '')}.</span></span></p>
+   <div class="actions"><button class="btn" type="button" id="bMorph">Morph ⇄ <span id="morphTo">${esc(p.b)}</span></button><span class="chose">From ${esc(p.refs)}</span></div>
+   <div class="quiz" id="quiz"></div></div>`;
+  renderQ();
+}
+function renderQ() {
+  const p = D.pairs[pairI];
+  if (pq.k >= 3) {
+    S.drill[pairI] = Math.max(S.drill[pairI] || 0, pq.score); save(); renderPairs();
+    $('#quiz').innerHTML = `<p class="qc">${pq.score} of 3 right.</p><div class="row"><button class="btn" type="button" id="bRetry">Again</button><button class="btn main" type="button" id="bNextPair">Next pair →</button></div>`; return;
+  }
+  const [cue] = p.q[pq.k]; pq.answered = false;
+  $('#quiz').innerHTML = `<p class="lbl">Prompt ${pq.k + 1} of 3 · which one?</p><p class="qc">${esc(cue)}</p><div class="row"><button class="btn" type="button" data-s="a">${esc(p.a)}</button><button class="btn" type="button" data-s="b">${esc(p.b)}</button></div><p class="qfb" id="qfb" aria-live="polite"></p>`;
+}
+$('#pairs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; pairI = +b.dataset.p; renderPairs(); renderDrill(); });
+$('#drill').addEventListener('click', e => {
+  const p = D.pairs[pairI];
+  if (e.target.closest('#bMorph')) {
+    // CONTRAST (c): only the service name and the deciding words slide and swap; the rest of the sentence holds still
+    const m = $('#morph'), to = m.dataset.side === 'a' ? 'b' : 'a'; m.dataset.side = to;
+    $$('.sa', m).forEach(x => x.setAttribute('aria-hidden', to !== 'a')); $$('.sb', m).forEach(x => x.setAttribute('aria-hidden', to !== 'b'));
+    $('#morphTo').textContent = to === 'a' ? p.b : p.a; return;
+  }
+  const s = e.target.closest('[data-s]');
+  if (s && !pq.answered) {
+    pq.answered = true; const want = p.q[pq.k][1], ok = s.dataset.s === want;
+    if (ok) pq.score++;
+    // FEEDBACK (b): right/wrong colouring only after the learner commits
+    $$('#quiz [data-s]').forEach(b => { if (b.dataset.s === want) b.classList.add('right'); else if (b === s) b.classList.add('wrong'); b.disabled = true; });
+    $('#qfb').innerHTML = `${ok ? '<b style="color:var(--ok)">Right.</b>' : '<b style="color:var(--red)">It\'s ' + esc(want === 'a' ? p.a : p.b) + '.</b>'} ${esc(want === 'a' ? p.a : p.b)}: ${esc(want === 'a' ? p.da : p.db)}. <button class="btn" type="button" id="bQNext" style="margin-left:8px">Next →</button>`;
+    $('#bQNext').focus(); return;
+  }
+  if (e.target.closest('#bQNext')) { pq.k++; renderQ(); return; }
+  if (e.target.closest('#bRetry')) { renderDrill(); return; }
+  if (e.target.closest('#bNextPair')) { pairI = (pairI + 1) % D.pairs.length; renderPairs(); renderDrill(); }
+});
+
+/* ---------- mechanisms (MECHANISM (d): each shows how a service works; ≤6 s, pausable, replayable) ---------- */
+const T = (x, y = 0) => `translate(${x}px, ${y}px)`;
+const MECH = [
+ {id: 'search', title: 'Grid vs random vs Bayesian search', total: 5400,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Three panels of tuning trials: grid, random and Bayesian search converging on the best point">
+   ${[0, 1, 2].map(i => `<rect x="${12 + i * 158}" y="40" width="140" height="200" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/><text x="${82 + i * 158}" y="28" font-size="15" font-weight="700" text-anchor="middle">${['Grid', 'Random', 'Bayesian'][i]}</text><circle cx="${12 + i * 158 + 104}" cy="94" r="9" fill="none" stroke="var(--red)" stroke-width="2.5"/><text x="${12 + i * 158 + 104}" y="82" font-size="11" text-anchor="middle" fill="var(--muted)">best</text>`).join('')}
+   ${[0,1,2,3].flatMap(r => [0,1,2,3].map(c => `<circle class="m1g" id="m1-g${r * 4 + c}" cx="${32 + c * 33}" cy="${70 + r * 48}" r="6" fill="#E69F00" stroke="currentColor" style="opacity:0"/>`)).join('')}
+   ${[[190,200],[250,90],[210,130],[280,210],[230,170],[195,80],[265,140],[240,225]].map(([x, y], i) => `<circle id="m1-r${i}" cx="${x}" cy="${y}" r="6" fill="#E69F00" stroke="currentColor" style="opacity:0"/>`).join('')}
+   ${[[340,210],[400,190],[360,140],[410,120],[424,100],[429,97],[431,95],[432,94]].map(([x, y], i) => `<circle id="m1-b${i}" cx="${x}" cy="${y}" r="6" fill="#44AA99" stroke="currentColor" style="opacity:0"/>`).join('')}
+   <text x="82" y="270" font-size="13" text-anchor="middle" fill="var(--muted)">every notch · 16 trials</text>
+   <text x="240" y="270" font-size="13" text-anchor="middle" fill="var(--muted)">independent guesses</text>
+   <text x="398" y="270" font-size="13" text-anchor="middle" fill="var(--muted)">learns from each trial</text>
+   <text id="m1-win" x="398" y="300" font-size="14" font-weight="700" text-anchor="middle" style="opacity:0">found in 8 trials</text></svg>`,
+  anim: [...Array(16).keys()].map(i => [`#m1-g${i}`, 'opacity', [[0, 0], [100 + i * 110, 0], [200 + i * 110, 1]]])
+   .concat([...Array(8).keys()].map(i => [`#m1-r${i}`, 'opacity', [[0, 0], [1900 + i * 180, 0], [2000 + i * 180, 1]]]))
+   .concat([...Array(8).keys()].map(i => [`#m1-b${i}`, 'opacity', [[0, 0], [3500 + i * 180, 0], [3600 + i * 180, 1]]]))
+   .concat([['#m1-win', 'opacity', [[0, 0], [5000, 0], [5200, 1]]]]),
+  caps: [[0, 'Grid search tries every notch of every range: the cost multiplies with each hyperparameter (categorical ranges only in SageMaker).'], [1900, 'Random search picks independent points. Good when only a few hyperparameters matter, but it never learns.'], [3500, 'Bayesian optimization models the results so far and picks the next trial where improvement is most likely, so trials cluster near the best point.'], [5000, 'Narrowing the ranges of the critical hyperparameters makes every strategy converge faster.']],
+  q: {q: 'Tuning trials are not converging with random search over wide ranges. What MOST LIKELY helps?', o: ['Grid search with wider ranges', 'Bayesian optimization with narrower ranges', 'More parallel jobs, fewer total trials'], a: 1, why: 'Bayesian learns from earlier trials, and narrower ranges shrink the search (D2 T1-A2 Q1).'}},
+ {id: 'fit', title: 'Overfitting, early stopping & regularization', total: 5200,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Training loss keeps falling while validation loss turns up; early stopping and regularization">
+   <path d="M50 30v240h400" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="150" font-size="13" transform="rotate(-90 20 150)" text-anchor="middle">loss</text><text x="450" y="292" font-size="13" text-anchor="end">epochs →</text>
+   <path id="m2-train" d="M55 60 C120 140 200 210 440 255" fill="none" stroke="#0072B2" stroke-width="4" stroke-dasharray="460" style="stroke-dashoffset:460"/>
+   <path id="m2-val" d="M55 70 C120 150 180 185 230 185 C300 185 360 150 440 100" fill="none" stroke="#D55E00" stroke-width="4" stroke-dasharray="460" style="stroke-dashoffset:460"/>
+   <text x="60" y="20" font-size="13" fill="#0072B2" font-weight="700">— training</text><text id="m2-vl" x="160" y="20" font-size="13" fill="#D55E00" font-weight="700" style="opacity:0">— validation</text>
+   <g id="m2-stop" style="opacity:0"><line x1="230" y1="40" x2="230" y2="270" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"/><text x="236" y="52" font-size="13" font-weight="700">early stop</text></g>
+   <g id="m2-gap" style="opacity:0"><line x1="400" y1="118" x2="400" y2="246" stroke="currentColor" stroke-width="2"/><text x="406" y="170" font-size="13" font-weight="700">gap =</text><text x="406" y="186" font-size="13" font-weight="700">overfit</text></g>
+   <path id="m2-reg" d="M55 72 C130 150 200 185 260 195 C330 203 390 200 440 196" fill="none" stroke="#009E73" stroke-width="4" stroke-dasharray="460" style="stroke-dashoffset:460"/>
+   <text id="m2-rl" x="270" y="20" font-size="13" fill="#009E73" font-weight="700" style="opacity:0">— regularized validation</text></svg>`,
+  anim: [['#m2-train', 'strokeDashoffset', [[0, '460'], [1600, '0']]], ['#m2-val', 'strokeDashoffset', [[0, '460'], [1600, '0']]], ['#m2-vl', 'opacity', [[0, 0], [1400, 0], [1600, 1]]],
+   ['#m2-gap', 'opacity', [[0, 0], [1900, 0], [2200, 1]]], ['#m2-stop', 'opacity', [[0, 0], [2900, 0], [3200, 1]]],
+   ['#m2-reg', 'strokeDashoffset', [[0, '460'], [3900, '460'], [5000, '0']]], ['#m2-rl', 'opacity', [[0, 0], [4800, 0], [5000, 1]]]],
+  caps: [[0, 'Training loss keeps falling with every epoch.'], [1400, 'Validation loss falls, bottoms out, then rises: the model has started memorizing noise.'], [1900, 'Good on training, bad on new data = overfitting. Bad on both = underfitting (add capacity instead).'], [2900, 'Early stopping halts at the validation minimum.'], [3900, 'Regularization (raise XGBoost lambda or alpha, lower max_depth, add dropout) keeps validation loss low and flat. More data also helps, but costs the most effort.']],
+  q: {q: 'XGBoost scores well on training data and much worse on recent listings. LEAST effort fix?', o: ['Collect more data and retrain', 'Increase lambda and retrain', 'Increase max_depth and retrain'], a: 1, why: 'One regularization knob fixes overfitting; max_depth up makes it worse (D2 T1-A2 Q54, D2 T3 Q49).'}},
+ {id: 'rag', title: 'Vector RAG vs structured KB vs fine-tuning', total: 5600,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Three lanes: a question answered by vector retrieval, by text-to-SQL, and by a fine-tuned model">
+   ${[60, 160, 260].map((y, i) => `<text x="8" y="${y - 28}" font-size="14" font-weight="700">${['Vector knowledge base', 'Structured knowledge base', 'Fine-tuned model'][i]}</text><rect x="8" y="${y - 16}" width="60" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="38" y="${y + 5}" font-size="13" text-anchor="middle">ask</text><line x1="70" y1="${y}" x2="400" y2="${y}" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/><rect x="400" y="${y - 18}" width="70" height="36" rx="6" fill="#56B4E9" stroke="currentColor"/><text x="435" y="${y + 5}" font-size="13" text-anchor="middle" style="fill:#0d0f1a">FM</text>`).join('')}
+   ${[0, 1, 2].map(i => `<rect x="${170 + i * 28}" y="70" width="22" height="16" rx="2" fill="#E69F00" stroke="currentColor"/>`).join('')}
+   <rect x="170" y="144" width="84" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="212" y="165" font-size="13" text-anchor="middle">SQL → Σ</text>
+   <rect x="150" y="244" width="130" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="215" y="265" font-size="12" text-anchor="middle">weights (snapshot)</text>
+   <circle id="m3-q1" cx="80" cy="60" r="8" fill="#E69F00" stroke="currentColor"/><circle id="m3-q2" cx="80" cy="160" r="8" fill="#E69F00" stroke="currentColor"/><circle id="m3-q3" cx="80" cy="260" r="8" fill="#E69F00" stroke="currentColor"/>
+   <text id="m3-a1" x="470" y="100" font-size="13" text-anchor="end" font-weight="700" style="opacity:0">current text + citations ✓ · totals ✗</text>
+   <text id="m3-a2" x="470" y="200" font-size="13" text-anchor="end" font-weight="700" style="opacity:0">exact aggregates ✓</text>
+   <text id="m3-a3" x="470" y="300" font-size="13" text-anchor="end" font-weight="700" style="opacity:0">style and format ✓ · new facts ✗ (stale)</text></svg>`,
+  anim: [['#m3-q1', 'transform', [[0, T(0)], [300, T(0)], [1100, T(100)], [1500, T(100)], [2000, T(320)]]], ['#m3-a1', 'opacity', [[0, 0], [2000, 0], [2200, 1]]],
+   ['#m3-q2', 'transform', [[0, T(0)], [2000, T(0)], [2700, T(130)], [3100, T(130)], [3500, T(320)]]], ['#m3-a2', 'opacity', [[0, 0], [3500, 0], [3700, 1]]],
+   ['#m3-q3', 'transform', [[0, T(0)], [3700, T(0)], [4600, T(320)]]], ['#m3-a3', 'opacity', [[0, 0], [4600, 0], [4800, 1]]]],
+  caps: [[0, 'Vector knowledge base: the question is embedded, the most similar chunks are retrieved and passed to the FM with citations.'], [1500, 'Great for documents that change: sync the data source, no retraining. But a few chunks cannot add up thousands of rows.'], [2000, 'Structured knowledge base: the FM turns the question into SQL, Redshift runs it, and the exact result comes back.'], [3700, 'Fine-tuned model: behaviour, tone and format are baked into the weights. Facts are frozen at training time.'], [5000, 'Changing facts → RAG. Exact numbers in tables → structured KB. Consistent style from labelled pairs → fine-tune.']],
+  q: {q: 'Analysts ask "total sales by region last quarter" over Redshift tables. LEAST development effort?', o: ['Export tables to a vector knowledge base', 'Bedrock structured knowledge base on Redshift', 'Fine-tune an FM on the tables'], a: 1, why: 'Text-to-SQL gives exact totals and is managed (D2 T1-A2 Q27).'}},
+ {id: 'conf', title: 'Confusion matrix → precision, recall, F1', total: 5000,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="A confusion matrix filling in, then precision and recall highlighted">
+   <text x="190" y="30" font-size="14" font-weight="700" text-anchor="middle">Actual</text><text x="140" y="56" font-size="13" text-anchor="middle">positive</text><text x="240" y="56" font-size="13" text-anchor="middle">negative</text>
+   <text x="30" y="160" font-size="14" font-weight="700" transform="rotate(-90 30 160)" text-anchor="middle">Predicted</text><text x="80" y="115" font-size="13" text-anchor="end">pos</text><text x="80" y="215" font-size="13" text-anchor="end">neg</text>
+   ${[['TP', 90, 70, '40'], ['FP', 190, 70, '10'], ['FN', 90, 170, '20'], ['TN', 190, 170, '930']].map(([k, x, y, n]) => `<rect x="${x}" y="${y}" width="100" height="100" fill="none" stroke="currentColor" stroke-width="2"/><text x="${x + 50}" y="${y + 40}" font-size="15" font-weight="700" text-anchor="middle">${k}</text><text id="m4-${k}" x="${x + 50}" y="${y + 70}" font-size="20" text-anchor="middle" style="opacity:0">${n}</text>`).join('')}
+   <rect id="m4-prow" x="88" y="68" width="204" height="104" rx="4" fill="none" stroke="#0072B2" stroke-width="5" style="opacity:0"/>
+   <rect id="m4-rcol" x="88" y="68" width="104" height="204" rx="4" fill="none" stroke="#D55E00" stroke-width="5" style="opacity:0"/>
+   <text id="m4-acc" x="310" y="90" font-size="14" style="opacity:0">accuracy = 97%</text>
+   <text id="m4-p" x="310" y="130" font-size="14" fill="#0072B2" font-weight="700" style="opacity:0">precision = 40/50 = 0.80</text>
+   <text id="m4-r" x="310" y="170" font-size="14" fill="#D55E00" font-weight="700" style="opacity:0">recall = 40/60 = 0.67</text>
+   <text id="m4-f" x="310" y="210" font-size="14" font-weight="700" style="opacity:0">F1 ≈ 0.73</text></svg>`,
+  anim: [['#m4-TP', 'opacity', [[0, 0], [300, 1]]], ['#m4-FP', 'opacity', [[0, 0], [500, 0], [800, 1]]], ['#m4-FN', 'opacity', [[0, 0], [1000, 0], [1300, 1]]], ['#m4-TN', 'opacity', [[0, 0], [1500, 0], [1800, 1]]],
+   ['#m4-acc', 'opacity', [[0, 0], [2000, 0], [2300, 1]]], ['#m4-prow', 'opacity', [[0, 0], [2800, 0], [3000, 1], [3600, 1], [3800, 0]]], ['#m4-p', 'opacity', [[0, 0], [2800, 0], [3000, 1]]],
+   ['#m4-rcol', 'opacity', [[0, 0], [3800, 0], [4000, 1]]], ['#m4-r', 'opacity', [[0, 0], [3800, 0], [4000, 1]]], ['#m4-f', 'opacity', [[0, 0], [4500, 0], [4700, 1]]]],
+  caps: [[0, 'Fill the matrix: 60 real positives in 1,000 cases, so the data is imbalanced.'], [2000, 'Accuracy looks great at 97%, but predicting "negative" for everyone would still score 94%.'], [2800, 'Precision reads across the predicted-positive row: of what we flagged, how much was real? Optimize it when false alarms are costly.'], [3800, 'Recall reads down the actual-positive column: of what was real, how much did we catch? Optimize it when misses are costly.'], [4500, 'F1 balances both. AUC-ROC compares models across every threshold.']],
+  q: {q: 'Imbalanced purchase data; you need insight into both false positives and false negatives. Pick the pair.', o: ['Accuracy + RMSE', 'Confusion matrix + precision/recall', 'MAE + R²'], a: 1, why: 'Accuracy hides the minority class; MAE/RMSE/R² are for regression (D2 T1-A2 Q43, Q45).'}},
+ {id: 'ens', title: 'Bagging vs boosting vs stacking', total: 5200,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Three ensemble patterns: parallel models averaged, sequential models fixing errors, and a meta-model on top of different models">
+   ${[50, 150, 250].map((y, i) => `<text x="8" y="${y + 5}" font-size="15" font-weight="700">${['Bagging', 'Boosting', 'Stacking'][i]}</text>`).join('')}
+   ${[0, 1, 2].map(k => `<rect id="m5-b${k}" x="${120 + k * 60}" y="34" width="44" height="32" rx="5" fill="#999933" stroke="currentColor" style="opacity:0"/>`).join('')}<text id="m5-bavg" x="330" y="55" font-size="14" font-weight="700" style="opacity:0">→ average / vote</text>
+   ${[0, 1, 2].map(k => `<rect id="m5-s${k}" x="${120 + k * 70}" y="134" width="44" height="32" rx="5" fill="#44AA99" stroke="currentColor" style="opacity:0"/>${k < 2 ? `<text id="m5-sa${k}" x="${167 + k * 70}" y="156" font-size="16" font-weight="700" style="opacity:0">→</text>` : ''}`).join('')}
+   ${['LR', 'Tree', 'SVM'].map((t, k) => `<g id="m5-t${k}" style="opacity:0"><rect x="${120 + k * 60}" y="234" width="44" height="32" rx="5" fill="#CC79A7" stroke="currentColor"/><text x="${142 + k * 60}" y="255" font-size="12" text-anchor="middle" style="fill:#0d0f1a">${t}</text></g>`).join('')}
+   <g id="m5-meta" style="opacity:0"><path d="M300 250h30" stroke="currentColor" stroke-width="2"/><rect x="335" y="230" width="110" height="40" rx="6" fill="#661100"/><text x="390" y="255" font-size="13" text-anchor="middle" style="fill:#fff">meta-model</text></g></svg>`,
+  anim: [['#m5-b0', 'opacity', [[0, 0], [200, 1]]], ['#m5-b1', 'opacity', [[0, 0], [200, 1]]], ['#m5-b2', 'opacity', [[0, 0], [200, 1]]], ['#m5-bavg', 'opacity', [[0, 0], [900, 0], [1100, 1]]],
+   ['#m5-s0', 'opacity', [[0, 0], [1600, 0], [1800, 1]]], ['#m5-sa0', 'opacity', [[0, 0], [2000, 0], [2200, 1]]], ['#m5-s1', 'opacity', [[0, 0], [2300, 0], [2500, 1]]], ['#m5-sa1', 'opacity', [[0, 0], [2700, 0], [2900, 1]]], ['#m5-s2', 'opacity', [[0, 0], [3000, 0], [3200, 1]]],
+   ['#m5-t0', 'opacity', [[0, 0], [3500, 0], [3700, 1]]], ['#m5-t1', 'opacity', [[0, 0], [3500, 0], [3700, 1]]], ['#m5-t2', 'opacity', [[0, 0], [3500, 0], [3700, 1]]], ['#m5-meta', 'opacity', [[0, 0], [4300, 0], [4600, 1]]]],
+  caps: [[0, 'Bagging: copies of one model type train in parallel on bootstrap samples; predictions are averaged. Cuts variance (random forest).'], [1600, 'Boosting: models train one after another, each focusing on the previous one’s errors. Cuts bias (XGBoost).'], [3500, 'Stacking: different model types each predict…'], [4300, '…and a meta-model learns how to combine their predictions.']],
+  q: {q: 'Logistic regression, trees and SVM each fall short. Combine their strengths?', o: ['Bagging', 'Boosting', 'Stacking with a meta-model'], a: 2, why: 'Different model types blended by a learner on top = stacking (D2 T1-A2 Q55).'}},
+ {id: 'temp', title: 'Temperature, top-k and top-p', total: 4800,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Next-token probability bars flattening at high temperature and sharpening at low temperature">
+   <path d="M40 260h420" stroke="currentColor" stroke-width="2"/>
+   ${['refund', 'return', 'policy', 'banana', 'maybe', 'wow'].map((w, i) => `<rect id="m6-b${i}" x="${60 + i * 66}" y="60" width="46" height="200" fill="${i === 0 ? '#CC79A7' : 'var(--line)'}" stroke="currentColor" style="transform-origin:bottom;transform:scaleY(${[.55, .25, .12, .04, .03, .01][i]})"/><text x="${83 + i * 66}" y="282" font-size="13" text-anchor="middle">${w}</text>`).join('')}
+   <text id="m6-l0" x="250" y="34" font-size="15" font-weight="700" text-anchor="middle">temperature 0.7</text><text id="m6-l1" x="250" y="34" font-size="15" font-weight="700" text-anchor="middle" style="opacity:0">high temperature (1.0): flat, varied</text><text id="m6-l2" x="250" y="34" font-size="15" font-weight="700" text-anchor="middle" style="opacity:0">low temperature (0.1): sharp, consistent</text>
+   <rect id="m6-k" x="52" y="54" width="140" height="212" rx="6" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 5" style="opacity:0"/><text id="m6-kt" x="122" y="306" font-size="13" text-anchor="middle" font-weight="700" style="opacity:0">top-k = 2</text></svg>`,
+  anim: [['#m6-b0', 'transform', [[0, 'scaleY(.55)'], [800, 'scaleY(.55)'], [1400, 'scaleY(.25)'], [2300, 'scaleY(.25)'], [2900, 'scaleY(.95)']]],
+   ['#m6-b1', 'transform', [[0, 'scaleY(.25)'], [800, 'scaleY(.25)'], [1400, 'scaleY(.2)'], [2300, 'scaleY(.2)'], [2900, 'scaleY(.05)']]],
+   ['#m6-b2', 'transform', [[0, 'scaleY(.12)'], [800, 'scaleY(.12)'], [1400, 'scaleY(.18)'], [2300, 'scaleY(.18)'], [2900, 'scaleY(.01)']]],
+   ['#m6-b3', 'transform', [[0, 'scaleY(.04)'], [800, 'scaleY(.04)'], [1400, 'scaleY(.14)'], [2300, 'scaleY(.14)'], [2900, 'scaleY(0)']]],
+   ['#m6-b4', 'transform', [[0, 'scaleY(.03)'], [800, 'scaleY(.03)'], [1400, 'scaleY(.13)'], [2300, 'scaleY(.13)'], [2900, 'scaleY(0)']]],
+   ['#m6-b5', 'transform', [[0, 'scaleY(.01)'], [800, 'scaleY(.01)'], [1400, 'scaleY(.1)'], [2300, 'scaleY(.1)'], [2900, 'scaleY(0)']]],
+   ['#m6-l0', 'opacity', [[0, 1], [800, 1], [900, 0]]], ['#m6-l1', 'opacity', [[0, 0], [800, 0], [900, 1], [2300, 1], [2400, 0]]], ['#m6-l2', 'opacity', [[0, 0], [2300, 0], [2400, 1]]], ['#m6-k', 'opacity', [[0, 0], [3500, 0], [3800, 1]]], ['#m6-kt', 'opacity', [[0, 0], [3500, 0], [3800, 1]]]],
+  caps: [[0, 'The model scores every candidate next token. At temperature 0.7, "refund" is likely but others still get picked sometimes.'], [800, 'High temperature flattens the bars: odd words like "banana" get real chances, so answers vary and get creative.'], [2300, 'Low temperature sharpens them: the top token wins almost every time, so the same question gets the same answer.'], [3500, 'top-k keeps only the k highest tokens; top-p keeps the smallest set whose probabilities add up to p. Both trim the long tail.']],
+  q: {q: 'A support chatbot answers the same policy question differently each time. Fix?', o: ['Raise temperature', 'Lower temperature and top-k', 'Raise max tokens'], a: 1, why: 'Lower randomness = consistent answers (D2 T3 Q42).'}}
+];
+
+let mechI = 0, M = null; // {anims, master, raf, playing}
+function renderMlist() { $('#mlist').innerHTML = MECH.map((m, i) => `<button type="button" data-m="${i}" aria-current="${i === mechI}">${esc(m.title)}${S.mech[m.id] ? ' ✓' : ''}</button>`).join(''); }
+function renderMech() {
+  stopMech(); const m = MECH[mechI];
+  $('#mech').innerHTML = `<div class="mech"><div><div class="mstage" id="mstage">${m.svg}</div>
+    <div class="mctrl"><button class="btn main" type="button" id="mPlay">▶ Play</button><button class="btn" type="button" id="mReplay">↺ Replay</button><span class="chose" id="mTime" aria-live="off"></span></div></div>
+   <div><ol class="caps" id="caps">${m.caps.map(c => `<li>${esc(c[1])}</li>`).join('')}</ol>
+    <div class="mcheck"><p class="lbl">Check</p><p style="font-weight:600">${esc(m.q.q)}</p><div class="quiz"><div class="row">${m.q.o.map((o, i) => `<button class="btn" type="button" data-mq="${i}">${esc(o)}</button>`).join('')}</div><p class="qfb" id="mqfb" aria-live="polite"></p></div></div></div></div>`;
+  if (RM) { finalState(m); $$('#caps li').forEach(li => li.classList.add('done')); $('#mPlay').disabled = true; $('#mTime').textContent = 'Reduced motion: final state shown; every step is listed.'; }
+}
+const kfs = (pts, prop, total) => { const k = pts.map(([t, v]) => ({[prop]: v, offset: Math.min(1, t / total), easing: 'ease-out'})); if (k[0].offset > 0) k.unshift({[prop]: pts[0][1], offset: 0}); if (k[k.length - 1].offset < 1) k.push({[prop]: pts[pts.length - 1][1], offset: 1}); return k; };
+function finalState(m) { const root = $('#mstage'); m.anim.forEach(([sel, prop, pts]) => { const el = $(sel, root); if (el) el.style[prop] = pts[pts.length - 1][1]; }); }
+function buildMech() {
+  const m = MECH[mechI], root = $('#mstage');
+  const anims = m.anim.map(([sel, prop, pts]) => { const el = $(sel, root); return el ? el.animate(kfs(pts, prop, m.total), {duration: m.total, fill: 'both'}) : null; }).filter(Boolean);
+  const master = root.animate([{opacity: 1}, {opacity: 1}], {duration: m.total});
+  M = {anims, master, playing: true};
+  master.onfinish = () => { $('#mPlay').textContent = '▶ Play'; M.playing = false; S.mech[m.id] = S.mech[m.id] || 1; save(); markCaps(m.total + 1); };
+  loop();
+}
+function markCaps(t) { const m = MECH[mechI]; let on = -1; m.caps.forEach((c, i) => { if (t >= c[0]) on = i; }); $$('#caps li').forEach((li, i) => { li.classList.toggle('on', i === on && t <= m.total); li.classList.toggle('done', i < on || t > m.total); }); }
+function loop() { if (!M) return; const t = M.master.currentTime || 0; markCaps(t); $('#mTime') && ($('#mTime').textContent = `${(t / 1000).toFixed(1)} s / ${(MECH[mechI].total / 1000).toFixed(1)} s`); if (M.playing) M.raf = requestAnimationFrame(loop); }
+function stopMech() { if (M) { cancelAnimationFrame(M.raf); M.anims.forEach(a => a.cancel()); M.master.cancel(); M = null; } }
+$('#mlist').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; mechI = +b.dataset.m; renderMlist(); renderMech(); });
+$('#mech').addEventListener('click', e => {
+  if (RM && (e.target.closest('#mPlay') || e.target.closest('#mReplay'))) { finalState(MECH[mechI]); return; }
+  if (e.target.closest('#mPlay')) {
+    if (!M) { buildMech(); e.target.closest('#mPlay').textContent = '❚❚ Pause'; return; }
+    if (M.playing) { M.anims.forEach(a => a.pause()); M.master.pause(); M.playing = false; e.target.closest('#mPlay').textContent = '▶ Play'; }
+    else { if (M.master.playState === 'finished') { stopMech(); buildMech(); } else { M.anims.forEach(a => a.play()); M.master.play(); M.playing = true; loop(); } e.target.closest('#mPlay').textContent = '❚❚ Pause'; }
+    return;
+  }
+  if (e.target.closest('#mReplay')) { stopMech(); buildMech(); $('#mPlay').textContent = '❚❚ Pause'; return; }
+  const q = e.target.closest('[data-mq]');
+  if (q && !q.disabled) {
+    const m = MECH[mechI], i = +q.dataset.mq, ok = i === m.q.a;
+    // FEEDBACK (b): marked only after the learner commits
+    $$('#mech [data-mq]').forEach(b => { if (+b.dataset.mq === m.q.a) b.classList.add('right'); else if (b === q) b.classList.add('wrong'); b.disabled = true; });
+    $('#mqfb').innerHTML = `${ok ? '<b style="color:var(--ok)">Right.</b>' : '<b style="color:var(--red)">Not quite.</b>'} ${esc(m.q.why)}`;
+    if (ok) { S.mech[m.id] = 2; save(); renderMlist(); }
+  }
+});
+
+/* ---------- numbers ---------- */
+function renderNums() {
+  $('#nums').innerHTML = D.nums.map((n, i) => `<div class="num"><h3>${esc(n.h)}</h3><p class="val" id="nv${i}" hidden>${esc(n.v)}</p><small>${esc(n.r)}</small><button class="btn" type="button" data-n="${i}" aria-expanded="false" aria-controls="nv${i}">Reveal</button></div>`).join('');
+}
+$('#nums').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const v = $('#nv' + b.dataset.n); v.hidden = !v.hidden; b.setAttribute('aria-expanded', !v.hidden); b.textContent = v.hidden ? 'Reveal' : 'Hide'; if (!v.hidden && !RM) { v.classList.remove('fade-up'); v.offsetWidth; v.classList.add('fade-up'); /* FEEDBACK (b): the value fades up only after the learner asks for it */ } });
+
+/* ---------- progress ---------- */
+let resetArm = 0;
+function renderProg() {
+  const t = today();
+  const rows = D.rooms.map(r => { const s = roomStat(r.id); const sp = Math.round(s.seen / s.total * 100), mp = Math.round(s.mast / s.total * 100);
+    return `<div class="rbar" style="${roomStyle(r)}"><span class="nm"><i></i>${r.n}. ${esc(r.name)}</span><span class="track" role="img" aria-label="${s.seen} of ${s.total} seen, ${s.mast} mastered"><span class="seen" data-s="${sp / 100}" style="transform:scaleX(0)"></span><span class="mast" data-s="${mp / 100}" style="transform:scaleX(0)"></span></span><span class="pc">${mp}%</span></div>`; }).join('');
+  const box = [0, 0, 0, 0, 0, 0]; CARDS.forEach(c => { const s = S.cards[c.id]; box[s && s.seen ? s.box : 0]++; });
+  const mx = Math.max(1, ...box);
+  const days = []; for (let i = 13; i >= 0; i--) days.push(Core.addDays(t, -i));
+  let streak = 0; for (let i = days.length - 1; i >= 0; i--) { if (S.days[days[i]]) streak++; else if (i === days.length - 1) continue; else break; }
+  const lvl = n => !n ? 0 : n < 10 ? 1 : n < 25 ? 2 : 3;
+  $('#prog').innerHTML = `<div class="pgrid"><div class="pcard"><h3>Mastery by room</h3><p class="chose">Amber = seen · indigo = mastered (box 4–5)</p>${rows}</div>
+   <div style="display:grid;gap:20px"><div class="pcard"><h3>Leitner boxes</h3><p class="chose">Intervals: box 1 today · 2 → 1 day · 3 → 3 days · 4 → 7 days · 5 → 16 days. Right moves up one box; wrong goes back to box 1.</p>
+    <div class="boxes">${box.map((n, i) => `<div><b>${n}</b><span class="bar${i ? '' : ' n'}" data-s="${Math.max(.03, n / mx)}" data-y="1" style="transform:scaleY(0)"></span><span>${i ? 'Box ' + i : 'New'}</span></div>`).join('')}</div></div>
+    <div class="pcard"><h3>Last 14 days</h3><p class="streak"><b>${streak}</b> day streak</p><div class="cal">${days.map(d => `<div data-l="${lvl(S.days[d])}" class="${d === t ? 'td' : ''}" aria-label="${d}: ${S.days[d] || 0} reviews"><span>${+d.slice(8)}<b>${S.days[d] || '·'}</b></span></div>`).join('')}</div></div>
+    <div class="pcard"><h3>Reset</h3><p class="chose">Clears every box, the calendar and drill scores for this palace.</p><button class="btn" type="button" id="bReset">Reset progress</button></div></div></div>`;
+  // PROGRESS (e): bars grow from zero to the learner's current mastery (transform only; instant under reduced motion)
+  const grow = () => $$('#prog [data-s]').forEach(b => { b.style.transform = (b.dataset.y ? 'scaleY(' : 'scaleX(') + b.dataset.s + ')'; });
+  if (RM) grow(); else requestAnimationFrame(() => requestAnimationFrame(grow));
+}
+$('#prog').addEventListener('click', e => {
+  const b = e.target.closest('#bReset'); if (!b) return;
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); b.textContent = 'Tap again to reset everything'; b.classList.add('main'); setTimeout(() => { if (b.isConnected) { b.textContent = 'Reset progress'; b.classList.remove('main'); } }, 4000); return; }
+  resetArm = 0; S = Core.fresh(); save(); sess = null; cs = null; renderSessIdle(); renderPairs(); renderMlist(); refreshAll(); renderProg();
+});
+
+/* ---------- boot ---------- */
+renderPlan(); renderToday(); renderSessIdle(); renderPairs(); renderDrill(); renderMlist(); renderMech(); renderNums();
+window.__palace = {S: () => S, Core, D};
+}
+</script>
+</body>
+</html>
