@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLA C02 Gap Palace · The Command Post</title>
+<meta name="claude:search" content="A memory palace trainer for the newest topics in a machine learning engineer certification: gen AI guardrails, agents, token cost, CI/CD and extra services. Eleven coloured rooms, spaced-repetition cards, contrast pairs and short animations. A study app or Leitner flashcard deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm coach on the examiner's desk; short, concrete
+   IDEA: one command post, eleven rooms, from the security gate to the specialist annex
+   COLOUR and TYPE: white paper, ink, indigo, red pen for traps, yellow highlighter for deciding words; Space Grotesk / Inter
+   MOTION RULE: every animation is tagged (a) CUE (b) FEEDBACK (c) CONTRAST (d) MECHANISM (e) PROGRESS; nothing moves while a question is being read */
+:root{color-scheme:light dark;
+ --paper:light-dark(#ffffff,#11121b);--ink:light-dark(#0d0f1a,#ecebf7);--muted:light-dark(#4b4e66,#a8a6c6);
+ --pale:light-dark(#f4f2ff,#181729);--line:light-dark(#dcd8f4,#2f2d4d);--card:light-dark(#ffffff,#181827);
+ --red:light-dark(#e0261b,#ff6a5e);--redbg:light-dark(#ffe9e7,#3a1916);--indigo:#3a1fd1;--focus:light-dark(#3a1fd1,#a796ff);
+ --hl:#ffe14d;--ok:light-dark(#1f7a3a,#6fd68c);--okbg:light-dark(#e6f6ea,#15301d);
+ --amber:light-dark(#8a5a00,#ffd36b);--amberbg:light-dark(#fff6dc,#2a2410);
+ --m-new:light-dark(#eceef3,#252737);--m-learn:light-dark(#ffe7a6,#4a390c);--m-master:light-dark(#3a1fd1,#4b33e0);
+ --blue:#2f6fd6;--green:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.in{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+kbd{font:600 12px Inter,system-ui,sans-serif;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.75;margin-right:6px}
+mark{background:var(--hl);color:#0d0f1a;border-radius:3px;padding:0 2px}
+.btn{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn:hover{border-color:var(--focus)}
+.btn.main{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed=true]{background:var(--hl);color:#0d0f1a;border-color:var(--hl)}
+.lbl{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* hero */
+.hero{background:var(--indigo);color:#fff;padding:28px 0 30px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px 40px;align-items:center}
+.eyebrow{color:#dcd6ff;font-weight:600;font-size:14px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:6px 0 8px}
+.hero .lede{color:#e4e0ff;max-width:56ch}
+.today{background:#fff;color:#0d0f1a;border-radius:18px;padding:18px 20px;display:grid;gap:10px}
+.today h2{font-size:20px}
+.dueline{font-size:15px}.dueline b{font:700 30px "Space Grotesk",Inter,system-ui,sans-serif;margin-right:4px}
+.dueline span{margin-right:14px;white-space:nowrap}
+.today .btn.main{min-height:52px;font-size:17px}
+.today small{color:#4b4e66;font-size:14px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+/* floor plan */
+.planband{padding:26px 0 8px}
+.planhead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.planhead h2{font-size:22px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+.plan{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border:2px solid var(--ink);border-radius:16px;padding:12px;background:var(--pale)}
+.plan .path{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;z-index:0}
+.plan .path polyline{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.tile{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:4px 10px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 10px 10px;min-height:84px;background:var(--m-new);color:var(--ink);box-shadow:inset 6px 0 0 var(--rc)}
+.tile[data-m=learning]{background:var(--m-learn)}
+.tile[data-m=mastered]{background:var(--m-master);color:#fff;border-color:transparent}
+.tile:hover{border-color:var(--focus)}
+.tile .ti{grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--rc);color:var(--rf);display:grid;place-items:center;margin-left:4px}
+.tile .ti svg{width:24px;height:24px}
+.tname{font:700 15px/1.15 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.tname b{font-weight:700;opacity:.7;margin-right:4px}
+.tm{font-size:12.5px;opacity:.85}
+.tile.gate{display:grid;place-items:center;text-align:center;font:600 13px Inter,system-ui,sans-serif;color:var(--muted);border-style:dashed;background:transparent;box-shadow:none;grid-template-columns:1fr}
+.tile[aria-current=true]{outline:3px solid var(--hl);outline-offset:2px}
+@media(max-width:620px){
+ .plan{gap:6px;padding:8px}.plan .path{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+ .tile{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;text-align:center;padding:8px 4px 8px 8px;min-height:96px;gap:3px;box-shadow:inset 0 5px 0 var(--rc)}
+ .tile .ti{grid-row:auto;width:30px;height:30px;margin:2px 0 0}.tile .ti svg{width:18px;height:18px}
+ .tname{font-size:12px;overflow-wrap:normal;hyphens:manual}.tname b{display:block;margin:0}.tm{font-size:11px}.tile.gate{font-size:11px}
+}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs .in{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;border:0;border-radius:999px;background:transparent;padding:8px 16px;font-weight:600;font-size:15px}
+.tab:hover{background:var(--pale)}
+.tab[aria-selected=true]{background:var(--indigo);color:#fff}
+main{padding:24px 0 48px}
+.panel[hidden]{display:none}
+.panel>h2{font-size:26px;margin-bottom:6px}
+.panel>.lede{color:var(--muted);max-width:70ch;margin-bottom:18px}
+
+/* session card */
+.scard{max-width:780px;margin:0 auto;border:1.5px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 18px 40px -26px rgba(30,10,120,.45);overflow:hidden}
+.shead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--rc);color:var(--rf)}
+.rbadge{display:flex;align-items:center;gap:8px;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.rbadge svg{width:22px;height:22px}
+.sprog{font-size:13.5px;font-weight:600;opacity:.9}
+.sbody{padding:clamp(16px,3vw,28px);display:grid;gap:16px}
+.cue{font:700 clamp(22px,3.4vw,30px)/1.25 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.cue small{display:block;font:500 14px Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:6px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes .btn{min-height:40px;padding:6px 14px;font-size:14px}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.opt{position:relative;width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;min-height:52px;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--focus)}
+.opt[aria-pressed=true]{outline:3px dashed var(--focus);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt .tag{margin-left:auto;flex:none;font:700 12px Inter,system-ui,sans-serif;border-radius:999px;padding:2px 8px}
+.opt.is-pick{background:var(--okbg);border-color:var(--ok)}
+.opt.is-pick .tag{background:var(--ok);color:var(--paper)}
+.opt.is-trap .tag{background:var(--red);color:#fff}
+.opt.is-trap span.t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.opt.is-wrong{border-color:var(--red);background:var(--redbg)}
+.crackline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.crackline path{fill:none;stroke:var(--red);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.typef{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.typef label{flex:1 1 260px;display:grid;gap:4px;font-weight:600;font-size:14px}
+.typef input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:10px 12px}
+.conf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.conf .lbl{margin-right:4px}
+.conf .btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.back{display:grid;gap:14px;border-top:1.5px dashed var(--line);padding-top:16px}
+.verdict{font:700 19px "Space Grotesk",Inter,system-ui,sans-serif;display:flex;gap:10px;align-items:center}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+.verdict .mk{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:18px}
+.verdict.ok .mk{background:var(--ok);color:var(--paper)}.verdict.no .mk{background:var(--red)}
+.answer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.anc{width:120px;border-radius:16px;background:var(--pale);border:1.5px solid var(--line);padding:8px;display:grid;justify-items:center;gap:4px;color:var(--ink)}
+.anc svg{width:96px;height:96px}
+.anc b{font:700 12.5px/1.2 Inter,system-ui,sans-serif;text-align:center}
+.pick{font:700 21px/1.3 "Space Grotesk",Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.trapline{position:relative;margin-top:6px;color:var(--red);overflow-wrap:anywhere;display:inline-block;padding-right:4px}
+.trapline s{text-decoration-thickness:2px}
+.hook{margin-top:8px;font-size:15px;color:var(--muted)}
+.hook b{color:var(--ink)}
+.refs{margin-top:6px;font-size:13px;color:var(--muted)}
+.knote{border:1.5px solid #e0a400;background:var(--amberbg);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.knote .lv{font-weight:700;color:var(--amber)}
+.knote a{color:var(--focus)}
+.why{border-left:4px solid var(--red);background:var(--redbg);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15px}
+.why b{color:var(--red)}
+.chose{font-size:14.5px;color:var(--muted)}
+.selfg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.yours{font-size:15px}.yours q{font-style:italic}
+.empty{max-width:640px;margin:0 auto;text-align:center;border:1.5px dashed var(--line);border-radius:18px;padding:30px 20px;display:grid;gap:12px;justify-items:center}
+.empty h3{font-size:24px}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%;margin:6px 0}
+.sumgrid div{background:var(--pale);border-radius:12px;padding:10px}
+.sumgrid b{display:block;font:700 26px "Space Grotesk",Inter,system-ui,sans-serif}
+@media(max-width:560px){.answer{grid-template-columns:minmax(0,1fr)}.anc{width:100%;grid-template-columns:72px minmax(0,1fr);justify-items:start;align-items:center}.anc svg{width:72px;height:72px}.anc b{text-align:left;font-size:14px}}
+
+/* FEEDBACK animations (b): only run after the learner commits */
+@keyframes crackIn{0%{opacity:0}100%{opacity:1}}
+@keyframes tilt{0%{transform:none}40%{transform:rotate(-1.4deg) translateY(2px)}100%{transform:rotate(-.8deg) translateY(1px)}}
+@keyframes slideIn{0%{opacity:0;transform:translateX(-28px)}100%{opacity:1;transform:none}}
+@keyframes quietOk{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:none}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.cracked{animation:tilt .45s ease-out forwards}
+.cracked .crackline{animation:crackIn .3s .1s ease-out forwards}
+.slide-in{animation:slideIn .5s .25s ease-out both}
+.quiet-ok .mk{animation:quietOk .25s ease-out both}
+.fade-up{animation:fadeUp .3s ease-out both}
+
+/* anchor objects (scoped so their classes never leak) */
+svg.ag .a{fill:var(--rc)}svg.ag .s{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}svg.ag .w{fill:var(--card);stroke:currentColor;stroke-width:2.2}svg.ag .t{font:700 9px Inter,system-ui,sans-serif;text-anchor:middle;fill:currentColor}
+
+/* walk */
+.walk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.walk{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,52px);gap:6px;border:2px solid var(--ink);border-radius:12px;padding:8px;background:var(--pale)}
+.mini button{border:1.5px solid var(--line);border-radius:8px;background:var(--card);font:700 13px "Space Grotesk",Inter,system-ui,sans-serif;box-shadow:inset 0 4px 0 var(--rc);min-height:44px;padding:0}
+/* CUE (a): the walk marker glides between rooms on the fixed plan */
+.mini .marker{position:absolute;left:8px;top:8px;width:calc((100% - 16px - 18px)/4);height:52px;border:3px solid var(--hl);border-radius:9px;pointer-events:none;transition:transform .5s ease-out}
+.wroom{display:grid;gap:16px}
+.whead{display:flex;gap:12px;align-items:center}
+.whead .ti{flex:none;width:52px;height:52px;border-radius:50%;background:var(--rc);color:var(--rf);display:grid;place-items:center}
+.whead .ti svg{width:30px;height:30px}
+.whead h3{font-size:24px}
+.whead p{color:var(--muted);font-size:14px}
+.anchors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.atile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.atile svg{width:64px;height:64px}
+.atile b{display:block;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.atile span{font-size:14px;color:var(--muted)}
+.recall{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--pale);display:grid;gap:10px}
+.recall textarea{width:100%;min-height:96px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:10px;resize:vertical}
+.top3{margin:0;padding-left:22px;display:grid;gap:6px}
+.top3 li b{font-weight:700}
+.wnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+
+/* drill */
+.pairs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pairs button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 12px;font-size:14px;font-weight:600}
+.pairs button[aria-current=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.pairs button .ok{color:var(--ok);margin-left:4px}
+.pairs button[aria-current=true] .ok{color:#fff}
+.stage{border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(16px,3vw,26px);display:grid;gap:16px;max-width:860px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.vs .side{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.vs .side b{font:700 16px "Space Grotesk",Inter,system-ui,sans-serif;display:block;margin-bottom:4px}
+.vs .side p{font-size:14.5px;color:var(--muted)}
+.vs .vsx{align-self:center;font:700 16px "Space Grotesk",Inter,system-ui,sans-serif;color:var(--muted)}
+@media(max-width:560px){.vs{grid-template-columns:minmax(0,1fr)}.vs .vsx{justify-self:center}}
+.morph{font:600 clamp(19px,2.8vw,24px)/1.5 "Space Grotesk",Inter,system-ui,sans-serif;background:var(--pale);border-radius:14px;padding:16px 18px}
+.swap{display:inline-grid;vertical-align:top}
+/* CONTRAST (c): the name and deciding words slide/fade when morphing; the rest of the sentence stays put */
+.swap>span{grid-area:1/1;transition:opacity .4s ease-out,transform .4s ease-out}
+.morph[data-side=a] .swap .sb,.morph[data-side=b] .swap .sa{opacity:0;transform:translateY(.55em)}
+.swap .nm{color:var(--indigo)}
+@media(prefers-color-scheme:dark){.swap .nm{color:#a796ff}}
+.quiz{display:grid;gap:10px}
+.quiz .qc{font:600 18px/1.35 "Space Grotesk",Inter,system-ui,sans-serif}
+.quiz .row{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .row .btn{flex:1 1 200px;border-radius:12px;min-height:52px;text-align:left;justify-content:flex-start}
+.quiz .row .btn.right{background:var(--okbg);border-color:var(--ok)}
+.quiz .row .btn.wrong{background:var(--redbg);border-color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.qfb{min-height:24px;font-size:15px}
+
+/* mechanisms */
+.mlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.mlist button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 12px;font-size:14px;font-weight:600}
+.mlist button[aria-current=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.mech{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.mech{grid-template-columns:minmax(0,1fr)}}
+.mstage{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:10px}
+.mstage svg{display:block;width:100%;height:auto}
+.mstage svg text{font-family:Inter,sans-serif;fill:currentColor}
+.mstage svg *{transform-box:fill-box}
+.mctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.caps li{border-left:4px solid var(--line);padding:6px 10px;border-radius:0 8px 8px 0;font-size:15px;color:var(--muted)}
+.caps li.on{border-color:var(--hl);background:light-dark(#fffbe0,#2a2610);color:var(--ink)}
+.caps li.done{color:var(--ink)}
+.mcheck{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--pale)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.num{border:1.5px solid var(--line);border-left:6px solid var(--indigo);border-radius:14px;background:var(--card);padding:14px;display:grid;gap:8px;align-content:start}
+.num h3{font-size:17px}
+.num .val{font:700 17px/1.35 "Space Grotesk",Inter,system-ui,sans-serif}
+.num .val[hidden]{display:none}
+.num small{color:var(--muted);font-size:12.5px}
+.num .btn{justify-self:start;min-height:40px;padding:6px 14px;font-size:14px}
+
+/* progress */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pcard{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:16px;display:grid;gap:10px}
+.pcard h3{font-size:18px}
+.rbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.rbar .nm{display:flex;gap:6px;align-items:center;font-weight:600}
+.rbar .nm i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--rc)}
+.track{height:14px;border-radius:999px;background:var(--m-new);overflow:hidden;position:relative}
+.track span{position:absolute;inset:0;border-radius:999px;transform-origin:left center}
+.track .seen{background:var(--m-learn)}.track .mast{background:var(--indigo)}
+.rbar .pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:480px){.rbar{grid-template-columns:96px minmax(0,1fr) 44px;font-size:13px}}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.boxes div{display:grid;gap:4px;justify-items:center;align-content:end;height:100%;font-size:12.5px;text-align:center}
+.boxes .bar{width:100%;max-width:46px;height:100px;border-radius:6px 6px 3px 3px;background:var(--indigo);transform-origin:center bottom}
+.boxes .bar.n{background:var(--m-new);border:1px solid var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal div{border-radius:8px;border:1.5px solid var(--line);min-height:48px;display:grid;place-items:center;font-size:12px;text-align:center;padding:2px}
+.cal div b{display:block;font:700 15px "Space Grotesk",Inter,system-ui,sans-serif}
+.cal [data-l="1"]{background:var(--m-learn)}.cal [data-l="2"]{background:#9d8cff;color:#0d0f1a}.cal [data-l="3"]{background:var(--indigo);color:#fff}
+.cal .td{outline:2.5px solid var(--hl);outline-offset:1px}
+.streak{font-size:15px}.streak b{font:700 22px "Space Grotesk",Inter,system-ui,sans-serif}
+/* PROGRESS (e): bars grow to their new width when progress changes */
+.track span,.boxes .bar{transition:transform .6s ease-out}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padding:20px 0 30px}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="in">
+  <div>
+   <p class="eyebrow">AWS Certified Machine Learning Engineer – Associate · C02 gap pack</p>
+   <h1>The Command Post</h1>
+   <p class="lede">A memory palace for the MLA-C02 topics your other palaces barely touch: gen AI security, agents, token cost, CI/CD and the services that show up as answer options. Eleven rooms, walked from the security gate to the specialist annex. 66 cards, spaced with a Leitner schedule.</p>
+  </div>
+  <section class="today" aria-labelledby="todayH">
+   <h2 id="todayH">Today's session</h2>
+   <p class="dueline" id="dueline"></p>
+   <button class="btn main" id="bStart" type="button">Start session</button>
+   <small id="todayNote"></small>
+  </section>
+ </div>
+</header>
+
+<section class="planband" aria-labelledby="planH">
+ <div class="in">
+  <div class="planhead"><h2 id="planH">Floor plan</h2>
+   <div class="legend"><span><i style="background:var(--m-new)"></i>New</span><span><i style="background:var(--m-learn)"></i>Learning</span><span><i style="background:var(--m-master)"></i>Mastered (80%+ cards in box 4–5)</span><span>Tap a room to walk it</span></div></div>
+  <div class="plan" id="plan"></div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Trainer sections"><div class="in" role="tablist" id="tablist">
+ <button class="tab" role="tab" id="t-session" aria-controls="p-session" aria-selected="true" type="button">Session</button>
+ <button class="tab" role="tab" id="t-walk" aria-controls="p-walk" aria-selected="false" tabindex="-1" type="button">Palace walk</button>
+ <button class="tab" role="tab" id="t-drill" aria-controls="p-drill" aria-selected="false" tabindex="-1" type="button">Contrast drill</button>
+ <button class="tab" role="tab" id="t-mech" aria-controls="p-mech" aria-selected="false" tabindex="-1" type="button">Mechanisms</button>
+ <button class="tab" role="tab" id="t-nums" aria-controls="p-nums" aria-selected="false" tabindex="-1" type="button">Numbers</button>
+ <button class="tab" role="tab" id="t-prog" aria-controls="p-prog" aria-selected="false" tabindex="-1" type="button">Progress</button>
+</div></nav>
+
+<main><div class="in">
+ <section class="panel" id="p-session" role="tabpanel" aria-labelledby="t-session"><div id="sess"></div></section>
+ <section class="panel" id="p-walk" role="tabpanel" aria-labelledby="t-walk" hidden>
+  <h2>Walk the palace</h2><p class="lede">Go room by room in order. Look at the room's objects, write the three cues you expect to meet there, then check yourself. Free recall before you look is what makes the route stick.</p>
+  <div id="walk"></div></section>
+ <section class="panel" id="p-drill" role="tabpanel" aria-labelledby="t-drill" hidden>
+  <h2>Contrast drill</h2><p class="lede">Look-alike pairs. Morph one into the other: only the name and the deciding words change. Then answer three quick prompts.</p>
+  <div class="pairs" id="pairs" role="group" aria-label="Look-alike pairs"></div><div id="drill"></div></section>
+ <section class="panel" id="p-mech" role="tabpanel" aria-labelledby="t-mech" hidden>
+  <h2>Mechanisms</h2><p class="lede">Three short animations of the patterns people mix up most. Each step is also written out beside the picture. Each ends with a one-question check.</p>
+  <div class="mlist" id="mlist" role="group" aria-label="Mechanisms"></div><div id="mech"></div></section>
+ <section class="panel" id="p-nums" role="tabpanel" aria-labelledby="t-nums" hidden>
+  <h2>Numbers</h2><p class="lede">Say the number out loud, then reveal it.</p>
+  <div class="nums" id="nums"></div></section>
+ <section class="panel" id="p-prog" role="tabpanel" aria-labelledby="t-prog" hidden>
+  <h2>Progress</h2><p class="lede">Mastered means the card sits in box 4 or 5 (next review in 7 or 16 days).</p>
+  <div id="prog"></div></section>
+</div></main>
+<footer><div class="in">Built from the MLA-C02 exam guide task statements and in-scope service list (refs “C02 guide 4.3” = task statement 4.3). These cards are not from your practice tests: they fill topics the tests never asked. Progress is saved only in this browser.</div></footer>
+
+<script id="data">
+const D = {
+rooms:[
+ {id:"guard",n:1,name:"Security checkpoint",short:"Checkpoint",topic:"Bedrock Guardrails & responsible AI",c:"#0072B2",fg:"#ffffff",icon:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5",top:["5:g1","5:g3","5:g5"]},
+ {id:"fire",n:2,name:"Firebreak",short:"Firebreak",topic:"Prompt injection & hallucination",c:"#D55E00",fg:"#ffffff",icon:"M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3 0-5 0-7z",top:["5:f1","5:f2","5:f4"]},
+ {id:"keys",n:3,name:"Credentials desk",short:"Credentials",topic:"Model auth, IAM, audit & network",c:"#6A3D9A",fg:"#ffffff",icon:"M8 14a4 4 0 1 1 0-.1 M11 13h10 M18 13v3 M15 13v2",top:["5:k1","5:k3","5:k5"]},
+ {id:"dispatch",n:4,name:"Dispatch office",short:"Dispatch",topic:"Bedrock Agents: actions, versions, aliases",c:"#E69F00",fg:"#0d0f1a",icon:"M4 6h16v10H4z M8 20h8 M12 16v4 M8 10h8",top:["5:a1","5:a2","5:a4"]},
+ {id:"runtime",n:5,name:"Agent garage",short:"Garage",topic:"AgentCore, MCP & A2A, state",c:"#009E73",fg:"#ffffff",icon:"M3 20V9l9-5 9 5v11 M7 20v-6h10v6",top:["5:r1","5:r2","5:r4"]},
+ {id:"watch",n:6,name:"Watchtower",short:"Watchtower",topic:"Agent & gen AI observability",c:"#56B4E9",fg:"#0d0f1a",icon:"M9 21l1-10h4l1 10 M6 11h12l-2-4H8z M12 7V3",top:["5:w1","5:w2","5:w3"]},
+ {id:"meter",n:7,name:"Meter room",short:"Meters",topic:"Tokens, invocation logs & cost tracking",c:"#999933",fg:"#0d0f1a",icon:"M12 14l4-6 M4 18a8 8 0 1 1 16 0 M12 18h0.01",top:["5:m1","5:m2","5:m4"]},
+ {id:"tput",n:8,name:"Throughput yard",short:"Throughput",topic:"On-demand, provisioned, batch, cross-region, caching",c:"#CC79A7",fg:"#0d0f1a",icon:"M3 7h13l5 5-5 5H3z M7 12h6",top:["5:t1","5:t2","5:t3"]},
+ {id:"hw",n:9,name:"Engine & vault",short:"Engine",topic:"Graviton, accelerators & vector-store cost",c:"#882255",fg:"#ffffff",icon:"M6 6h12v12H6z M9 9h6v6H9z M9 3v3 M15 3v3 M9 18v3 M15 18v3 M3 9h3 M3 15h3 M18 9h3 M18 15h3",top:["5:h1","5:h2","5:h3"]},
+ {id:"cicd",n:10,name:"Test track",short:"Test track",topic:"CI/CD, tests, prompt tests & KB refresh",c:"#44AA99",fg:"#0d0f1a",icon:"M4 18h16 M6 18l3-8h6l3 8 M10 10V6h4v4",top:["5:c1","5:c3","5:c5"]},
+ {id:"annex",n:11,name:"Specialist annex",short:"Annex",topic:"Services you meet as options",c:"#661100",fg:"#ffffff",icon:"M4 20V8l8-4 8 4v12 M9 20v-5h6v5 M8 11h2 M14 11h2",top:["5:s1","5:s5","5:s9"]}
+],
+anchors:[
+ {id:"gate",room:"guard",name:"Airport scanner",svc:"Amazon Bedrock Guardrails",hook:"Every bag (prompt) and every reply goes through the scanner: content filters, denied topics, word filters, PII masking, contextual grounding. One guardrail, many models.",
+  svg:'<rect class="w" x="8" y="10" width="48" height="36" rx="4"/><rect class="a" x="14" y="16" width="36" height="24" rx="2"/><path class="s" d="M4 52h56M20 28h24"/>'},
+ {id:"apply",room:"guard",name:"Portable scanner",svc:"ApplyGuardrail API",hook:"Carry the scanner to any door: check text from a SageMaker or third-party model without calling a Bedrock model.",
+  svg:'<rect class="a" x="18" y="8" width="28" height="44" rx="5"/><rect class="w" x="23" y="14" width="18" height="14" rx="2"/><path class="s" d="M28 40h8M32 52v6"/>'},
+ {id:"shield",room:"fire",name:"Fire door",svc:"Prompt-attack filter · input tagging · least privilege",hook:"The fire door stops injected instructions: the prompt-attack filter catches jailbreaks, tagged user input is treated as data, and agents hold only the keys they need.",
+  svg:'<rect class="w" x="14" y="6" width="36" height="52" rx="2"/><path class="a" d="M24 20c4 6 10 8 10 16a6 6 0 0 1-12 0c0-4 2-6 2-16z"/><path class="s" d="M44 32h0.01"/>'},
+ {id:"anchor",room:"fire",name:"Mooring rope",svc:"Contextual grounding check · RAG citations",hook:"The reply is tied to the source document: if it drifts from the retrieved text (grounding) or off the question (relevance), the guardrail blocks it.",
+  svg:'<path class="s" d="M32 6v40M20 46c0 8 24 8 24 0"/><circle class="a" cx="32" cy="10" r="6"/><path class="s" d="M24 24h16"/>'},
+ {id:"key",room:"keys",name:"Key cabinet",svc:"IAM roles · Bedrock API keys · Secrets Manager",hook:"Production code borrows a temporary key (IAM role). Bedrock API keys are for quick exploration. A third-party model's API key lives in the safe (Secrets Manager), rotated.",
+  svg:'<rect class="w" x="10" y="8" width="44" height="48" rx="3"/><circle class="a" cx="24" cy="26" r="6"/><path class="s" d="M28 30l12 12M36 38l4-4M40 42l4-4"/>'},
+ {id:"ledger5",room:"keys",name:"Inspector's clipboard",svc:"AWS Config · CloudTrail · Trusted Advisor",hook:"Config records how every resource is set and flags drift from rules; CloudTrail records who called what; Trusted Advisor gives best-practice checks.",
+  svg:'<rect class="w" x="14" y="10" width="36" height="46" rx="3"/><rect class="a" x="24" y="6" width="16" height="8" rx="2"/><path class="s" d="M20 24l4 4 6-6M20 36l4 4 6-6M34 26h10M34 38h10"/>'},
+ {id:"desk5",room:"dispatch",name:"Dispatcher with a phone book",svc:"Bedrock Agents · action groups",hook:"The dispatcher reads the request, looks up which number to call (action group: Lambda + OpenAPI schema or function details), checks the files (knowledge base), and answers.",
+  svg:'<rect class="w" x="8" y="30" width="48" height="22" rx="3"/><circle class="a" cx="32" cy="18" r="9"/><path class="s" d="M18 40h28M18 46h18"/>'},
+ {id:"label",room:"dispatch",name:"Shelf labels",svc:"Agent versions & aliases",hook:"Each version is a frozen snapshot on the shelf; the alias label (prod) points at one. Move the label to roll forward or back without changing the app.",
+  svg:'<rect class="w" x="6" y="14" width="16" height="36" rx="2"/><rect class="w" x="24" y="14" width="16" height="36" rx="2"/><rect class="a" x="42" y="14" width="16" height="36" rx="2"/><path class="s" d="M50 6v8M44 6h12"/>'},
+ {id:"garage",room:"runtime",name:"Service garage",svc:"Bedrock AgentCore (Runtime, Memory, Gateway, Identity)",hook:"Bring an agent built in any framework; the garage hosts it (Runtime, long sessions), gives it a notebook (Memory), a phone switchboard for tools (Gateway) and ID badges (Identity).",
+  svg:'<path class="w" d="M6 56V24l26-14 26 14v32z"/><rect class="a" x="18" y="34" width="28" height="22"/><path class="s" d="M18 40h28M18 46h28"/>'},
+ {id:"plug",room:"runtime",name:"Two plugs",svc:"MCP vs A2A",hook:"MCP is the plug between an agent and its tools and data; A2A is the plug between two agents.",
+  svg:'<rect class="a" x="6" y="22" width="20" height="20" rx="3"/><rect class="w" x="38" y="22" width="20" height="20" rx="3"/><path class="s" d="M26 28h12M26 36h12"/>'},
+ {id:"tower5",room:"watch",name:"Lookout with binoculars",svc:"AgentCore Observability · CloudWatch gen AI observability · X-Ray traces",hook:"The lookout follows each agent step as a trace: model call, tool call, retry. Failed tool calls, truncated streams and slow steps show up on the dashboard.",
+  svg:'<circle class="w" cx="22" cy="28" r="10"/><circle class="w" cx="42" cy="28" r="10"/><path class="s" d="M32 28h0M22 38v16M42 38v16"/><rect class="a" x="28" y="22" width="8" height="10"/>'},
+ {id:"meter5",room:"meter",name:"Taxi meter",svc:"Bedrock CloudWatch metrics (InputTokenCount, OutputTokenCount) · invocation logging",hook:"The meter ticks per token in and out. Turn on the dashcam (model invocation logging to CloudWatch Logs or S3) to keep every request and response.",
+  svg:'<rect class="w" x="10" y="14" width="44" height="34" rx="4"/><rect class="a" x="16" y="20" width="32" height="12" rx="2"/><text class="t" x="32" y="42">IN OUT</text>'},
+ {id:"tag5",room:"meter",name:"Price tags",svc:"Cost allocation tags · application inference profiles · Budgets",hook:"Tag each team's calls with its own inference profile, then split the bill in Cost Explorer and alarm on Budgets.",
+  svg:'<path class="a" d="M8 30L30 8h22v22L30 52z"/><circle class="w" cx="42" cy="18" r="4"/>'},
+ {id:"lanes",room:"tput",name:"Four lanes",svc:"On-demand · Provisioned Throughput · batch inference · cross-region inference",hook:"Pay-per-ride lane (on-demand), reserved bus lane (Provisioned Throughput, model units, needed for most custom models), night freight lane (batch, about half price), and a detour sign that sends overflow to another region.",
+  svg:'<path class="s" d="M6 14h52M6 26h52M6 38h52M6 50h52"/><rect class="a" x="10" y="16" width="14" height="8"/><rect class="w" x="30" y="28" width="22" height="8"/><rect class="a" x="16" y="40" width="30" height="8"/>'},
+ {id:"cache",room:"tput",name:"Prompt cache bookmark",svc:"Prompt caching · intelligent prompt routing",hook:"Bookmark the long, repeated part of the prompt so it isn't reread each time; a router sends easy questions to the cheaper model in the family.",
+  svg:'<rect class="w" x="10" y="8" width="40" height="48" rx="2"/><path class="a" d="M36 8v20l5-4 5 4V8z"/><path class="s" d="M16 20h14M16 30h24M16 40h24"/>'},
+ {id:"chip5",room:"hw",name:"Three chips",svc:"Graviton · Inferentia · GPU",hook:"Graviton is the efficient Arm CPU for CPU-friendly models; Inferentia is the inference accelerator for deep learning; GPUs for the biggest models and training.",
+  svg:'<rect class="a" x="4" y="20" width="16" height="16" rx="2"/><rect class="w" x="24" y="20" width="16" height="16" rx="2"/><rect class="w" x="44" y="20" width="16" height="16" rx="2"/><text class="t" x="12" y="48">ARM</text><text class="t" x="32" y="48">INF</text><text class="t" x="52" y="48">GPU</text>'},
+ {id:"vault5",room:"hw",name:"Two vaults",svc:"OpenSearch Serverless (OCUs) vs Amazon S3 Vectors",hook:"The staffed vault (OpenSearch Serverless) is always on and billed by OCUs, fast for heavy traffic. The cold vault (S3 Vectors) stores huge vector sets cheaply for infrequent queries.",
+  svg:'<rect class="a" x="6" y="16" width="24" height="36" rx="3"/><rect class="w" x="34" y="16" width="24" height="36" rx="3"/><circle class="w" cx="18" cy="34" r="5"/><circle class="s" cx="46" cy="34" r="5"/>'},
+ {id:"track",room:"cicd",name:"Test track",svc:"CodePipeline · CodeBuild · CodeDeploy · CodeConnections",hook:"CodeConnections links the GitHub garage to the track; CodeBuild runs unit and integration tests and builds images; a manual approval flag; CodeDeploy does blue/green for ECS, Lambda and EC2.",
+  svg:'<path class="s" d="M4 44h56M4 52h56"/><rect class="a" x="12" y="30" width="18" height="14" rx="2"/><rect class="w" x="36" y="30" width="18" height="14" rx="2"/><path class="s" d="M30 37h6"/>'},
+ {id:"sync5",room:"cicd",name:"Library returns cart",svc:"Knowledge base ingestion jobs (StartIngestionJob) on a schedule",hook:"Every night the returns cart re-shelves changed documents: EventBridge Scheduler triggers a sync (ingestion job), which only processes what changed.",
+  svg:'<rect class="w" x="8" y="18" width="48" height="26" rx="3"/><circle class="a" cx="18" cy="50" r="5"/><circle class="a" cx="46" cy="50" r="5"/><path class="s" d="M14 26h10M28 26h10M42 26h8"/>'},
+ {id:"annex1",room:"annex",name:"Concierge desk",svc:"Personalize · Lex · Polly · Translate",hook:"Personalize recommends, Lex runs the chatbot conversation (intents, slots), Polly speaks text aloud, Translate changes language.",
+  svg:'<rect class="a" x="6" y="30" width="52" height="20" rx="3"/><circle class="w" cx="32" cy="18" r="8"/><path class="s" d="M14 40h36"/>'},
+ {id:"annex2",room:"annex",name:"Hospital wing",svc:"Comprehend Medical · HealthLake · A2I",hook:"Comprehend Medical finds medical entities and PHI in notes; HealthLake stores FHIR health records; Amazon A2I sends low-confidence predictions to human reviewers.",
+  svg:'<rect class="w" x="8" y="10" width="48" height="46" rx="3"/><path class="a" d="M28 20h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/>'},
+ {id:"annex3",room:"annex",name:"Engine shed",svc:"HyperPod · MWAA · Neptune · DocumentDB · CodeGuru · Inspector · Service Catalog",hook:"HyperPod: self-healing clusters for weeks-long FM training. MWAA: managed Airflow. Neptune: graphs (GraphRAG). DocumentDB: JSON with vector search. CodeGuru reviews code; Inspector scans images; Service Catalog hands out approved templates.",
+  svg:'<path class="w" d="M4 56V22l28-14 28 14v34z"/><rect class="a" x="14" y="32" width="12" height="24"/><rect class="a" x="38" y="32" width="12" height="24"/>'}
+],
+flags:{1:"Custom filter beside a managed guardrail",2:"Prompt wording as a security control",3:"Fine-tuning to stop hallucinations",4:"Long-lived keys in code",5:"Audit tool swapped (CloudTrail vs Config vs CloudWatch)",6:"Redeploying when an alias would do",7:"Rebuilding the agent host yourself",8:"Wrong protocol for the link",9:"Infrastructure metric for an agent-quality question",10:"Guessing the bill instead of metering it",11:"Paying on-demand for a predictable or offline load",12:"Bigger instance or GPU as a reflex",13:"Always-on store for a cold workload",14:"Manual step where the pipeline should test",15:"Full re-index or retraining when a sync will do",16:"Building what a managed AI service already does"},
+cards:[
+ {id:"5:g1",room:"guard",cue:"block harmful content and keep a support bot on-topic across several Bedrock models, least effort",pick:"Bedrock Guardrails (content filters + denied topics) attached to each call",not:"Lambda that scans responses with keyword lists",refs:["C02 guide 4.3"],f:1,w:"a custom filter is code to maintain and misses paraphrases; one guardrail applies to every model.",a:"gate"},
+ {id:"5:g2",room:"guard",cue:"mask customer names and card numbers in prompts and responses",pick:"Guardrails sensitive information filter (PII mask or block, custom regex)",not:"Ask the model not to repeat PII",refs:["C02 guide 4.3"],f:2,w:"an instruction in the prompt can be ignored or overridden; a filter enforces it.",a:"gate"},
+ {id:"5:g3",room:"guard",cue:"apply the same safety policy to a model hosted on SageMaker",pick:"ApplyGuardrail API on the input and output",not:"Move the model to Bedrock first",refs:["C02 guide 4.3"],f:1,w:"ApplyGuardrail evaluates any text without invoking a Bedrock model.",a:"apply"},
+ {id:"5:g4",room:"guard",cue:"never discuss competitors or give investment advice",pick:"Denied topics in a guardrail",not:"Word filter listing competitor names only",refs:["C02 guide 4.3"],f:0,w:"word filters match exact words; denied topics catch the subject however it is phrased.",a:"gate"},
+ {id:"5:g5",room:"guard",cue:"guardrail changes must be tested before production uses them",pick:"Create a guardrail version and reference that version from production",not:"Edit the working draft in place",refs:["C02 guide 3.3/4.3"],f:6,w:"the draft changes for everyone at once; versions are immutable snapshots you can test and roll back.",a:"gate"},
+ {id:"5:g6",room:"guard",cue:"prompt-response pairs for fine-tuning may contain toxic or unsafe text",pick:"Screen the dataset (Guardrails/Comprehend toxicity) before training",not:"Fine-tune first, filter outputs later",refs:["C02 guide 1.3"],f:0,w:"the model learns whatever is in the data; clean the pairs before training.",a:"apply"},
+ {id:"5:f1",room:"fire",cue:"users paste text that tells the assistant to ignore its instructions",pick:"Guardrails prompt-attack filter + tag user input as data",not:"Add 'never ignore your instructions' to the system prompt",refs:["C02 guide 4.3"],f:2,w:"a sentence in the prompt is exactly what injection overrides.",a:"shield"},
+ {id:"5:f2",room:"fire",cue:"RAG answers sometimes state facts that aren't in the retrieved documents",pick:"Guardrails contextual grounding check (grounding + relevance thresholds)",not:"Fine-tune the model on the documents",refs:["C02 guide 4.3"],f:3,w:"fine-tuning doesn't stop invention and goes stale; grounding checks each answer against its sources.",a:"anchor"},
+ {id:"5:f3",room:"fire",cue:"reduce hallucination in factual answers (choose two)",pick:"Ground with RAG and citations + lower temperature",not:"Raise temperature and top-p",refs:["C02 guide 4.3"],f:3,w:"more randomness makes invented details more likely.",a:"anchor"},
+ {id:"5:f4",room:"fire",cue:"an agent with tools could be tricked into deleting records",pick:"Least-privilege IAM for action Lambdas + user confirmation on destructive actions",not:"Trust the model to refuse",refs:["C02 guide 4.3"],f:2,w:"model behaviour is not a permission boundary; IAM is.",a:"shield"},
+ {id:"5:f5",room:"fire",cue:"prove answers follow written policy rules with a formal check",pick:"Guardrails automated reasoning checks",not:"LLM-as-a-judge only",refs:["C02 guide 4.3"],f:0,w:"a judge model gives an opinion; automated reasoning validates against the encoded policy rules.",a:"anchor"},
+ {id:"5:k1",room:"keys",cue:"production Lambda calls Bedrock; avoid long-lived secrets",pick:"IAM execution role with bedrock:InvokeModel on the model ARN",not:"A long-term Bedrock API key in an environment variable",refs:["C02 guide 4.3"],f:4,w:"roles give rotating temporary credentials; API keys are for quick exploration.",a:"key"},
+ {id:"5:k2",room:"keys",cue:"app also calls a third-party model provider's API with a key",pick:"Store the key in Secrets Manager with rotation",not:"Hardcode it in the container image",refs:["C02 guide 4.3"],f:4,w:"keys in images leak through every copy and can't rotate.",a:"key"},
+ {id:"5:k3",room:"keys",cue:"continuously check that no SageMaker notebook has direct internet access",pick:"AWS Config rule (with auto-remediation)",not:"CloudTrail",refs:["C02 guide 4.3"],f:5,w:"CloudTrail logs API calls; Config evaluates resource settings against rules.",a:"ledger5"},
+ {id:"5:k4",room:"keys",cue:"call Bedrock from a private subnet with no internet path",pick:"Interface VPC endpoint (PrivateLink) for Bedrock runtime",not:"NAT gateway",refs:["C02 guide 4.3"],f:0,w:"a NAT gateway sends traffic over the internet path; the VPC endpoint keeps it private.",a:"key"},
+ {id:"5:k5",room:"keys",cue:"limit analysts to some columns of the training tables in the data lake",pick:"Lake Formation fine-grained (column/row) permissions",not:"Copy the allowed columns into a new bucket",refs:["C02 guide 4.3"],f:0,w:"copies drift and multiply; grant access in place.",a:"ledger5"},
+ {id:"5:k6",room:"keys",cue:"find which S3 buckets of training data contain PII",pick:"Amazon Macie",not:"Amazon Inspector",refs:["C02 guide 1.2/4.3"],f:5,w:"Inspector scans images and instances for vulnerabilities; Macie discovers sensitive data in S3.",a:"ledger5"},
+ {id:"5:a1",room:"dispatch",cue:"agent must look up orders in an internal API and act on them, managed",pick:"Bedrock Agent with an action group (Lambda + OpenAPI schema)",not:"Hand-written loop that parses model text and calls the API",refs:["C02 guide 3.1"],f:7,w:"the agent already plans, calls the action and handles the response.",a:"desk5"},
+ {id:"5:a2",room:"dispatch",cue:"switch the app to a new agent build and be able to roll back instantly",pick:"Create a version and point the production alias at it",not:"Edit and redeploy the working draft",refs:["C02 guide 3.3"],f:6,w:"the app calls the alias; moving it is the release and the rollback.",a:"label"},
+ {id:"5:a3",room:"dispatch",cue:"app must collect the user's approval before the agent's API call runs",pick:"Return of control (or user confirmation) in the action group",not:"Second agent to double-check",refs:["C02 guide 3.1"],f:0,w:"return of control hands the planned call back to your app to confirm and execute.",a:"desk5"},
+ {id:"5:a4",room:"dispatch",cue:"several specialist agents must work under one coordinator",pick:"Bedrock multi-agent collaboration (supervisor agent)",not:"One giant agent with every tool",refs:["C02 guide 3.1"],f:0,w:"a single agent with dozens of tools picks the wrong ones more often and is harder to test.",a:"desk5"},
+ {id:"5:a5",room:"dispatch",cue:"agent should remember a user's preferences across sessions",pick:"Agent memory (session summaries retained across sessions)",not:"Fine-tune per user",refs:["C02 guide 3.2"],f:0,w:"memory stores per-user context; fine-tuning per user is absurdly costly.",a:"desk5"},
+ {id:"5:r1",room:"runtime",cue:"host a LangGraph or Strands agent, long sessions, no servers",pick:"Bedrock AgentCore Runtime",not:"Agent on EC2 with your own session store",refs:["C02 guide 3.1/3.2"],f:7,w:"AgentCore Runtime hosts any framework with isolated sessions up to 8 hours.",a:"garage"},
+ {id:"5:r2",room:"runtime",cue:"turn existing REST APIs and Lambda functions into tools an agent can discover",pick:"AgentCore Gateway (exposes them as MCP tools)",not:"Write a custom tool router",refs:["C02 guide 3.1"],f:7,w:"Gateway converts APIs into MCP tools with auth handled.",a:"garage"},
+ {id:"5:r3",room:"runtime",cue:"agent-to-tool link vs agent-to-agent link",pick:"MCP for tools and data; A2A between agents",not:"A2A for calling a database tool",refs:["C02 guide 3.1"],f:8,w:"A2A is for agents talking to agents; tools speak MCP.",a:"plug"},
+ {id:"5:r4",room:"runtime",cue:"agent must act on a user's behalf in a third-party SaaS with OAuth",pick:"AgentCore Identity",not:"Store each user's password in the prompt",refs:["C02 guide 4.3"],f:4,w:"Identity manages OAuth tokens per user; credentials never belong in prompts.",a:"garage"},
+ {id:"5:r5",room:"runtime",cue:"keep conversation state for a multi-turn agent workflow",pick:"AgentCore Memory (short- and long-term)",not:"Resend the full history in every prompt forever",refs:["C02 guide 3.2"],f:0,w:"ever-growing prompts raise cost and hit context limits.",a:"garage"},
+ {id:"5:w1",room:"watch",cue:"find which step of an agent run fails or is slow (tool calls, retries)",pick:"AgentCore Observability traces in CloudWatch (OpenTelemetry)",not:"EC2 CPU utilization",refs:["C02 guide 4.1/4.2"],f:9,w:"host metrics can't show which tool call failed inside a run.",a:"tower5"},
+ {id:"5:w2",room:"watch",cue:"responses arrive cut off mid-stream for some users",pick:"Trace and alarm on truncated streams and max-token stop reasons",not:"Raise the endpoint instance size",refs:["C02 guide 4.1"],f:12,w:"truncation is usually a token limit or stream error, not CPU.",a:"tower5"},
+ {id:"5:w3",room:"watch",cue:"one dashboard for gen AI latency, invocations, tokens and errors across models",pick:"CloudWatch generative AI observability",not:"Build a custom QuickSight dataset from raw logs",refs:["C02 guide 4.1"],f:0,w:"the built-in view already gathers these metrics.",a:"tower5"},
+ {id:"5:w4",room:"watch",cue:"trace a request across API Gateway, Lambda and the model call",pick:"AWS X-Ray",not:"CloudTrail",refs:["C02 guide 4.2"],f:5,w:"CloudTrail records management API calls, not request latency through services.",a:"tower5"},
+ {id:"5:m1",room:"meter",cue:"track input and output tokens per model to explain the bill",pick:"Bedrock CloudWatch metrics InputTokenCount / OutputTokenCount",not:"Estimate from request count",refs:["C02 guide 4.2"],f:10,w:"cost depends on tokens, not calls.",a:"meter5"},
+ {id:"5:m2",room:"meter",cue:"keep every prompt and response for audit",pick:"Enable Bedrock model invocation logging to S3 or CloudWatch Logs",not:"CloudTrail data events",refs:["C02 guide 4.3"],f:5,w:"CloudTrail shows that a call happened, not its prompt and response bodies; invocation logging is off by default.",a:"meter5"},
+ {id:"5:m3",room:"meter",cue:"split gen AI spend by team or application",pick:"Application inference profiles with cost allocation tags",not:"Separate AWS account per prompt",refs:["C02 guide 4.2"],f:0,w:"tagged inference profiles attribute usage without new accounts.",a:"tag5"},
+ {id:"5:m4",room:"meter",cue:"alert when monthly Bedrock spend passes $5,000",pick:"AWS Budgets alert",not:"Cost Explorer report",refs:["C02 guide 4.2"],f:5,w:"Cost Explorer analyzes; Budgets alerts on thresholds.",a:"tag5"},
+ {id:"5:m5",room:"meter",cue:"embedding and vector-store costs are growing; find the cause",pick:"Track embedding token counts and vector index size per data source",not:"Switch to a larger embedding model",refs:["C02 guide 4.2"],f:10,w:"a bigger model raises both costs; measure first.",a:"meter5"},
+ {id:"5:t1",room:"tput",cue:"score 2 million documents overnight, no real-time need, lowest cost",pick:"Bedrock batch inference (about half the on-demand price)",not:"On-demand InvokeModel in a loop",refs:["C02 guide 4.2"],f:11,w:"looping on-demand pays full price and hits throttles.",a:"lanes"},
+ {id:"5:t2",room:"tput",cue:"serve your fine-tuned Bedrock model",pick:"Provisioned Throughput (model units) for the custom model",not:"Call it like a base model on-demand",refs:["C02 guide 3.2"],f:0,w:"most customized models need purchased throughput (some support on-demand); check the model.",a:"lanes"},
+ {id:"5:t3",room:"tput",cue:"throttling during regional traffic peaks, no code rewrite",pick:"Cross-region inference profile",not:"Provisioned Throughput in every region",refs:["C02 guide 3.2"],f:11,w:"cross-region inference routes bursts to other regions at no extra charge.",a:"lanes"},
+ {id:"5:t4",room:"tput",cue:"a long system prompt and documents are resent on every call",pick:"Prompt caching",not:"Shorter answers",refs:["C02 guide 4.2"],f:0,w:"the repeated input is the cost; caching reuses it at lower price and latency.",a:"cache"},
+ {id:"5:t5",room:"tput",cue:"easy questions should go to a cheaper model automatically",pick:"Bedrock intelligent prompt routing",not:"Always use the largest model",refs:["C02 guide 4.2"],f:12,w:"routing picks the smaller model when it can answer well.",a:"cache"},
+ {id:"5:t6",room:"tput",cue:"steady, predictable high traffic on a base model for 6 months",pick:"Provisioned Throughput with a 6-month commitment",not:"On-demand only",refs:["C02 guide 4.2"],f:11,w:"commitment buys guaranteed capacity at a lower hourly rate.",a:"lanes"},
+ {id:"5:h1",room:"hw",cue:"cheapest CPU inference for an XGBoost endpoint",pick:"Graviton (Arm) instances",not:"GPU instance",refs:["C02 guide 4.2"],f:12,w:"tree models don't use GPUs; Graviton gives better price-performance on CPU.",a:"chip5"},
+ {id:"5:h2",room:"hw",cue:"low-cost, high-throughput inference for a transformer model",pick:"Inferentia (Inf2)",not:"Trainium",refs:["C02 guide 4.2"],f:12,w:"Trainium is for training; Inferentia is for inference.",a:"chip5"},
+ {id:"5:h3",room:"hw",cue:"billions of vectors, queried a few times a day, minimize storage cost",pick:"Amazon S3 Vectors",not:"OpenSearch Serverless",refs:["C02 guide 1.1/4.2"],f:13,w:"OpenSearch Serverless bills OCUs around the clock; S3 Vectors charges mostly for storage and queries.",a:"vault5"},
+ {id:"5:h4",room:"hw",cue:"high-QPS, low-latency vector search with hybrid keyword queries",pick:"OpenSearch Serverless vector collection",not:"S3 Vectors",refs:["C02 guide 1.1"],f:0,w:"S3 Vectors suits cheap, infrequent queries; heavy low-latency hybrid search needs OpenSearch.",a:"vault5"},
+ {id:"5:h5",room:"hw",cue:"dev/test vector collection costs too much",pick:"Disable standby replicas (redundancy) on the dev collection",not:"Delete and rebuild the index daily",refs:["C02 guide 4.2"],f:0,w:"turning off redundancy halves the minimum OCUs for non-production.",a:"vault5"},
+ {id:"5:h6",room:"hw",cue:"host several fine-tuned LLM variants cheaply on shared GPUs",pick:"SageMaker inference components (or LoRA adapters on one base)",not:"One GPU endpoint per variant",refs:["C02 guide 3.1"],f:12,w:"a dedicated endpoint per variant sits idle most of the time.",a:"chip5"},
+ {id:"5:c1",room:"cicd",cue:"start the ML pipeline when code is merged to main in GitHub",pick:"CodePipeline source via CodeConnections",not:"Poll the repo with a cron Lambda",refs:["C02 guide 3.3"],f:14,w:"CodeConnections is the managed link to GitHub and triggers on push.",a:"track"},
+ {id:"5:c2",room:"cicd",cue:"run unit tests and build the inference container in the pipeline",pick:"CodeBuild stage (tests + docker build to ECR)",not:"Developer runs tests locally",refs:["C02 guide 3.3"],f:14,w:"manual testing is skipped under pressure; the build stage enforces it.",a:"track"},
+ {id:"5:c3",room:"cicd",cue:"test the new model against a staging endpoint before production",pick:"Integration test stage on staging + manual approval, then deploy",not:"Deploy straight to production and watch",refs:["C02 guide 3.3"],f:14,w:"testing in production exposes users to a broken model.",a:"track"},
+ {id:"5:c4",room:"cicd",cue:"blue/green deploy of a containerized inference service on ECS",pick:"CodeDeploy blue/green",not:"Replace tasks all at once",refs:["C02 guide 3.3"],f:14,w:"CodeDeploy shifts traffic and rolls back on alarms.",a:"track"},
+ {id:"5:c5",room:"cicd",cue:"knowledge base must reflect documents updated nightly in S3",pick:"Scheduled ingestion job (EventBridge Scheduler → StartIngestionJob)",not:"Delete and recreate the knowledge base",refs:["C02 guide 3.3"],f:15,w:"a sync processes only changed files; recreation re-embeds everything.",a:"sync5"},
+ {id:"5:c6",room:"cicd",cue:"check that a new prompt version doesn't break answers before release",pick:"Prompt Management version + evaluation on a test set in the pipeline",not:"Edit the prompt in production",refs:["C02 guide 3.3"],f:14,w:"untested prompt edits ship regressions with no history.",a:"sync5"},
+ {id:"5:c7",room:"cicd",cue:"scan pipeline code and container images for vulnerabilities",pick:"CodeGuru Security for code + Inspector for ECR images",not:"Trusted Advisor",refs:["C02 guide 4.3"],f:5,w:"Trusted Advisor gives account best-practice checks, not code or image scans.",a:"track"},
+ {id:"5:s1",room:"annex",cue:"product recommendations, no ML expertise, least effort",pick:"Amazon Personalize",not:"Factorization Machines on SageMaker",refs:["C02 in-scope services"],f:16,w:"FM works but you build and run the pipeline; Personalize is managed.",a:"annex1"},
+ {id:"5:s2",room:"annex",cue:"voice or text chatbot that collects booking details (intents, slots)",pick:"Amazon Lex",not:"Amazon Polly",refs:["C02 in-scope services"],f:16,w:"Polly only turns text into speech.",a:"annex1"},
+ {id:"5:s3",room:"annex",cue:"read answers aloud to users",pick:"Amazon Polly",not:"Amazon Transcribe",refs:["C02 in-scope services"],f:0,w:"Transcribe is speech to text, the opposite direction.",a:"annex1"},
+ {id:"5:s4",room:"annex",cue:"extract medications and PHI from clinical notes",pick:"Amazon Comprehend Medical",not:"Comprehend custom entity recognizer",refs:["C02 in-scope services"],f:16,w:"Comprehend Medical already knows medical entities.",a:"annex2"},
+ {id:"5:s5",room:"annex",cue:"store and query patient records in FHIR format",pick:"AWS HealthLake",not:"DynamoDB tables you design",refs:["C02 in-scope services"],f:16,w:"HealthLake is the managed FHIR store.",a:"annex2"},
+ {id:"5:s6",room:"annex",cue:"humans review low-confidence Textract or model predictions",pick:"Amazon Augmented AI (A2I)",not:"SageMaker Ground Truth",refs:["C02 guide 2.3"],f:0,w:"Ground Truth labels training data; A2I reviews live predictions.",a:"annex2"},
+ {id:"5:s7",room:"annex",cue:"weeks-long FM training on hundreds of GPUs, auto-replace failed nodes",pick:"SageMaker HyperPod",not:"Plain training job on one instance",refs:["C02 in-scope services"],f:0,w:"HyperPod gives resilient clusters with checkpoint-and-resume on node failure.",a:"annex3"},
+ {id:"5:s8",room:"annex",cue:"team already writes Airflow DAGs; wants it managed",pick:"Amazon MWAA",not:"Rewrite everything in Step Functions",refs:["C02 in-scope services"],f:0,w:"MWAA runs existing DAGs with no rewrite.",a:"annex3"},
+ {id:"5:s9",room:"annex",cue:"RAG over entities and their relationships (GraphRAG)",pick:"Bedrock knowledge base with Neptune Analytics",not:"More chunks from a vector store",refs:["C02 in-scope services"],f:0,w:"relationships between entities are lost in flat chunks; a graph keeps them.",a:"annex3"},
+ {id:"5:s10",room:"annex",cue:"JSON documents already in a MongoDB-compatible store need vector search",pick:"Amazon DocumentDB vector search",not:"Copy everything to a new vector database",refs:["C02 in-scope services"],f:0,w:"searching vectors where the data lives avoids a second store to sync.",a:"annex3"},
+ {id:"5:s11",room:"annex",cue:"data scientists may only launch pre-approved SageMaker project templates",pick:"AWS Service Catalog (SageMaker Projects)",not:"Share CloudFormation files by email",refs:["C02 in-scope services"],f:0,w:"Service Catalog governs approved products with constraints.",a:"annex3"}
+],
+pairs:[
+ {a:"Denied topics",b:"Word filters",frame:"Use {X} to block {D}",da:"a subject however it is phrased",db:"exact words or phrases",refs:"C02 guide 4.3",q:[["no investment advice","a"],["block a list of profanities","b"],["never discuss competitors' products","a"]]},
+ {a:"Contextual grounding check",b:"Prompt-attack filter",frame:"Use {X} against {D}",da:"answers not supported by the retrieved sources",db:"jailbreaks and injected instructions",refs:"C02 guide 4.3",q:[["RAG answers invent facts","a"],["'ignore previous instructions' in user text","b"],["answer drifts off the question","a"]]},
+ {a:"IAM role",b:"Bedrock API key",frame:"Use {X} for {D}",da:"production code with temporary, rotating credentials",db:"quick exploration and testing",refs:"C02 guide 4.3",q:[["Lambda in production","a"],["try a model from a laptop today","b"],["least privilege, no long-lived secret","a"]]},
+ {a:"AWS Config",b:"AWS CloudTrail",frame:"Use {X} to see {D}",da:"how resources are configured and whether they comply",db:"who called which API and when",refs:"C02 guide 4.3",q:[["notebook has internet access enabled?","a"],["who deleted the endpoint?","b"],["encryption required on every bucket","a"]]},
+ {a:"MCP",b:"A2A",frame:"Use {X} to connect {D}",da:"an agent to tools and data",db:"one agent to another agent",refs:"C02 guide 3.1",q:[["expose a CRM API as a tool","a"],["planner agent hands work to a booking agent","b"],["agent reads files from a server","a"]]},
+ {a:"Agent alias",b:"Agent version",frame:"{X} is {D}",da:"the stable pointer your app calls",db:"an immutable snapshot of the agent",refs:"C02 guide 3.3",q:[["roll back in seconds","a"],["freeze what passed testing","b"],["app config never changes","a"]]},
+ {a:"Batch inference",b:"Provisioned Throughput",frame:"Pick {X} for {D}",da:"large offline jobs at about half price",db:"guaranteed real-time capacity and custom models",refs:"C02 guide 4.2",q:[["score 2 M documents overnight","a"],["serve a fine-tuned model","b"],["steady peak traffic with an SLA","b"]]},
+ {a:"S3 Vectors",b:"OpenSearch Serverless",frame:"Pick {X} for {D}",da:"huge, cheap, infrequently queried vector sets",db:"high-QPS, low-latency and hybrid search",refs:"C02 guide 1.1/4.2",q:[["archive of 1 B embeddings, a few queries a day","a"],["chat app, 500 queries per second","b"],["keyword + semantic together","b"]]},
+ {a:"Graviton",b:"Inferentia",frame:"Pick {X} for {D}",da:"cheap CPU inference (trees, small models)",db:"deep-learning inference on an accelerator",refs:"C02 guide 4.2",q:[["XGBoost endpoint","a"],["transformer at high throughput","b"],["scikit-learn model, lowest cost","a"]]},
+ {a:"A2I",b:"Ground Truth",frame:"Use {X} to {D}",da:"have humans review live low-confidence predictions",db:"have humans label training data",refs:"C02 guide 1.3/2.3",q:[["route uncertain Textract fields to reviewers","a"],["label 50,000 images","b"],["human check before an automated decision","a"]]}
+],
+nums:[
+ {h:"Guardrails policy types?",v:"content filters (incl. prompt attack) · denied topics · word filters · sensitive info (PII) · contextual grounding · automated reasoning",r:"C02 guide 4.3"},
+ {h:"Contextual grounding scores?",v:"grounding and relevance, each 0–1; answers below your threshold are blocked",r:"C02 guide 4.3"},
+ {h:"Bedrock batch inference price?",v:"about 50% of on-demand, input/output in S3 (JSONL)",r:"C02 guide 4.2"},
+ {h:"Provisioned Throughput terms?",v:"no commitment, 1 month or 6 months; billed per model unit per hour",r:"D3 T2 Q66"},
+ {h:"AgentCore Runtime session length?",v:"up to 8 hours, isolated microVM per session",r:"D3 T1-A2 Q61"},
+ {h:"Bedrock token metrics in CloudWatch?",v:"InputTokenCount · OutputTokenCount · Invocations · InvocationLatency · InvocationThrottles",r:"C02 guide 4.2"},
+ {h:"Model invocation logging default?",v:"off: enable it, destination S3 and/or CloudWatch Logs",r:"C02 guide 4.3"},
+ {h:"Bedrock API key types?",v:"short-term (session, up to 12 h) and long-term (set an expiry); IAM roles preferred for production",r:"C02 guide 4.3"}
+]
+};
+</script>
+
+<script id="core">
+/* Pure logic (no DOM): Leitner spacing and interleaved session building. Tested headless. */
+const Core = (() => {
+  const INT = [0, 0, 1, 3, 7, 16]; // days until next review, indexed by box 1–5
+  const pad = n => String(n).padStart(2, '0');
+  const toDay = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const addDays = (ds, n) => { const [y, m, d] = ds.split('-').map(Number); return toDay(new Date(y, m - 1, d + n)); };
+  const fresh = () => ({v: 1, cards: {}, days: {}, drill: {}, mech: {}});
+  function grade(state, id, right, today) {
+    const c = state.cards[id] || {box: 1, seen: 0, right: 0, wrong: 0};
+    c.box = right ? Math.min(5, c.box + 1) : 1;
+    c.due = addDays(today, INT[c.box]);
+    c.seen++; if (right) c.right++; else c.wrong++;
+    c.last = today;
+    state.cards[id] = c;
+    state.days[today] = (state.days[today] || 0) + 1;
+    return c;
+  }
+  const isDue = (c, today) => !!(c && c.seen && c.due <= today);
+  const isNew = c => !(c && c.seen);
+  function shuffle(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const runBreaks = (out, room) => { const n = out.length; return n >= 2 && out[n - 1].room === room && out[n - 2].room === room; };
+  // Order a pool so no room appears 3 times in a row; due cards stay ahead of new cards; big rooms are spread out first.
+  function interleave(pool) {
+    const rest = pool.slice(), out = [];
+    while (rest.length) {
+      const cnt = {}; rest.forEach(c => cnt[c.room] = (cnt[c.room] || 0) + 1);
+      const last = out.length ? out[out.length - 1].room : null, last2 = out.length > 1 ? out[out.length - 2].room : null;
+      let best = -1, bs = -Infinity;
+      rest.forEach((c, i) => {
+        if (runBreaks(out, c.room)) return;
+        const s = (c.due ? 1000 : 0) + (c.room !== last ? 50 : 0) + (c.room !== last2 ? 25 : 0) + cnt[c.room] * 2 - i * 0.01;
+        if (s > bs) { bs = s; best = i; }
+      });
+      if (best < 0) best = 0;
+      out.push(rest.splice(best, 1)[0]);
+    }
+    return out;
+  }
+  // Session: due cards first (oldest due, lowest box), then new cards, capped at n, then interleaved.
+  function buildSession(state, cards, today, n = 20, rnd = Math.random) {
+    const due = cards.filter(c => isDue(state.cards[c.id], today))
+      .sort((a, b) => (state.cards[a.id].due < state.cards[b.id].due ? -1 : state.cards[a.id].due > state.cards[b.id].due ? 1 : state.cards[a.id].box - state.cards[b.id].box));
+    const nw = shuffle(cards.filter(c => isNew(state.cards[c.id])), rnd);
+    const pool = due.map(c => ({id: c.id, room: c.room, due: true})).concat(nw.map(c => ({id: c.id, room: c.room, due: false}))).slice(0, n);
+    return interleave(pool);
+  }
+  // Insert a card back into a queue at or after `from` without making a 3-in-a-row run.
+  function insertSafe(queue, item, from) {
+    for (let p = Math.min(from, queue.length); p <= queue.length; p++) {
+      const t = queue.slice(0, p).concat([item], queue.slice(p));
+      let ok = true; for (let i = 2; i < t.length; i++) if (t[i].room === t[i - 1].room && t[i].room === t[i - 2].room) { ok = false; break; }
+      if (ok) { queue.splice(p, 0, item); return p; }
+    }
+    queue.push(item); return queue.length - 1;
+  }
+  const counts = (state, cards, today) => ({due: cards.filter(c => isDue(state.cards[c.id], today)).length, nw: cards.filter(c => isNew(state.cards[c.id])).length});
+  function nextDue(state, cards, today) { let m = null; cards.forEach(c => { const s = state.cards[c.id]; if (s && s.seen && s.due > today && (!m || s.due < m)) m = s.due; }); return m; }
+  return {INT, toDay, addDays, fresh, grade, isDue, isNew, shuffle, interleave, buildSession, insertSafe, counts, nextDue};
+})();
+</script>
+
+<script id="ui">
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = mq.matches; mq.addEventListener('change', e => { RM = e.matches; });
+const KEY = 'mla-palace-gap-v1';
+const ROOM = Object.fromEntries(D.rooms.map(r => [r.id, r]));
+const ANC = Object.fromEntries(D.anchors.map(a => [a.id, a]));
+const CARDS = D.cards, CI = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const today = () => window.__today || Core.toDay(Date.now());
+let S = load();
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return Object.assign(Core.fresh(), s); } catch (e) {} return Core.fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const icon = (d, sz = 24) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ancSVG = (id, label) => { const a = ANC[id], r = ROOM[a.room]; return `<svg class="ag" viewBox="0 0 64 64" role="img" aria-label="${esc(label || a.name)}" style="--rc:${r.c};--rf:${r.fg}">${a.svg}</svg>`; };
+const refTxt = c => c.refs.join(', ');
+const roomStyle = r => `--rc:${r.c};--rf:${r.fg}`;
+
+/* ---------- room stats ---------- */
+function roomStat(rid) {
+  const cs = CARDS.filter(c => c.room === rid), total = cs.length;
+  let seen = 0, mast = 0; cs.forEach(c => { const s = S.cards[c.id]; if (s && s.seen) { seen++; if (s.box >= 4) mast++; } });
+  const state = !seen ? 'new' : mast / total >= .8 ? 'mastered' : 'learning';
+  return {total, seen, mast, state, label: state === 'new' ? 'New' : state === 'mastered' ? `Mastered, ${mast} of ${total} in box 4–5` : `Learning, ${mast} of ${total} mastered, ${seen} seen`};
+}
+const POS = {1:[1,1],2:[1,2],3:[1,3],4:[1,4],5:[2,4],6:[2,3],7:[2,2],8:[2,1],9:[3,1],10:[3,2],11:[3,3]};
+function renderPlan() {
+  $('#plan').innerHTML = `<svg class="path" viewBox="0 0 4 3" preserveAspectRatio="none" aria-hidden="true"><polyline points=".5,.5 3.5,.5 3.5,1.5 .5,1.5 .5,2.5 3.5,2.5"/></svg>` +
+    D.rooms.map(r => { const m = roomStat(r.id); return `<button class="tile" type="button" data-room="${r.id}" data-m="${m.state}" style="grid-area:${POS[r.n][0]}/${POS[r.n][1]};${roomStyle(r)}" aria-label="Room ${r.n}, ${esc(r.name)}: ${esc(r.topic)}. ${m.label}. Walk this room."><span class="ti">${icon(r.icon)}</span><span class="tname"><b>${r.n}</b>${r.short}</span><span class="tm">${m.mast}/${m.total} mastered</span></button>`; }).join('') +
+    `<div class="tile gate" style="grid-area:3/4" aria-hidden="true">Exam hall →</div>`;
+}
+$('#plan').addEventListener('click', e => { const t = e.target.closest('.tile[data-room]'); if (!t) return; walkI = ROOM[t.dataset.room].n - 1; showTab('walk'); renderWalk(true); $('#p-walk').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); });
+
+function renderToday() {
+  const c = Core.counts(S, CARDS, today());
+  const avail = Math.min(20, c.due + c.nw);
+  $('#dueline').innerHTML = `<span><b>${c.due}</b>due</span><span><b>${c.nw}</b>new</span>`;
+  const b = $('#bStart');
+  if (sess && sess.active) { b.textContent = 'Resume session'; b.disabled = false; $('#todayNote').textContent = `Card ${sess.i + 1} of ${sess.q.length} in progress.`; return; }
+  b.disabled = !avail; b.textContent = avail ? `Start session (${avail} cards)` : 'All caught up';
+  const nd = Core.nextDue(S, CARDS, today());
+  $('#todayNote').textContent = avail ? 'Due cards come first, then new ones. Rooms are mixed: never 3 in a row from one room.' : `All caught up – next cards due ${nd ? (nd === Core.addDays(today(), 1) ? 'tomorrow' : nd) : 'later'}.`;
+}
+function refreshAll() { renderPlan(); renderToday(); if (!$('#p-prog').hidden) renderProg(); }
+
+/* ---------- tabs ---------- */
+const TABS = ['session', 'walk', 'drill', 'mech', 'nums', 'prog'];
+function showTab(id) {
+  TABS.forEach(t => { const on = t === id; $('#t-' + t).setAttribute('aria-selected', on); $('#t-' + t).tabIndex = on ? 0 : -1; $('#p-' + t).hidden = !on; });
+  if (id === 'prog') renderProg();
+  if (id === 'walk') renderWalk(false);
+  if (id !== 'mech') stopMech();
+}
+$('#tablist').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.id.slice(2)); });
+$('#tablist').addEventListener('keydown', e => {
+  const i = TABS.findIndex(t => $('#t-' + t).getAttribute('aria-selected') === 'true');
+  let j = null; if (e.key === 'ArrowRight') j = (i + 1) % TABS.length; else if (e.key === 'ArrowLeft') j = (i + TABS.length - 1) % TABS.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = TABS.length - 1;
+  if (j !== null) { e.preventDefault(); showTab(TABS[j]); $('#t-' + TABS[j]).focus(); }
+});
+
+/* ---------- session ---------- */
+let sess = null; // {active, q:[{id,room,due}], i, results:[], requeued:Set, mode}
+let cs = null;   // current card state
+let mode = 'choose';
+function seeded(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const tagsOf = c => c.x || [];
+const equiv = (c, o) => tagsOf(c).some(t => tagsOf(o).includes(t));
+// 4 options: the pick, the trap, and 2 picks from other rows in the same room (other rooms only if the room has too few non-equivalent rows).
+function optionsFor(card, seed) {
+  const rnd = seeded(seed);
+  const ok = o => o.id !== card.id && o.pick !== card.pick && o.pick !== card.not && !equiv(card, o);
+  let others = Core.shuffle(CARDS.filter(o => o.room === card.room && ok(o)), rnd).slice(0, 2);
+  if (others.length < 2) others = others.concat(Core.shuffle(CARDS.filter(o => o.room !== card.room && ok(o) && !others.includes(o)), rnd).slice(0, 2 - others.length));
+  return Core.shuffle([{t: card.pick, k: 'pick'}, {t: card.not, k: 'trap'}, ...others.map(o => ({t: o.pick, k: 'other', from: o.id}))], rnd);
+}
+function startSession() {
+  if (sess && sess.active) { renderCard(); return; }
+  const q = Core.buildSession(S, CARDS, today(), 20);
+  if (!q.length) { renderSessIdle(); return; }
+  sess = {active: true, q, i: 0, results: [], requeued: new Set()};
+  newCardState(); renderCard(); renderToday();
+}
+function newCardState() { const item = sess.q[sess.i]; cs = {id: item.id, opts: optionsFor(CI[item.id], (sess.i + 1) * 7919 + item.id.length * 131 + Date.now() % 997), picked: null, typed: '', locked: false, conf: null, revealed: false, graded: false, right: null, whyOpen: false}; }
+$('#bStart').addEventListener('click', () => { showTab('session'); startSession(); $('#p-session').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); });
+
+function renderSessIdle(summary) {
+  const c = Core.counts(S, CARDS, today()), avail = Math.min(20, c.due + c.nw), nd = Core.nextDue(S, CARDS, today());
+  let h = '';
+  if (summary) {
+    const r = summary.filter(x => x.right).length, sw = summary.filter(x => !x.right && x.conf === 'sure').length, up = summary.filter(x => x.right).length;
+    h += `<h3>Session complete</h3><div class="sumgrid"><div><b>${r}/${summary.length}</b>right first time</div><div><b>${sw}</b>sure but wrong</div><div><b>${up}</b>moved up a box</div></div>`;
+  }
+  if (avail) h += `${summary ? '' : '<h3>Ready when you are</h3>'}<p>${c.due} due and ${c.nw} new. A session is up to 20 cards.</p><button class="btn main" id="bAgain" type="button">${summary ? 'Another session' : 'Start session'} (${avail})</button>`;
+  else h += `<h3>${summary ? 'And that clears today' : 'All caught up'}</h3><p>All caught up – next cards due ${nd ? (nd === Core.addDays(today(), 1) ? 'tomorrow' : esc(nd)) : 'later'}.</p><p class="chose">Meanwhile, walk the palace or run a contrast drill.</p>`;
+  if (!summary) h += `<p class="chose">Keys: <kbd>1</kbd>–<kbd>4</kbd> choose · <kbd>S</kbd>/<kbd>U</kbd> sure or unsure · <kbd>Space</kbd> reveal · <kbd>→</kbd> next.</p>`;
+  $('#sess').innerHTML = `<div class="empty">${h}</div>`;
+  const b = $('#bAgain'); if (b) b.addEventListener('click', startSession);
+}
+
+function renderCard() {
+  const card = CI[cs.id], r = ROOM[card.room], st = S.cards[card.id];
+  const boxLbl = st && st.seen ? `Box ${st.box}` : 'New card';
+  const optHTML = cs.opts.map((o, i) => {
+    let cls = '', tag = '';
+    if (cs.revealed) { if (o.k === 'pick') { cls = ' is-pick'; tag = '<span class="tag">✓ pick</span>'; } else if (o.k === 'trap') { cls = ' is-trap'; tag = '<span class="tag">trap</span>'; } if (cs.picked === i && o.k !== 'pick') cls += ' is-wrong'; }
+    return `<li><button class="opt${cls}" type="button" data-i="${i}" aria-pressed="${cs.picked === i}" ${cs.revealed ? 'disabled' : ''}><kbd>${i + 1}</kbd><span class="t">${esc(o.t)}</span>${tag}<svg class="crackline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0L52 12l7 6-9 9 5 13"/></svg></button></li>`;
+  }).join('');
+  const typeHTML = `<form class="typef" id="typef"><label>Your answer (a few words)<input id="typed" autocomplete="off" value="${esc(cs.typed)}" ${cs.locked ? 'disabled' : ''}></label><button class="btn" type="submit" ${cs.locked ? 'disabled' : ''}>Lock in</button></form>`;
+  const answered = mode === 'choose' ? cs.picked !== null : cs.locked;
+  $('#sess').innerHTML = `<article class="scard" style="${roomStyle(r)}" aria-labelledby="cueH">
+   <div class="shead"><span class="rbadge">${icon(r.icon, 22)}Room ${r.n} · ${esc(r.name)}</span><span class="sprog">Card ${sess.i + 1} of ${sess.q.length} · ${boxLbl}</span></div>
+   <div class="sbody">
+    <p class="cue" id="cueH"><small>The stem says…</small>${esc(card.cue)}</p>
+    ${cs.revealed ? '' : `<div class="modes" role="group" aria-label="Answer mode"><button class="btn" type="button" data-mode="choose" aria-pressed="${mode === 'choose'}">Choose from 4</button><button class="btn" type="button" data-mode="type" aria-pressed="${mode === 'type'}">Type it</button></div>`}
+    ${mode === 'choose' ? `<ol class="opts" aria-label="Options">${optHTML}</ol>` : typeHTML}
+    ${cs.revealed ? '' : `<div class="conf" role="group" aria-label="How sure are you?"><span class="lbl">How sure?</span><button class="btn" type="button" data-conf="sure" aria-pressed="${cs.conf === 'sure'}" ${answered ? '' : 'disabled'}><kbd>S</kbd>Sure</button><button class="btn" type="button" data-conf="unsure" aria-pressed="${cs.conf === 'unsure'}" ${answered ? '' : 'disabled'}><kbd>U</kbd>Unsure</button></div>
+    <div class="actions"><button class="btn main" type="button" id="bReveal" ${answered && cs.conf ? '' : 'disabled'}><kbd>Space</kbd>Reveal</button><span class="chose" aria-live="polite">${!answered ? (mode === 'choose' ? 'Pick an option first.' : 'Type your answer and lock it in.') : !cs.conf ? 'Now say how sure you are.' : 'Ready to reveal.'}</span></div>`}
+    <div id="backSlot" aria-live="polite">${cs.revealed ? backHTML() : ''}</div>
+   </div></article>`;
+  if (mode === 'type' && !cs.locked) { const inp = $('#typed'); inp.addEventListener('input', () => { cs.typed = inp.value; }); }
+}
+function backHTML() {
+  const card = CI[cs.id], a = ANC[card.a];
+  let h = '<div class="back">';
+  if (mode === 'type' && !cs.graded) {
+    h += `<p class="yours">Your answer: <q>${esc(cs.typed || '(blank)')}</q></p>${pickBlock(card, a, false)}<div class="selfg" role="group" aria-label="Mark yourself"><span class="lbl">Did you have it?</span><button class="btn" type="button" data-self="1"><kbd>1</kbd>I had it</button><button class="btn" type="button" data-self="0"><kbd>2</kbd>I missed it</button></div></div>`;
+    return h;
+  }
+  const sureWrong = !cs.right && cs.conf === 'sure', sureRight = cs.right && cs.conf === 'sure';
+  // FEEDBACK (b): verdict appears only after the learner committed; sure+right gets a quick quiet confirm
+  h += `<p class="verdict ${cs.right ? 'ok' : 'no'}${sureRight ? ' quiet-ok' : ''}"><span class="mk" aria-hidden="true">${cs.right ? '✓' : '✗'}</span>${cs.right ? (cs.conf === 'sure' ? 'Right, and you knew it.' : 'Right. Next time, trust it.') : (sureWrong ? 'Sure, but it was the trap. This is the one worth fixing.' : 'Not this time.')}</p>`;
+  h += pickBlock(card, a, sureWrong);
+  if (card.kn) h += `<div class="knote"><span class="lv">⚠ ${{doubt: 'Key may be wrong', expl: 'Answer stands, explanation off', nuance: 'Defensible, know the caveat'}[card.kn.lvl]}.</span> ${esc(card.kn.t)}${card.kn.src.length ? ' Source: ' + card.kn.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.' : ''}</div>`;
+  if (mode === 'choose' && cs.picked !== null && cs.opts[cs.picked].k === 'other') { const o = CI[cs.opts[cs.picked].from]; h += `<p class="chose">You chose “${esc(o.pick)}”. That's the answer to: <i>${esc(o.cue)}</i>.</p>`; }
+  h += `<div class="actions"><button class="btn" type="button" id="bWhy" aria-expanded="${cs.whyOpen}" aria-controls="whyBox">Why not the trap?</button><button class="btn main" type="button" id="bNext"><kbd>→</kbd>${sess.i + 1 < sess.q.length ? 'Next card' : 'Finish session'}</button></div>`;
+  h += `<div class="why${cs.whyOpen && !RM ? ' fade-up' : ''}" id="whyBox" ${cs.whyOpen ? '' : 'hidden'}><b>✗ ${esc(card.not)}</b>: ${card.f ? `red flag ${card.f}, ${esc(D.flags[card.f].toLowerCase())}: ` : ''}${esc(card.w)}</div>`;
+  return h + '</div>';
+}
+function pickBlock(card, a, sureWrong) {
+  // FEEDBACK (b): on sure+wrong the trap line cracks and the correct anchor object slides in
+  return `<div class="answer"><div class="anc${sureWrong ? ' slide-in' : ''}">${ancSVG(a.id)}<b>${esc(a.name)}</b></div><div><p class="lbl">Pick</p><p class="pick">${esc(card.pick)}</p><p class="trapline${sureWrong && mode === 'type' ? ' cracked' : ''}"><span class="lbl" style="color:var(--red)">Trap</span> <s>${esc(card.not)}</s><svg class="crackline" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0L52 12l7 6-9 9 5 13"/></svg></p><p class="hook"><b>${esc(a.svc)}:</b> ${esc(a.hook)}</p><p class="refs">${esc(refTxt(card))}</p></div></div>`;
+}
+function choose(i) { if (cs.revealed || mode !== 'choose') return; cs.picked = i; renderCard(); }
+function setConf(c) { if (cs.revealed) return; const answered = mode === 'choose' ? cs.picked !== null : cs.locked; if (!answered) return; cs.conf = c; renderCard(); }
+function reveal() {
+  const answered = mode === 'choose' ? cs.picked !== null : cs.locked;
+  if (cs.revealed || !answered || !cs.conf) return;
+  cs.revealed = true;
+  if (mode === 'choose') grade(cs.opts[cs.picked].k === 'pick'); else renderCard();
+}
+function grade(right) {
+  cs.right = right; cs.graded = true; cs.whyOpen = !right;
+  Core.grade(S, cs.id, right, today()); save();
+  if (!sess.results.some(x => x.id === cs.id)) sess.results.push({id: cs.id, right, conf: cs.conf});
+  if (!right && !sess.requeued.has(cs.id)) { sess.requeued.add(cs.id); Core.insertSafe(sess.q, {id: cs.id, room: CI[cs.id].room, due: true}, sess.i + 4); }
+  renderCard();
+  if (!right && cs.conf === 'sure' && mode === 'choose') { const b = $(`.opt[data-i="${cs.picked}"]`); if (b) b.classList.add('cracked'); }
+  refreshAll();
+  const nb = $('#bNext'); if (nb) nb.focus({preventScroll: true});
+}
+function next() {
+  if (!cs || !cs.graded) return;
+  sess.i++;
+  if (sess.i >= sess.q.length) { const res = sess.results; sess = null; cs = null; renderSessIdle(res); renderToday(); return; }
+  newCardState(); renderCard(); renderToday();
+  $('#sess').scrollIntoView({behavior: 'auto', block: 'nearest'});
+}
+$('#sess').addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (o && !o.disabled) return choose(+o.dataset.i);
+  const m = e.target.closest('[data-mode]'); if (m && !cs.revealed) { mode = m.dataset.mode; renderCard(); if (mode === 'type') $('#typed')?.focus(); return; }
+  const c = e.target.closest('[data-conf]'); if (c) return setConf(c.dataset.conf);
+  if (e.target.closest('#bReveal')) return reveal();
+  const sg = e.target.closest('[data-self]'); if (sg) return grade(sg.dataset.self === '1');
+  if (e.target.closest('#bWhy')) { cs.whyOpen = !cs.whyOpen; const w = $('#whyBox'); w.hidden = !cs.whyOpen; e.target.closest('#bWhy').setAttribute('aria-expanded', cs.whyOpen); return; }
+  if (e.target.closest('#bNext')) return next();
+});
+$('#sess').addEventListener('submit', e => { if (e.target.id !== 'typef') return; e.preventDefault(); const v = $('#typed').value.trim(); if (!v) { $('#typed').focus(); return; } cs.typed = v; cs.locked = true; renderCard(); $('[data-conf="sure"]')?.focus(); });
+document.addEventListener('keydown', e => {
+  if ($('#p-session').hidden || !sess || !cs || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT')) return;
+  const k = e.key.toLowerCase();
+  if (!cs.revealed && mode === 'choose' && ['1', '2', '3', '4'].includes(k)) { e.preventDefault(); choose(+k - 1); }
+  else if (!cs.revealed && (k === 's' || k === 'u')) { e.preventDefault(); setConf(k === 's' ? 'sure' : 'unsure'); }
+  else if (k === ' ' && !cs.revealed) { e.preventDefault(); reveal(); }
+  else if (cs.revealed && !cs.graded && mode === 'type' && (k === '1' || k === '2')) { e.preventDefault(); grade(k === '1'); }
+  else if (k === 'arrowright' && cs.graded) { e.preventDefault(); next(); }
+});
+
+/* ---------- palace walk ---------- */
+let walkI = 0;
+function renderWalk(moved) {
+  const r = D.rooms[walkI], anchors = D.anchors.filter(a => a.room === r.id);
+  const top = r.top.map(id => CI[id]);
+  const col = POS[r.n][1] - 1, row = POS[r.n][0] - 1;
+  const old = $('#walk .marker');
+  $('#walk').innerHTML = `<div class="walk"><div><div class="mini" aria-label="Route: room ${r.n} of 11">${D.rooms.map(x => `<button type="button" data-w="${x.n - 1}" style="grid-area:${POS[x.n][0]}/${POS[x.n][1]};${roomStyle(x)}" aria-label="Room ${x.n}, ${esc(x.name)}" ${x.n === r.n ? 'aria-current="true"' : ''}>${x.n}</button>`).join('')}<span class="marker" aria-hidden="true"></span></div><p class="chose" style="margin-top:8px">Room ${r.n} of 11 on the route.</p></div>
+   <div class="wroom" style="${roomStyle(r)}">
+    <div class="whead"><span class="ti">${icon(r.icon, 30)}</span><div><h3>${r.n}. ${esc(r.name)}</h3><p>${esc(r.topic)} · ${CARDS.filter(c => c.room === r.id).length} cards</p></div></div>
+    <div class="anchors">${anchors.map(a => `<div class="atile">${ancSVG(a.id)}<div><b>${esc(a.name)}</b><span>${esc(a.svc)}. ${esc(a.hook)}</span></div></div>`).join('')}</div>
+    <div class="recall"><label for="recallT"><b>From memory:</b> which three stem cues lead to this room?</label><textarea id="recallT" placeholder="e.g. a few words per cue"></textarea>
+     <button class="btn" type="button" id="bTop3" aria-expanded="false" aria-controls="top3">Show the top 3</button>
+     <ol class="top3" id="top3" hidden>${top.map(c => `<li>${esc(c.cue)} → <b>${esc(c.pick)}</b></li>`).join('')}</ol></div>
+    <div class="wnav"><button class="btn" type="button" data-step="-1" ${walkI === 0 ? 'disabled' : ''}>← Room ${r.n - 1 || ''}</button><button class="btn main" type="button" data-step="1">${walkI < 10 ? `Room ${r.n + 1} →` : 'Back to the entrance'}</button></div>
+   </div></div>`;
+  const mk = $('#walk .marker');
+  const tf = `translate(calc(${col} * (100% + 6px)), calc(${row} * (100% + 6px)))`;
+  // CUE (a): the "you are here" marker walks from the previous room to this one along the fixed floor plan
+  if (old && moved && !RM) { mk.style.transition = 'none'; mk.style.transform = old.style.transform; mk.offsetWidth; mk.style.transition = ''; }
+  mk.style.transform = tf;
+  $$('.tile[data-room]').forEach(t => t.setAttribute('aria-current', t.dataset.room === r.id));
+}
+$('#walk').addEventListener('click', e => {
+  const s = e.target.closest('[data-step]'); if (s) { walkI = (walkI + +s.dataset.step + 11) % 11; renderWalk(true); return; }
+  const w = e.target.closest('[data-w]'); if (w) { walkI = +w.dataset.w; renderWalk(true); return; }
+  const b = e.target.closest('#bTop3'); if (b) { const o = $('#top3'); o.hidden = !o.hidden; b.setAttribute('aria-expanded', !o.hidden); b.textContent = o.hidden ? 'Show the top 3' : 'Hide the top 3'; }
+});
+
+/* ---------- contrast drill ---------- */
+let pairI = 0, pq = null;
+function renderPairs() { $('#pairs').innerHTML = D.pairs.map((p, i) => `<button type="button" data-p="${i}" aria-current="${i === pairI}">${esc(p.a)} vs ${esc(p.b)}${S.drill[i] === 3 ? '<span class="ok" aria-label="all 3 right">✓</span>' : ''}</button>`).join(''); }
+function renderDrill() {
+  const p = D.pairs[pairI];
+  const [pre, post] = p.frame.split('{X}'); const [mid, end] = post.split('{D}');
+  pq = {k: 0, score: 0, answered: false};
+  $('#drill').innerHTML = `<div class="stage">
+   <div class="vs"><div class="side"><b>${esc(p.a)}</b><p>Pick it${esc(mid)}${esc(p.da)}${esc(end || '')}.</p></div><span class="vsx">vs</span><div class="side"><b>${esc(p.b)}</b><p>Pick it${esc(mid)}${esc(p.db)}${esc(end || '')}.</p></div></div>
+   <p class="morph" id="morph" data-side="a">${esc(pre)}<span class="swap"><span class="sa nm">${esc(p.a)}</span><span class="sb nm" aria-hidden="true">${esc(p.b)}</span></span>${esc(mid)}<span class="swap"><span class="sa"><mark>${esc(p.da)}</mark>${esc(end || '')}.</span><span class="sb" aria-hidden="true"><mark>${esc(p.db)}</mark>${esc(end || '')}.</span></span></p>
+   <div class="actions"><button class="btn" type="button" id="bMorph">Morph ⇄ <span id="morphTo">${esc(p.b)}</span></button><span class="chose">From ${esc(p.refs)}</span></div>
+   <div class="quiz" id="quiz"></div></div>`;
+  renderQ();
+}
+function renderQ() {
+  const p = D.pairs[pairI];
+  if (pq.k >= 3) {
+    S.drill[pairI] = Math.max(S.drill[pairI] || 0, pq.score); save(); renderPairs();
+    $('#quiz').innerHTML = `<p class="qc">${pq.score} of 3 right.</p><div class="row"><button class="btn" type="button" id="bRetry">Again</button><button class="btn main" type="button" id="bNextPair">Next pair →</button></div>`; return;
+  }
+  const [cue] = p.q[pq.k]; pq.answered = false;
+  $('#quiz').innerHTML = `<p class="lbl">Prompt ${pq.k + 1} of 3 · which one?</p><p class="qc">${esc(cue)}</p><div class="row"><button class="btn" type="button" data-s="a">${esc(p.a)}</button><button class="btn" type="button" data-s="b">${esc(p.b)}</button></div><p class="qfb" id="qfb" aria-live="polite"></p>`;
+}
+$('#pairs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; pairI = +b.dataset.p; renderPairs(); renderDrill(); });
+$('#drill').addEventListener('click', e => {
+  const p = D.pairs[pairI];
+  if (e.target.closest('#bMorph')) {
+    // CONTRAST (c): only the service name and the deciding words slide and swap; the rest of the sentence holds still
+    const m = $('#morph'), to = m.dataset.side === 'a' ? 'b' : 'a'; m.dataset.side = to;
+    $$('.sa', m).forEach(x => x.setAttribute('aria-hidden', to !== 'a')); $$('.sb', m).forEach(x => x.setAttribute('aria-hidden', to !== 'b'));
+    $('#morphTo').textContent = to === 'a' ? p.b : p.a; return;
+  }
+  const s = e.target.closest('[data-s]');
+  if (s && !pq.answered) {
+    pq.answered = true; const want = p.q[pq.k][1], ok = s.dataset.s === want;
+    if (ok) pq.score++;
+    // FEEDBACK (b): right/wrong colouring only after the learner commits
+    $$('#quiz [data-s]').forEach(b => { if (b.dataset.s === want) b.classList.add('right'); else if (b === s) b.classList.add('wrong'); b.disabled = true; });
+    $('#qfb').innerHTML = `${ok ? '<b style="color:var(--ok)">Right.</b>' : '<b style="color:var(--red)">It\'s ' + esc(want === 'a' ? p.a : p.b) + '.</b>'} ${esc(want === 'a' ? p.a : p.b)}: ${esc(want === 'a' ? p.da : p.db)}. <button class="btn" type="button" id="bQNext" style="margin-left:8px">Next →</button>`;
+    $('#bQNext').focus(); return;
+  }
+  if (e.target.closest('#bQNext')) { pq.k++; renderQ(); return; }
+  if (e.target.closest('#bRetry')) { renderDrill(); return; }
+  if (e.target.closest('#bNextPair')) { pairI = (pairI + 1) % D.pairs.length; renderPairs(); renderDrill(); }
+});
+
+/* ---------- mechanisms (MECHANISM (d): each shows how a service works; ≤6 s, pausable, replayable) ---------- */
+const T = (x, y = 0) => `translate(${x}px, ${y}px)`;
+const MECH = [
+ {id: 'guard', title: 'A request through Bedrock Guardrails', total: 5200,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="A prompt passes an input guardrail, reaches the model, and the answer passes an output guardrail">
+   ${[['User', 10], ['Input check', 120], ['Model', 240], ['Output check', 350]].map(([t, x], i) => `<rect x="${x}" y="120" width="${i === 2 ? 90 : 100}" height="60" rx="10" fill="${i === 1 || i === 3 ? '#0072B2' : 'none'}" stroke="currentColor" stroke-width="2"/><text x="${x + (i === 2 ? 45 : 50)}" y="156" font-size="14" font-weight="700" text-anchor="middle" style="${i === 1 || i === 3 ? 'fill:#fff' : ''}">${t}</text>`).join('')}
+   <circle id="g-p" cx="60" cy="100" r="10" fill="#E69F00" stroke="currentColor"/>
+   <circle id="g-bad" cx="60" cy="210" r="10" fill="var(--red)" stroke="currentColor"/>
+   <text id="g-block1" x="170" y="235" font-size="13" text-anchor="middle" font-weight="700" style="opacity:0;fill:var(--red)">blocked: prompt attack</text>
+   <text id="g-mask" x="400" y="76" font-size="13" text-anchor="middle" font-weight="700" style="opacity:0">PII masked · grounded ✓</text>
+   <text id="g-block2" x="400" y="235" font-size="13" text-anchor="middle" font-weight="700" style="opacity:0;fill:var(--red)">blocked: not grounded</text>
+   <circle id="g-bad2" cx="285" cy="210" r="10" fill="#E69F00" stroke="currentColor" style="opacity:0"/>
+   <text x="240" y="300" font-size="13" text-anchor="middle" fill="var(--muted)">ApplyGuardrail runs the same checks on any model's text</text></svg>`,
+  anim: [['#g-p', 'transform', [[0, T(0)], [300, T(0)], [1000, T(110)], [1400, T(110)], [2000, T(225)], [2400, T(225)], [3000, T(340)]]], ['#g-mask', 'opacity', [[0, 0], [3000, 0], [3200, 1]]],
+   ['#g-bad', 'transform', [[0, T(0)], [3300, T(0)], [3900, T(110)]]], ['#g-block1', 'opacity', [[0, 0], [3900, 0], [4100, 1]]],
+   ['#g-bad2', 'opacity', [[0, 0], [4100, 0], [4200, 1]]], ['#g-bad2', 'transform', [[0, T(0)], [4200, T(0)], [4800, T(115)]]], ['#g-block2', 'opacity', [[0, 0], [4800, 0], [5000, 1]]]],
+  caps: [[0, 'A prompt first meets the input check: content filters, prompt-attack filter, denied topics, word filters, PII.'], [1400, 'Only a clean prompt reaches the model.'], [2400, 'The answer meets the output check: PII masking and, for RAG, contextual grounding against the sources.'], [3300, 'An injected instruction is stopped at the door, before any tokens are spent on the model.'], [4200, 'An answer that is not supported by the retrieved text is blocked on the way out.']],
+  q: {q: 'RAG answers sometimes contain facts that are not in the documents. Which guardrail feature helps?', o: ['Word filters', 'Contextual grounding check', 'Denied topics'], a: 1, why: 'Grounding compares the answer with the retrieved sources.'}},
+ {id: 'lanes', title: 'On-demand vs provisioned vs batch vs cross-region', total: 5000,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="Four lanes of Bedrock inference">
+   ${[50, 125, 200, 275].map((y, i) => `<text x="8" y="${y - 22}" font-size="14" font-weight="700">${['On-demand', 'Provisioned Throughput', 'Batch inference', 'Cross-region inference'][i]}</text><line x1="10" y1="${y}" x2="420" y2="${y}" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/><text x="470" y="${y + 5}" font-size="12" text-anchor="end" fill="var(--muted)">${['per token', 'per model unit-hour', '≈ 50% off', 'no extra charge'][i]}</text>`).join('')}
+   <rect id="l1" x="10" y="40" width="20" height="20" rx="3" fill="#CC79A7" stroke="currentColor"/>
+   <rect x="10" y="112" width="410" height="26" rx="5" fill="#CC79A7" opacity=".25"/><rect id="l2" x="10" y="115" width="20" height="20" rx="3" fill="#CC79A7" stroke="currentColor"/>
+   <g id="l3">${[0, 1, 2, 3, 4].map(k => `<rect x="${10 + k * 12}" y="${190 - k % 2 * 4}" width="10" height="18" fill="#999933" stroke="currentColor"/>`).join('')}</g>
+   <rect id="l4" x="10" y="265" width="20" height="20" rx="3" fill="#CC79A7" stroke="currentColor"/>
+   <text id="l4t" x="300" y="300" font-size="12" text-anchor="middle" style="opacity:0">busy here → served from another Region</text></svg>`,
+  anim: [['#l1', 'transform', [[0, T(0)], [200, T(0)], [900, T(390)]]], ['#l2', 'transform', [[0, T(0)], [1000, T(0)], [1500, T(390)]]],
+   ['#l3', 'transform', [[0, T(0)], [1700, T(0)], [3300, T(340)]]], ['#l4', 'transform', [[0, T(0)], [3400, T(0)], [3800, T(180, 0)], [4100, T(220, -20)], [4500, T(390, 0)]]], ['#l4t', 'opacity', [[0, 0], [3800, 0], [4000, 1]]]],
+  caps: [[0, 'On-demand: pay per input and output token, shared capacity, can be throttled at peaks.'], [1000, 'Provisioned Throughput: your own reserved lane in model units; most customized models are served this way.'], [1700, 'Batch inference: drop a JSONL file in S3, results come back later at about half the price.'], [3400, 'Cross-region inference: when one Region is busy, the inference profile routes the request to another.']],
+  q: {q: 'Classify 2 million support tickets by tomorrow morning at the lowest cost.', o: ['On-demand in a loop', 'Batch inference', 'Provisioned Throughput'], a: 1, why: 'Offline + large + cheapest = batch.'}},
+ {id: 'agent', title: 'An agent run: plan, tool, memory, trace', total: 5200,
+  svg: `<svg viewBox="0 0 480 330" role="img" aria-label="An agent receives a request, calls a tool through a gateway, stores memory and emits a trace">
+   <rect x="180" y="120" width="120" height="70" rx="12" fill="#009E73" stroke="currentColor"/><text x="240" y="160" font-size="15" font-weight="700" text-anchor="middle" style="fill:#fff">Agent</text>
+   <rect x="10" y="135" width="90" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="55" y="160" font-size="13" text-anchor="middle">User</text>
+   <rect x="340" y="40" width="130" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="65" font-size="13" text-anchor="middle">Gateway (MCP)</text>
+   <rect x="340" y="230" width="130" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="255" font-size="13" text-anchor="middle">Other agent (A2A)</text>
+   <rect x="180" y="250" width="120" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="240" y="275" font-size="13" text-anchor="middle">Memory</text>
+   <circle id="a-q" cx="100" cy="155" r="8" fill="#E69F00" stroke="currentColor"/>
+   <circle id="a-t" cx="300" cy="130" r="8" fill="#E69F00" stroke="currentColor" style="opacity:0"/>
+   <circle id="a-m" cx="240" cy="190" r="8" fill="#E69F00" stroke="currentColor" style="opacity:0"/>
+   <circle id="a-x" cx="300" cy="180" r="8" fill="#E69F00" stroke="currentColor" style="opacity:0"/>
+   <text id="a-tr" x="240" y="30" font-size="13" text-anchor="middle" font-weight="700" style="opacity:0">trace: plan → tool 340 ms → error → retry ✓</text></svg>`,
+  anim: [['#a-q', 'transform', [[0, T(0)], [200, T(0)], [900, T(80)]]], ['#a-q', 'opacity', [[0, 1], [900, 1], [1000, 0]]],
+   ['#a-t', 'opacity', [[0, 0], [1000, 0], [1100, 1], [2000, 1], [2100, 0]]], ['#a-t', 'transform', [[0, T(0)], [1100, T(0)], [1800, T(55, -70)]]],
+   ['#a-m', 'opacity', [[0, 0], [2200, 0], [2300, 1]]], ['#a-m', 'transform', [[0, T(0)], [2300, T(0)], [2900, T(0, 60)]]],
+   ['#a-x', 'opacity', [[0, 0], [3100, 0], [3200, 1]]], ['#a-x', 'transform', [[0, T(0)], [3200, T(0)], [3900, T(55, 70)]]],
+   ['#a-tr', 'opacity', [[0, 0], [4300, 0], [4600, 1]]]],
+  caps: [[0, 'The request reaches the agent, hosted on AgentCore Runtime or as a Bedrock Agent.'], [1000, 'It calls a tool through MCP: AgentCore Gateway turns your APIs and Lambda functions into MCP tools.'], [2200, 'It saves what matters in Memory, so the next session remembers.'], [3100, 'It hands part of the job to another agent over A2A (or a supervisor agent delegates in Bedrock multi-agent collaboration).'], [4300, 'Every step is a span in the trace, so tool errors, retries and truncated streams show in AgentCore Observability.']],
+  q: {q: 'Expose an existing order-lookup REST API as a tool any agent can discover. Least effort?', o: ['A2A server', 'AgentCore Gateway as an MCP tool', 'Custom tool router in the prompt'], a: 1, why: 'Gateway converts APIs into MCP tools.'}}
+];
+
+let mechI = 0, M = null; // {anims, master, raf, playing}
+function renderMlist() { $('#mlist').innerHTML = MECH.map((m, i) => `<button type="button" data-m="${i}" aria-current="${i === mechI}">${esc(m.title)}${S.mech[m.id] ? ' ✓' : ''}</button>`).join(''); }
+function renderMech() {
+  stopMech(); const m = MECH[mechI];
+  $('#mech').innerHTML = `<div class="mech"><div><div class="mstage" id="mstage">${m.svg}</div>
+    <div class="mctrl"><button class="btn main" type="button" id="mPlay">▶ Play</button><button class="btn" type="button" id="mReplay">↺ Replay</button><span class="chose" id="mTime" aria-live="off"></span></div></div>
+   <div><ol class="caps" id="caps">${m.caps.map(c => `<li>${esc(c[1])}</li>`).join('')}</ol>
+    <div class="mcheck"><p class="lbl">Check</p><p style="font-weight:600">${esc(m.q.q)}</p><div class="quiz"><div class="row">${m.q.o.map((o, i) => `<button class="btn" type="button" data-mq="${i}">${esc(o)}</button>`).join('')}</div><p class="qfb" id="mqfb" aria-live="polite"></p></div></div></div></div>`;
+  if (RM) { finalState(m); $$('#caps li').forEach(li => li.classList.add('done')); $('#mPlay').disabled = true; $('#mTime').textContent = 'Reduced motion: final state shown; every step is listed.'; }
+}
+const kfs = (pts, prop, total) => { const k = pts.map(([t, v]) => ({[prop]: v, offset: Math.min(1, t / total), easing: 'ease-out'})); if (k[0].offset > 0) k.unshift({[prop]: pts[0][1], offset: 0}); if (k[k.length - 1].offset < 1) k.push({[prop]: pts[pts.length - 1][1], offset: 1}); return k; };
+function finalState(m) { const root = $('#mstage'); m.anim.forEach(([sel, prop, pts]) => { const el = $(sel, root); if (el) el.style[prop] = pts[pts.length - 1][1]; }); }
+function buildMech() {
+  const m = MECH[mechI], root = $('#mstage');
+  const anims = m.anim.map(([sel, prop, pts]) => { const el = $(sel, root); return el ? el.animate(kfs(pts, prop, m.total), {duration: m.total, fill: 'both'}) : null; }).filter(Boolean);
+  const master = root.animate([{opacity: 1}, {opacity: 1}], {duration: m.total});
+  M = {anims, master, playing: true};
+  master.onfinish = () => { $('#mPlay').textContent = '▶ Play'; M.playing = false; S.mech[m.id] = S.mech[m.id] || 1; save(); markCaps(m.total + 1); };
+  loop();
+}
+function markCaps(t) { const m = MECH[mechI]; let on = -1; m.caps.forEach((c, i) => { if (t >= c[0]) on = i; }); $$('#caps li').forEach((li, i) => { li.classList.toggle('on', i === on && t <= m.total); li.classList.toggle('done', i < on || t > m.total); }); }
+function loop() { if (!M) return; const t = M.master.currentTime || 0; markCaps(t); $('#mTime') && ($('#mTime').textContent = `${(t / 1000).toFixed(1)} s / ${(MECH[mechI].total / 1000).toFixed(1)} s`); if (M.playing) M.raf = requestAnimationFrame(loop); }
+function stopMech() { if (M) { cancelAnimationFrame(M.raf); M.anims.forEach(a => a.cancel()); M.master.cancel(); M = null; } }
+$('#mlist').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; mechI = +b.dataset.m; renderMlist(); renderMech(); });
+$('#mech').addEventListener('click', e => {
+  if (RM && (e.target.closest('#mPlay') || e.target.closest('#mReplay'))) { finalState(MECH[mechI]); return; }
+  if (e.target.closest('#mPlay')) {
+    if (!M) { buildMech(); e.target.closest('#mPlay').textContent = '❚❚ Pause'; return; }
+    if (M.playing) { M.anims.forEach(a => a.pause()); M.master.pause(); M.playing = false; e.target.closest('#mPlay').textContent = '▶ Play'; }
+    else { if (M.master.playState === 'finished') { stopMech(); buildMech(); } else { M.anims.forEach(a => a.play()); M.master.play(); M.playing = true; loop(); } e.target.closest('#mPlay').textContent = '❚❚ Pause'; }
+    return;
+  }
+  if (e.target.closest('#mReplay')) { stopMech(); buildMech(); $('#mPlay').textContent = '❚❚ Pause'; return; }
+  const q = e.target.closest('[data-mq]');
+  if (q && !q.disabled) {
+    const m = MECH[mechI], i = +q.dataset.mq, ok = i === m.q.a;
+    // FEEDBACK (b): marked only after the learner commits
+    $$('#mech [data-mq]').forEach(b => { if (+b.dataset.mq === m.q.a) b.classList.add('right'); else if (b === q) b.classList.add('wrong'); b.disabled = true; });
+    $('#mqfb').innerHTML = `${ok ? '<b style="color:var(--ok)">Right.</b>' : '<b style="color:var(--red)">Not quite.</b>'} ${esc(m.q.why)}`;
+    if (ok) { S.mech[m.id] = 2; save(); renderMlist(); }
+  }
+});
+
+/* ---------- numbers ---------- */
+function renderNums() {
+  $('#nums').innerHTML = D.nums.map((n, i) => `<div class="num"><h3>${esc(n.h)}</h3><p class="val" id="nv${i}" hidden>${esc(n.v)}</p><small>${esc(n.r)}</small><button class="btn" type="button" data-n="${i}" aria-expanded="false" aria-controls="nv${i}">Reveal</button></div>`).join('');
+}
+$('#nums').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const v = $('#nv' + b.dataset.n); v.hidden = !v.hidden; b.setAttribute('aria-expanded', !v.hidden); b.textContent = v.hidden ? 'Reveal' : 'Hide'; if (!v.hidden && !RM) { v.classList.remove('fade-up'); v.offsetWidth; v.classList.add('fade-up'); /* FEEDBACK (b): the value fades up only after the learner asks for it */ } });
+
+/* ---------- progress ---------- */
+let resetArm = 0;
+function renderProg() {
+  const t = today();
+  const rows = D.rooms.map(r => { const s = roomStat(r.id); const sp = Math.round(s.seen / s.total * 100), mp = Math.round(s.mast / s.total * 100);
+    return `<div class="rbar" style="${roomStyle(r)}"><span class="nm"><i></i>${r.n}. ${esc(r.name)}</span><span class="track" role="img" aria-label="${s.seen} of ${s.total} seen, ${s.mast} mastered"><span class="seen" data-s="${sp / 100}" style="transform:scaleX(0)"></span><span class="mast" data-s="${mp / 100}" style="transform:scaleX(0)"></span></span><span class="pc">${mp}%</span></div>`; }).join('');
+  const box = [0, 0, 0, 0, 0, 0]; CARDS.forEach(c => { const s = S.cards[c.id]; box[s && s.seen ? s.box : 0]++; });
+  const mx = Math.max(1, ...box);
+  const days = []; for (let i = 13; i >= 0; i--) days.push(Core.addDays(t, -i));
+  let streak = 0; for (let i = days.length - 1; i >= 0; i--) { if (S.days[days[i]]) streak++; else if (i === days.length - 1) continue; else break; }
+  const lvl = n => !n ? 0 : n < 10 ? 1 : n < 25 ? 2 : 3;
+  $('#prog').innerHTML = `<div class="pgrid"><div class="pcard"><h3>Mastery by room</h3><p class="chose">Amber = seen · indigo = mastered (box 4–5)</p>${rows}</div>
+   <div style="display:grid;gap:20px"><div class="pcard"><h3>Leitner boxes</h3><p class="chose">Intervals: box 1 today · 2 → 1 day · 3 → 3 days · 4 → 7 days · 5 → 16 days. Right moves up one box; wrong goes back to box 1.</p>
+    <div class="boxes">${box.map((n, i) => `<div><b>${n}</b><span class="bar${i ? '' : ' n'}" data-s="${Math.max(.03, n / mx)}" data-y="1" style="transform:scaleY(0)"></span><span>${i ? 'Box ' + i : 'New'}</span></div>`).join('')}</div></div>
+    <div class="pcard"><h3>Last 14 days</h3><p class="streak"><b>${streak}</b> day streak</p><div class="cal">${days.map(d => `<div data-l="${lvl(S.days[d])}" class="${d === t ? 'td' : ''}" aria-label="${d}: ${S.days[d] || 0} reviews"><span>${+d.slice(8)}<b>${S.days[d] || '·'}</b></span></div>`).join('')}</div></div>
+    <div class="pcard"><h3>Reset</h3><p class="chose">Clears every box, the calendar and drill scores for this palace.</p><button class="btn" type="button" id="bReset">Reset progress</button></div></div></div>`;
+  // PROGRESS (e): bars grow from zero to the learner's current mastery (transform only; instant under reduced motion)
+  const grow = () => $$('#prog [data-s]').forEach(b => { b.style.transform = (b.dataset.y ? 'scaleY(' : 'scaleX(') + b.dataset.s + ')'; });
+  if (RM) grow(); else requestAnimationFrame(() => requestAnimationFrame(grow));
+}
+$('#prog').addEventListener('click', e => {
+  const b = e.target.closest('#bReset'); if (!b) return;
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); b.textContent = 'Tap again to reset everything'; b.classList.add('main'); setTimeout(() => { if (b.isConnected) { b.textContent = 'Reset progress'; b.classList.remove('main'); } }, 4000); return; }
+  resetArm = 0; S = Core.fresh(); save(); sess = null; cs = null; renderSessIdle(); renderPairs(); renderMlist(); refreshAll(); renderProg();
+});
+
+/* ---------- boot ---------- */
+renderPlan(); renderToday(); renderSessIdle(); renderPairs(); renderDrill(); renderMlist(); renderMech(); renderNums();
+window.__palace = {S: () => S, Core, D};
+}
+</script>
+</body>
+</html>
