@@ -387,11 +387,12 @@ function rooms(){var b=[].slice.call(document.querySelectorAll('button[aria-labe
 function build(){var out=[];
  tabs.forEach(function(t,i){out.push({g:'Sections',n:String(i+1),label:t.textContent.trim(),sub:t===sel()?'you are here':'',cur:t===sel(),go:function(){t.click();t.focus({preventScroll:true})}})});
  rooms().forEach(function(r){out.push({g:'Rooms (opens the palace walk)',n:r.n,label:r.name,sub:r.topic,go:function(){r.el.click();setTimeout(toPanel,60)}})});
+ try{(window.PNAV_EXTRA?window.PNAV_EXTRA():[]).forEach(function(x){out.push(x)})}catch(e){}
  out.push({g:'This page',n:'↑',label:'Top of page',sub:CFG.topSub||'today\'s session and floor plan',go:function(){scrollTo({top:0,behavior:R?'auto':'smooth'})}});
  CFG.palaces.forEach(function(p){if(p.k===CFG.me)return;out.push({g:'Other palaces',n:p.tag||'•',label:p.name,sub:p.topic,href:p.url})});
  return out}
 function norm(s){return (s||'').toLowerCase()}
-function render(){var s=norm(q.value).trim(),all=build();items=all.filter(function(it){return !s||norm(it.label+' '+it.sub+' '+it.g+' '+it.n).indexOf(s)>=0||s.split(/\s+/).every(function(w){return norm(it.label+' '+it.sub+' '+it.g).indexOf(w)>=0})});
+function render(){var s=norm(q.value).trim(),all=build();items=all.filter(function(it){if(it.searchOnly&&!s)return false;return !s||norm(it.label+' '+it.sub+' '+it.g+' '+it.n).indexOf(s)>=0||s.split(/\s+/).every(function(w){return norm(it.label+' '+it.sub+' '+it.g).indexOf(w)>=0})});
  if(cur>=items.length)cur=Math.max(0,items.length-1);ul.innerHTML='';var g='';
  if(!items.length){ul.innerHTML='<li class="pnav-empty">Nothing matches. Try a room name, a service or a tab.</li>';return}
  items.forEach(function(it,i){if(it.g!==g){g=it.g;var h=document.createElement('li');h.className='pnav-grp';h.setAttribute('role','presentation');h.textContent=g;ul.appendChild(h)}
