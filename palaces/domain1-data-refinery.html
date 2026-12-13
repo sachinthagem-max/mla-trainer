@@ -97,6 +97,106 @@ h2{font-size:clamp(26px,3.2vw,36px)}
  <button class="tab" role="tab" type="button" data-t="review" aria-selected="false" id="tReview">Review</button>
  <button class="tab" role="tab" type="button" data-t="prog" aria-selected="false">Progress</button>
 </div></nav>
+<!--pnav:start-->
+<style id="pnav-css">
+.tabs.pnav{position:sticky!important;top:0;z-index:40;margin:0!important;background:var(--paper,var(--bg,#fff));border-bottom:1px solid var(--line,#ddd);box-shadow:0 2px 10px rgb(0 0 0/.06)}
+.pnav-row{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px max(3vw,10px)}
+.tabs.pnav .pnav-tabs{flex:1 1 auto;display:flex;gap:4px;overflow-x:auto;padding:0!important;margin:0!important;max-width:none!important;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px!important}
+.tabs.pnav .pnav-tabs::-webkit-scrollbar{display:none}
+.tabs.pnav .pnav-tabs.atend{-webkit-mask-image:none;mask-image:none}
+.pnav-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;border-radius:10px;border:1.5px solid var(--line,#ddd);background:var(--card,var(--paper,#fff));color:var(--ink,#111);padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pnav-btn:hover{border-color:var(--focus,#3a1fd1)}
+.pnav-brand{background:var(--indigo,#3a1fd1);border-color:var(--indigo,#3a1fd1);color:#fff}
+.pnav-brand b{font-weight:700}
+.pnav-brand .pnav-full{font-weight:500;opacity:.9}
+.pnav-btn kbd{font:600 11px Inter,system-ui,sans-serif;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.6;margin:0}
+.pnav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media(max-width:760px){.pnav-brand .pnav-full,.pnav-find .pnav-lbl,.pnav-find kbd{display:none}
+.pnav-row{flex-wrap:wrap;gap:4px;padding:6px 6px}
+.pnav-btn{padding:4px 8px;min-height:34px;border-radius:999px}
+.tabs.pnav .pnav-tabs{display:contents}
+.tabs.pnav .pnav-tabs .tab{flex:1 0 auto;min-height:34px;padding:4px 8px;font-size:13px;border:1px solid var(--line,#ddd)}
+.pnav-brand{order:-2}.pnav-find{order:-1}}
+.pnav-dlg{border:1.5px solid var(--line,#ddd);border-radius:16px;padding:0;width:min(560px,94vw);max-height:min(640px,86vh);background:var(--card,var(--paper,#fff));color:var(--ink,#111);box-shadow:0 20px 60px rgb(0 0 0/.3);margin-top:6vh}
+.pnav-dlg::backdrop{background:rgb(10 10 30/.45)}
+.pnav-dlg form{display:flex;flex-direction:column;max-height:inherit}
+.pnav-q{border:0;border-bottom:1.5px solid var(--line,#ddd);padding:16px 18px;font:500 17px Inter,system-ui,sans-serif;background:transparent;color:inherit;outline:none;width:100%}
+.pnav-list{overflow:auto;padding:6px 8px 12px;margin:0;list-style:none}
+.pnav-grp{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#666);padding:12px 10px 4px}
+.pnav-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;border-radius:10px;padding:9px 10px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.pnav-it small{color:var(--muted,#666);font-size:13px;margin-left:auto;text-align:right}
+.pnav-it[aria-selected=true],.pnav-it:hover{background:var(--pale,#f1f0fb)}
+.pnav-it .pnav-n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--pale,#eee);font:700 12px Inter,system-ui,sans-serif;flex:none}
+.pnav-it[aria-selected=true] .pnav-n{background:var(--indigo,#3a1fd1);color:#fff}
+.pnav-it.cur{font-weight:700}
+.pnav-empty{padding:18px;color:var(--muted,#666)}
+.pnav-foot{border-top:1px solid var(--line,#ddd);padding:8px 14px;font:12px Inter,system-ui,sans-serif;color:var(--muted,#666)}
+</style>
+<script id="pnav-js">
+(function(){
+var CFG={"me":"d1","topSub":"today's session and floor plan","palaces":[{"k":"d1","tag":"D1","name":"Data Refinery","topic":"Data preparation","url":"domain1-data-refinery.html"},{"k":"d2","tag":"D2","name":"Model Workshop","topic":"Model development","url":"domain2-model-workshop.html"},{"k":"d3","tag":"D3","name":"Launch Terminal","topic":"Deployment and orchestration","url":"domain3-launch-terminal.html"},{"k":"d4","tag":"D4","name":"Harbour Watch","topic":"Monitoring, maintenance and security","url":"domain4-harbour-watch.html"},{"k":"gap","tag":"C02","name":"Command Post","topic":"C02 gap topics","url":"gap-command-post.html"},{"k":"trainer","tag":"All","name":"Palace Trainer","topic":"All palaces, streak, scenarios","url":"../index.html"}]};
+var nav=document.querySelector('nav.tabs');if(!nav||nav.classList.contains('pnav'))return;
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var me=CFG.palaces.filter(function(p){return p.k===CFG.me})[0]||{tag:'',name:document.title};
+/* 1. move the section bar to the very top of the page so it is always on screen */
+nav.classList.add('pnav');document.body.insertBefore(nav,document.body.firstChild);
+var tl=nav.querySelector('[role=tablist]');var row=document.createElement('div');row.className='pnav-row';
+tl.parentNode.insertBefore(row,tl);tl.classList.remove('wrap','in');tl.classList.add('pnav-tabs');
+var brand=document.createElement('button');brand.type='button';brand.className='pnav-btn pnav-brand';
+brand.innerHTML='<b>'+me.tag+'</b><span class="pnav-full">'+me.name+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+brand.setAttribute('aria-label','Switch palace (now: '+(me.tag?me.tag+' ':'')+me.name+')');
+var find=document.createElement('button');find.type='button';find.className='pnav-btn pnav-find';
+find.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="pnav-lbl">Jump to</span><kbd>/</kbd>';
+find.setAttribute('aria-label','Jump to a section or room');
+row.appendChild(brand);row.appendChild(tl);row.appendChild(find);
+var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+function sel(){return tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0]}
+function fade(){tl.classList.toggle('atend',tl.scrollLeft+tl.clientWidth>=tl.scrollWidth-4)}
+tl.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);setTimeout(fade,50);
+/* keep the chosen tab visible in the bar on small screens */
+function reveal(){var t=sel();if(!t)return;var l=t.offsetLeft-tl.offsetLeft,r=l+t.offsetWidth;if(l<tl.scrollLeft)tl.scrollLeft=l-8;else if(r>tl.scrollLeft+tl.clientWidth-28)tl.scrollLeft=r-tl.clientWidth+36;fade()}
+new MutationObserver(reveal).observe(tl,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+/* 2. after a tab click, bring its panel up under the bar instead of leaving it below the fold */
+function panel(){var t=sel();var id=t&&t.getAttribute('aria-controls');var p=id&&document.getElementById(id);if(p&&!p.hidden)return p;
+ var ps=[].slice.call(document.querySelectorAll('[role=tabpanel]')).filter(function(x){return !x.hidden&&x.offsetParent!==null});return ps[0]}
+function toPanel(){var p=panel();if(!p)return;var y=p.getBoundingClientRect().top+scrollY-nav.offsetHeight+1;if(Math.abs(y-scrollY)>4)scrollTo({top:Math.max(0,y),behavior:R?'auto':'smooth'})}
+tabs.forEach(function(t){t.addEventListener('click',function(){setTimeout(toPanel,30)})});
+/* 3. jump palette: sections, rooms, page parts, other palaces */
+var dlg=document.createElement('dialog');dlg.className='pnav-dlg';dlg.setAttribute('aria-label','Jump to');
+dlg.innerHTML='<form method="dialog"><input class="pnav-q" type="search" placeholder="Type a section, room or topic…" aria-label="Search sections and rooms" autocomplete="off"><ul class="pnav-list" role="listbox" aria-label="Places"></ul><div class="pnav-foot">↑ ↓ to move · Enter to go · Esc to close · press / or Ctrl K anywhere</div></form>';
+document.body.appendChild(dlg);
+var q=dlg.querySelector('.pnav-q'),ul=dlg.querySelector('.pnav-list'),items=[],cur=0;
+function rooms(){var b=[].slice.call(document.querySelectorAll('button[aria-label]')).filter(function(x){return /^Room \d+,/.test(x.getAttribute('aria-label'))});
+ if(!b.length)return[];var par=b[0].parentNode;return b.filter(function(x){return x.parentNode===par}).map(function(x){var a=x.getAttribute('aria-label');var m=a.match(/^Room (\d+), ([^:]+): ?(.*)$/)||[];var topic=(m[3]||'').split(/\. /)[0];return {n:m[1],name:m[2],topic:topic,el:x}})}
+function build(){var out=[];
+ tabs.forEach(function(t,i){out.push({g:'Sections',n:String(i+1),label:t.textContent.trim(),sub:t===sel()?'you are here':'',cur:t===sel(),go:function(){t.click();t.focus({preventScroll:true})}})});
+ rooms().forEach(function(r){out.push({g:'Rooms (opens the palace walk)',n:r.n,label:r.name,sub:r.topic,go:function(){r.el.click();setTimeout(toPanel,60)}})});
+ out.push({g:'This page',n:'↑',label:'Top of page',sub:CFG.topSub||'today\'s session and floor plan',go:function(){scrollTo({top:0,behavior:R?'auto':'smooth'})}});
+ CFG.palaces.forEach(function(p){if(p.k===CFG.me)return;out.push({g:'Other palaces',n:p.tag||'•',label:p.name,sub:p.topic,href:p.url})});
+ return out}
+function norm(s){return (s||'').toLowerCase()}
+function render(){var s=norm(q.value).trim(),all=build();items=all.filter(function(it){return !s||norm(it.label+' '+it.sub+' '+it.g+' '+it.n).indexOf(s)>=0||s.split(/\s+/).every(function(w){return norm(it.label+' '+it.sub+' '+it.g).indexOf(w)>=0})});
+ if(cur>=items.length)cur=Math.max(0,items.length-1);ul.innerHTML='';var g='';
+ if(!items.length){ul.innerHTML='<li class="pnav-empty">Nothing matches. Try a room name, a service or a tab.</li>';return}
+ items.forEach(function(it,i){if(it.g!==g){g=it.g;var h=document.createElement('li');h.className='pnav-grp';h.setAttribute('role','presentation');h.textContent=g;ul.appendChild(h)}
+  var li=document.createElement('li');li.setAttribute('role','presentation');var el=document.createElement(it.href?'a':'button');if(it.href){el.href=it.href;el.target='_top'}else el.type='button';
+  el.className='pnav-it'+(it.cur?' cur':'');el.setAttribute('role','option');el.setAttribute('aria-selected',i===cur);el.tabIndex=-1;
+  var n=document.createElement('span');n.className='pnav-n';n.textContent=it.n;var t=document.createElement('span');t.textContent=it.label;var sm=document.createElement('small');sm.textContent=it.sub||'';
+  el.appendChild(n);el.appendChild(t);el.appendChild(sm);el.addEventListener('mousemove',function(){if(cur!==i){cur=i;mark()}});
+  el.addEventListener('click',function(e){if(!it.href){e.preventDefault();choose(i)}});li.appendChild(el);ul.appendChild(li)})}
+function mark(){[].forEach.call(ul.querySelectorAll('.pnav-it'),function(el,i){el.setAttribute('aria-selected',i===cur);if(i===cur)el.scrollIntoView({block:'nearest'})})}
+function choose(i){var it=items[i];if(!it)return;if(it.href){location.href=it.href;return}dlg.close();it.go()}
+function open(group){q.value='';cur=0;render();if(group){var k=items.map(function(x){return x.g}).indexOf(group);if(k>=0){cur=k}}
+ if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');mark();q.focus()}
+q.addEventListener('input',function(){cur=0;render()});
+q.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();cur=Math.min(items.length-1,cur+1);mark()}else if(e.key==='ArrowUp'){e.preventDefault();cur=Math.max(0,cur-1);mark()}else if(e.key==='Enter'){e.preventDefault();choose(cur)}});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+find.addEventListener('click',function(){open()});brand.addEventListener('click',function(){open('Other palaces')});
+document.addEventListener('keydown',function(e){var a=document.activeElement,typing=a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable);
+ if(dlg.open)return;if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();open()}else if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();open()}});
+})();
+</script>
+<!--pnav:end-->
 
 <main>
 <style>
